@@ -1,6 +1,6 @@
-import React from "react";
-import "./Home.css";
-import logo from "../logo.svg";
+import React from 'react';
+import './home.css';
+import logo from '../logo.svg';
 
 const Home = () => {
   return (
