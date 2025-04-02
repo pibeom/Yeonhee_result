@@ -1,23 +1,19 @@
-import logo from './logo.svg';
-import './App.css';
+import './app.css';
+import Card from './components/Card.jsx';
+import DatePickerSpinner from './components/DatePickerSpinner.jsx';
+import Home from './pages/Home.jsx';
+import NumberKeypad from './components/NumberKeypad.jsx';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <NumberKeypad />
+      {/* <DatePickerSpinner /> */}
+      {/* <Card
+        title="번지수를 입력해주세요."
+        onAction={() => alert('확인 버튼 클릭')}
+      /> */}
+      {/* <Home /> */}
     </div>
   );
 }
