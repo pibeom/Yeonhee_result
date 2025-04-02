@@ -1,17 +1,14 @@
 import React from 'react';
-import './Card.css';
+import './card.css';
 
-const Card = ({ title, onAction, onCancel }) => {
+const Card = ({ title }) => {
   return (
     <div className="card">
-      <h2 className="card-title">{title}</h2>
-      <div className="card-buttons">
-        <button className="card-button" onClick={onAction}>
-          확인
-        </button>
-        <button className="card-button cancel" onClick={onCancel}>
-          취소
-        </button>
+      <div className="card-conteiner">
+        <h2 className="card-title">{title}</h2>
+        <input className="card-input" placeholder="번지수 입력" />
+
+        <button className="card-button">입력완료</button>
       </div>
     </div>
   );
