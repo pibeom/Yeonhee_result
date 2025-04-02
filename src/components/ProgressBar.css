@@ -1,0 +1,49 @@
+.progress-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.progress-bar {
+  display: flex;
+  width: 173px;
+  height: 0px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  border: 1px,solid#e1e1e1;
+  align-items: center;
+}
+
+.step {
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e1e1e1;
+  font-size: 18px;
+  font-weight: bold;
+  transition: background 0.3s, color 0.3s;
+}
+
+.step.active {
+  background-color: #858784;
+  color: white;
+}
+
+.next-button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.next-button:hover {
+  background-color: #0056b3;
+}
