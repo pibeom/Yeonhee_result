@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './progressBar.css';
+import './ProgressBar.css';
 
 const ProgressBar = () => {
   const [step, setStep] = useState(1);

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import './home.css';
+import './Home.css';
 import image from '../assets/images/home.png';
 
 const Home = () => {

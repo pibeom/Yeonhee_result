@@ -1,4 +1,4 @@
-import './app.css';
+import './App.css';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import Home from './pages/Home.jsx';
 import Intro from './pages/Intro.jsx';
