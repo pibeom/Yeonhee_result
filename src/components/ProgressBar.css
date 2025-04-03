@@ -2,19 +2,24 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  height: 100vh;
+  justify-content: start;
   background-color: #f8f9fa;
+  padding-top: 80px; /* 상단 여백 추가 */
+  position: absolute; /* 절대 위치 적용 */
+  top: 0; /* 화면 최상단으로 이동 */
+  left: 50%;
+  transform: translateX(-50%); /* 가운데 정렬 */
 }
 
 .progress-bar {
   display: flex;
+  background-color: #e1e1e1;
   width: 173px;
-  height: 0px;
+  height: 2px;
   justify-content: space-between;
   margin-bottom: 20px;
-  border: 1px,solid#e1e1e1;
   align-items: center;
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.336);
 }
 
 .step {
@@ -26,12 +31,16 @@
   background-color: #e1e1e1;
   font-size: 18px;
   font-weight: bold;
-  transition: background 0.3s, color 0.3s;
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.336);
+  transition:
+    background 0.3s,
+    color 0.3s;
 }
 
 .step.active {
   background-color: #858784;
   color: white;
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.336);
 }
 
 .next-button {
