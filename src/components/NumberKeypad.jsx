@@ -21,7 +21,7 @@ const NumberKeypad = ({ onChange }) => {
   return (
     <div className="keypad-container">
       <div className="keypad-display">
-        {inputValue || '번지수를 입력해주세요.'}
+        {inputValue || '번지수를 입력해 주세요.'}
       </div>
       <div className="keypad-buttons">
         {[1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, '✔'].map((key, index) => (
