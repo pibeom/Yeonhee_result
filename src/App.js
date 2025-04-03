@@ -1,19 +1,18 @@
 import './app.css';
-import Card from './components/Card.jsx';
-import DatePickerSpinner from './components/DatePickerSpinner.jsx';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import Home from './pages/Home.jsx';
-import NumberKeypad from './components/NumberKeypad.jsx';
+import Intro from './pages/Intro.jsx';
 
 function App() {
   return (
     <div className="app">
-      <NumberKeypad />
-      {/* <DatePickerSpinner /> */}
-      {/* <Card
-        title="번지수를 입력해주세요."
-        onAction={() => alert('확인 버튼 클릭')}
-      /> */}
-      {/* <Home /> */}
+      <Router>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/intro" element={<Intro />} />
+        </Routes>
+      </Router>
     </div>
   );
 }
