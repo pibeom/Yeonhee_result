@@ -16,13 +16,18 @@
 }
 
 /* 로딩 중 */
+.loading {
+  cursor: not-allowed; /* 클릭 방지 */
+  pointer-events: none; /* 모든 이벤트 차단 */
+}
+
 .loading .progress-bar {
   position: absolute;
   left: 0;
   top: 0;
   height: 100%;
   background: linear-gradient(90deg, #c2d7ec, #8abdf3);
-  transition: width 0.1s ease-in-out;
+  transition: width 0.3s ease-in-out; /* 부드러운 증가 효과 */
   z-index: 1; /* 배경 역할 */
   opacity: 0.8; /* 투명도 추가 */
 }
@@ -38,8 +43,15 @@
   flex-direction: column;
   background: #c2d7ec;
   color: white;
+  cursor: pointer; /* 활성화되면 클릭 가능하게 */
+}
+
+.ready .progress-bar {
+  height: 0; /* ✅ 높이를 0으로 변경 */
+  display: none; /* ✅ 아예 제거 */
 }
 
 .ready:hover {
   background: #55a7ff;
+  transition: background 0.2s ease-in-out;
 }
