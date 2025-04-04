@@ -96,7 +96,7 @@ const DraggableColumn = ({
   );
 };
 
-const DatePickerSpinner = () => {
+const DatePickerSpinner = ({ onComplete }) => {
   const currentYear = new Date().getFullYear();
   const [year, setYear] = useState(null);
   const [month, setMonth] = useState(null);
@@ -106,26 +106,43 @@ const DatePickerSpinner = () => {
   const months = generateArray(1, 12);
   const days = generateArray(1, 31);
 
+  const handleComplete = () => {
+    if (year && month && day) {
+      const selectedDate = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      console.log('선택된 날짜:', selectedDate);
+      if (onComplete) onComplete(selectedDate);
+    } else {
+      alert('년/월/일을 모두 선택해 주세요.');
+    }
+  };
+
   return (
-    <div className="spinner-container">
-      <DraggableColumn
-        values={years}
-        selectedValue={year}
-        setSelectedValue={setYear}
-        placeholder="년"
-      />
-      <DraggableColumn
-        values={months}
-        selectedValue={month}
-        setSelectedValue={setMonth}
-        placeholder="월"
-      />
-      <DraggableColumn
-        values={days}
-        selectedValue={day}
-        setSelectedValue={setDay}
-        placeholder="일"
-      />
+    <div className="spinner-wrapper">
+      <div className="spinner-container">
+        <DraggableColumn
+          values={years}
+          selectedValue={year}
+          setSelectedValue={setYear}
+          placeholder="년"
+        />
+        <DraggableColumn
+          values={months}
+          selectedValue={month}
+          setSelectedValue={setMonth}
+          placeholder="월"
+        />
+        <DraggableColumn
+          values={days}
+          selectedValue={day}
+          setSelectedValue={setDay}
+          placeholder="일"
+        />
+      </div>
+
+      {/* 입력 완료 버튼 */}
+      <button className="spinner-complete-button" onClick={handleComplete}>
+        입력 완료
+      </button>
     </div>
   );
 };

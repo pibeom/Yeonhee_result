@@ -70,3 +70,55 @@
   background: rgba(0, 0, 0, 0.1);
   border-radius: 5px;
 }
+
+.spinner-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.spinner-complete-button {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 260px;
+  padding: 12px 0;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.spinner-complete-button:hover {
+  background-color: #43a047;
+}
+
+.spinner-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.spinner-complete-button {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 260px;
+  padding: 12px 0;
+  background-color: #e1e1e1;
+  color: #858784;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Freesentation-9Black';
+  font-size: 20px;
+  transition: background-color 0.3s;
+}
+
+.spinner-complete-button:hover {
+  background-color: #3f3f3f;
+}
