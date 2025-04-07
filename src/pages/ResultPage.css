@@ -1,8 +1,10 @@
 .container {
   width: 390px;
-  height: 844px;
+  /* height: 844px; */
+  min-height: 100vh;
   display: flex;
   justify-content: center;
+  flex-direction: column;
   align-items: center;
   background-color: #f8f9fa; /* 배경색 추후 변경 */
 }
