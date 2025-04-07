@@ -3,17 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@nivo/core": "^0.88.0",
+    "@nivo/pie": "^0.88.0",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.2.0",
     "@testing-library/user-event": "^13.5.0",
     "date-fns": "^4.1.0",
-    "react": "^19.1.0",
+    "framer-motion": "^12.6.3",
+    "react": "^18.2.0",
     "react-datepicker": "^8.2.1",
-    "react-dom": "^19.1.0",
+    "react-dom": "^18.2.0",
     "react-modal": "^3.16.3",
     "react-router-dom": "^7.4.1",
     "react-scripts": "5.0.1",
+    "styled-components": "^6.1.17",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
