@@ -21,8 +21,9 @@
 }
 
 .final-name {
-  font-family: 'Freesentation-9Black';
-  font-size: 26px;
+  font-family: 'Freesentation';
+  font-size: 24px;
+  font-weight: 600;
   color: #858784;
   position: fixed; /* ✅ 화면에 고정 */
   top: 50%; /* ✅ 화면의 정중앙 (위에서 50%) */
