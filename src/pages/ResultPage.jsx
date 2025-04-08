@@ -1,20 +1,23 @@
 import React from 'react';
-// import { useNavigate } from 'react-router-dom';
-import NivoSemiGauge from '../components/NivoSemiGauge';
-import './ResultPage.css';
+import styled from 'styled-components';
+import GaugeGraph from '../components/GaugeGraph.jsx';
+
+const Container = styled.div`
+  width: 390px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f8f9fa; /* 배경색 추후 변경 */
+`;
 
 const ResultPage = () => {
-  //   const navigate = useNavigate();
-
-  //   const handleClick = () => {
-  //     navigate('/intro');
-  //   };
-
   return (
-    <div className="container">
+    <Container>
       <p>나는 어떤 사람일까?</p>
-      <NivoSemiGauge value={62} unit="점" />
-    </div>
+      <GaugeGraph value={62} unit="점" />
+    </Container>
   );
 };
 
