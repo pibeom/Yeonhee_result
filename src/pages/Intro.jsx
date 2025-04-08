@@ -54,9 +54,6 @@ const Intro = () => {
   );
 };
 
-export default Intro;
-
-// styled-components
 const Container = styled.div`
   display: flex;
   flex-direction: column;
@@ -104,3 +101,5 @@ const FinalName = styled.h2`
   color: #858784;
   text-align: center;
 `;
+
+export default Intro;
