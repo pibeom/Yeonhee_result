@@ -46,7 +46,7 @@ const NumberKeypad = ({ onChange, onComplete }) => {
 };
 
 const Container = styled.div`
-  width: 90%;
+  width: 100%;
   padding: 10px;
   background: #efefef;
   display: flex;
@@ -63,7 +63,7 @@ const Display = styled.div`
   font-size: 20px;
   font-weight: 600;
   border-radius: 5px;
-  margin-bottom: 10px;
+  margin-bottom: 30px;
   color: #858784;
 `;
 
@@ -75,7 +75,7 @@ const Buttons = styled.div`
 
 const Button = styled.button`
   width: 100px;
-  height: 60px;
+  height: 50px;
   color: #858784;
   font-family: 'Freesentation';
   font-size: 20px;
@@ -98,8 +98,9 @@ const Button = styled.button`
 const CompleteButton = styled.button`
   background-color: #e1e1e1;
   color: #858784;
-  width: 100%;
-  max-width: 260px;
+  width: 330px;
+  height: 50px;
+  max-width: 330px;
   border: none;
   padding: 10px 15px;
   margin: 10px 0px;

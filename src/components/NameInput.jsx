@@ -64,8 +64,7 @@ const SubmitButton = styled.button`
   background-color: #e1e1e1;
   color: #858784;
   padding: 12px 0px;
-  width: 100%;
-  max-width: 260px;
+  width: 330px;
   font-size: 20px;
   border: none;
   border-radius: 10px;

@@ -36,7 +36,6 @@ const ModalContainer = styled.div`
   width: 100%;
   max-width: 400px;
   border-radius: 20px 20px 0 0;
-  padding: 20px;
 `;
 
 const Card = styled.div`
