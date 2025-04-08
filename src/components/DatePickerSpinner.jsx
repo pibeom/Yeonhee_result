@@ -1,9 +1,12 @@
-import React, { useState, useEffect, useRef } from 'react';
-import './DatePickerSpinner.css';
+// DatePickerSpinner.js
+
+import React, { useState, useRef, useEffect } from 'react';
+import styled from 'styled-components';
 
 const generateArray = (start, end) =>
   Array.from({ length: end - start + 1 }, (_, i) => start + i);
 
+// 🎯 드래그 가능한 날짜 컬럼 컴포넌트
 const DraggableColumn = ({
   values,
   selectedValue,
@@ -12,22 +15,22 @@ const DraggableColumn = ({
 }) => {
   const containerRef = useRef(null);
   const startY = useRef(0);
-  const currentIndex = useRef(-1); // 초기엔 선택 없음
+  const currentIndex = useRef(-1);
   const isDragging = useRef(false);
   const [offset, setOffset] = useState(0);
-  const [isActive, setIsActive] = useState(false); // 드래그 여부 상태
+  const [isActive, setIsActive] = useState(false);
   const itemHeight = 40;
   const visibleCount = 3;
 
-  const handleMouseDown = (e) => {
+  const startDrag = (clientY) => {
     isDragging.current = true;
-    setIsActive(true); // 드래그 시작
-    startY.current = e.clientY;
+    setIsActive(true);
+    startY.current = clientY;
   };
 
-  const handleMouseMove = (e) => {
+  const moveDrag = (clientY) => {
     if (!isDragging.current) return;
-    const deltaY = e.clientY - startY.current;
+    const deltaY = clientY - startY.current;
 
     if (Math.abs(deltaY) > itemHeight / 2) {
       let newIndex =
@@ -35,39 +38,59 @@ const DraggableColumn = ({
           ? 0
           : currentIndex.current + (deltaY < 0 ? 1 : -1);
 
-      if (newIndex < 0) newIndex = 0;
-      if (newIndex >= values.length) newIndex = values.length - 1;
-
+      newIndex = Math.max(0, Math.min(newIndex, values.length - 1));
       currentIndex.current = newIndex;
       setSelectedValue(values[newIndex]);
 
       setOffset(0);
-      startY.current = e.clientY;
+      startY.current = clientY;
     } else {
       setOffset(deltaY);
     }
   };
 
-  const handleMouseUp = () => {
+  const stopDrag = () => {
     isDragging.current = false;
     setOffset(0);
-    setIsActive(false); // 드래그 종료
+    setIsActive(false);
   };
 
-  return (
-    <div
-      className="spinner-column"
-      ref={containerRef}
-      onMouseDown={handleMouseDown}
-      onMouseMove={handleMouseMove}
-      onMouseUp={handleMouseUp}
-      onMouseLeave={handleMouseUp}
-    >
-      {/* 중앙 선택 영역 표시 */}
-      <div className={`selected-overlay ${isActive ? 'active' : ''}`} />
+  useEffect(() => {
+    const handleMouseMove = (e) => moveDrag(e.clientY);
+    const handleMouseUp = stopDrag;
+    const handleTouchMove = (e) => {
+      e.preventDefault();
+      moveDrag(e.touches[0].clientY);
+    };
+    const handleTouchEnd = stopDrag;
 
-      <div
-        className="spinner-list"
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseup', handleMouseUp);
+    document.addEventListener('touchmove', handleTouchMove, { passive: false });
+    document.addEventListener('touchend', handleTouchEnd);
+
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+      document.removeEventListener('touchmove', handleTouchMove);
+      document.removeEventListener('touchend', handleTouchEnd);
+    };
+  }, []);
+
+  return (
+    <StyledSpinnerColumn
+      ref={containerRef}
+      onMouseDown={(e) => {
+        e.preventDefault();
+        startDrag(e.clientY);
+      }}
+      onTouchStart={(e) => {
+        e.preventDefault();
+        startDrag(e.touches[0].clientY);
+      }}
+    >
+      <SelectedOverlay active={isActive} />
+      <StyledSpinnerList
         style={{
           transform: `translateY(calc(${offset}px - ${
             currentIndex.current === -1 ? 0 : currentIndex.current * itemHeight
@@ -76,33 +99,31 @@ const DraggableColumn = ({
         }}
       >
         {currentIndex.current === -1 ? (
-          <div className="spinner-item selected">{placeholder}</div>
+          <StyledSpinnerItem selected>{placeholder}</StyledSpinnerItem>
         ) : (
           values.map((value, index) => (
-            <div
+            <StyledSpinnerItem
               key={index}
-              className={`spinner-item ${index === currentIndex.current ? 'selected' : ''} ${
-                index === currentIndex.current || isActive
-                  ? 'visible'
-                  : 'hidden'
-              }`}
+              selected={index === currentIndex.current}
+              visible={index === currentIndex.current || isActive}
             >
               {value}
-            </div>
+            </StyledSpinnerItem>
           ))
         )}
-      </div>
-    </div>
+      </StyledSpinnerList>
+    </StyledSpinnerColumn>
   );
 };
 
+// 📅 메인 날짜 선택 컴포넌트
 const DatePickerSpinner = ({ onComplete }) => {
   const currentYear = new Date().getFullYear();
   const [year, setYear] = useState(null);
   const [month, setMonth] = useState(null);
   const [day, setDay] = useState(null);
 
-  const years = Array.from({ length: 100 }, (_, i) => currentYear - i);
+  const years = generateArray(currentYear - 100, currentYear).reverse();
   const months = generateArray(1, 12);
   const days = generateArray(1, 31);
 
@@ -117,8 +138,8 @@ const DatePickerSpinner = ({ onComplete }) => {
   };
 
   return (
-    <div className="spinner-wrapper">
-      <div className="spinner-container">
+    <SpinnerWrapper>
+      <SpinnerContainer>
         <DraggableColumn
           values={years}
           selectedValue={year}
@@ -137,14 +158,95 @@ const DatePickerSpinner = ({ onComplete }) => {
           setSelectedValue={setDay}
           placeholder="일"
         />
-      </div>
-
-      {/* 입력 완료 버튼 */}
-      <button className="spinner-complete-button" onClick={handleComplete}>
-        입력 완료
-      </button>
-    </div>
+      </SpinnerContainer>
+      <CompleteButton onClick={handleComplete}>입력 완료</CompleteButton>
+    </SpinnerWrapper>
   );
 };
 
+export const SpinnerWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+`;
+
+export const SpinnerContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #f0f0f0;
+  border-radius: 10px;
+  position: relative;
+`;
+
+export const StyledSpinnerColumn = styled.div`
+  width: 80px;
+  height: 120px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  cursor: grab;
+`;
+
+export const StyledSpinnerList = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+`;
+
+export const StyledSpinnerItem = styled.div`
+  color: #bababa;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  user-select: none;
+  transition:
+    color 0.2s,
+    transform 0.2s,
+    opacity 0.2s;
+  opacity: ${(props) => (props.visible ? 1 : 0.3)};
+  font-size: ${(props) => (props.selected ? '18px' : '16px')};
+  color: ${(props) => (props.selected ? '#858784' : '#bababa')};
+  font-weight: ${(props) => (props.selected ? 'bold' : 'normal')};
+  transform: ${(props) => (props.selected ? 'scale(1.2)' : 'scale(1)')};
+`;
+
+export const SelectedOverlay = styled.div`
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: ${(props) =>
+    props.active ? 'rgba(0, 0, 0, 0.05)' : 'transparent'};
+  transform: translateY(-50%);
+  border-radius: ${(props) => (props.active ? '5px' : '0')};
+  transition: background 0.2s;
+  pointer-events: none;
+`;
+
+export const CompleteButton = styled.button`
+  margin-top: 20px;
+  width: 100%;
+  max-width: 260px;
+  padding: 12px 0;
+  background-color: #e1e1e1;
+  color: #858784;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+
+  &:hover {
+    background-color: #3f3f3f;
+    color: white;
+  }
+`;
 export default DatePickerSpinner;
