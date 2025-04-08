@@ -1,26 +1,36 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import './Home.css';
+import styled from 'styled-components';
 import image from '../assets/images/home.png';
 
 const Home = () => {
-  const navigate = useNavigate(); // 페이지 이동을 위한 훅
+  const navigate = useNavigate();
 
   const handleClick = () => {
-    navigate('/intro'); // "/intro" 페이지로 이동
+    navigate('/intro');
   };
 
   return (
-    <div className="container">
-      <img
-        src={image}
-        alt="Home"
-        className="home-image"
-        onClick={handleClick} // 클릭 이벤트 추가
-        style={{ cursor: 'pointer' }} // 마우스 오버 시 클릭 가능하게 변경
-      />
-    </div>
+    <Container>
+      <HomeImage src={image} alt="Home" onClick={handleClick} />
+    </Container>
   );
 };
 
 export default Home;
+
+// styled-components
+const Container = styled.div`
+  width: 390px;
+  height: 844px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8f9fa;
+`;
+
+const HomeImage = styled.img`
+  max-width: 80%;
+  max-height: 50%;
+  cursor: pointer;
+`;
