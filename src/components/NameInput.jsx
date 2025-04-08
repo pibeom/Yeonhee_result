@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './NameInput.css';
+import styled from 'styled-components';
 
 const NameInput = ({ onComplete }) => {
   const [name, setName] = useState('');
@@ -14,23 +14,69 @@ const NameInput = ({ onComplete }) => {
       return;
     }
     console.log('입력된 이름:', name);
-    if (onComplete) onComplete(name); // ✅ 입력 완료 시 다음 단계로
+    if (onComplete) onComplete(name);
   };
 
   return (
-    <div className="name-input-container">
-      <input
+    <Container>
+      <Input
         type="text"
         value={name}
         onChange={handleChange}
         placeholder="이름을 입력해 주세요."
-        className="name-input"
       />
-      <button onClick={handleSubmit} className="name-submit-button">
-        입력 완료
-      </button>
-    </div>
+      <SubmitButton onClick={handleSubmit}>입력 완료</SubmitButton>
+    </Container>
   );
 };
+
+const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 15px;
+  width: 100%;
+  max-width: 260px;
+`;
+
+const Input = styled.input`
+  width: 100%;
+  max-width: 260px;
+  padding: 15px 0px;
+  margin: 93.5px 0px;
+  font-size: 20px;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+  text-align: center;
+  background-color: #fafafa;
+  font-family: 'Freesentation';
+  color: #898784;
+
+  &::placeholder {
+    color: #c4c4c4;
+    opacity: 1;
+  }
+`;
+
+const SubmitButton = styled.button`
+  background-color: #e1e1e1;
+  color: #858784;
+  padding: 12px 0px;
+  width: 100%;
+  max-width: 260px;
+  font-size: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Freesentation';
+  font-weight: 600;
+
+  &:hover {
+    background-color: #3f3f3f;
+    color: white;
+  }
+`;
 
 export default NameInput;

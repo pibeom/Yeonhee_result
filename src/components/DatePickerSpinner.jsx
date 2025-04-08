@@ -243,7 +243,8 @@ export const CompleteButton = styled.button`
   border-radius: 10px;
   cursor: pointer;
   font-size: 20px;
-  font-weight: bold;
+  font-family: 'Freesentation';
+  font-weight: 600;
   transition: background-color 0.3s;
 
   &:hover {
