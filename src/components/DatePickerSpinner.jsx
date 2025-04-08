@@ -234,8 +234,8 @@ export const SelectedOverlay = styled.div`
 
 export const CompleteButton = styled.button`
   margin-top: 20px;
-  width: 100%;
-  max-width: 260px;
+  width: 330px;
+  height: 50px;
   padding: 12px 0;
   background-color: #e1e1e1;
   color: #858784;
