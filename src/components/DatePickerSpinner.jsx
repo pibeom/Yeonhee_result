@@ -168,6 +168,7 @@ export const SpinnerWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
+  height: 299px;
   padding: 20px;
 `;
 
@@ -176,6 +177,7 @@ export const SpinnerContainer = styled.div`
   justify-content: center;
   align-items: center;
   gap: 10px;
+  height: 299px;
   padding: 10px;
   background: #f0f0f0;
   border-radius: 10px;
