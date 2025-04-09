@@ -75,9 +75,9 @@ const PipeGraph = ({ data: inputData }) => {
 
 const ChartWrapper = styled.div`
   width: 100%;
+  max-width: 390px;
   background-color: #1b3052;
-  border-radius: 16px;
-  padding: 20px;
+  padding: 20px 0px;
 `;
 
 const ChartTitle = styled.h2`
