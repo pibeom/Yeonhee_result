@@ -17,9 +17,9 @@ const LoadingButton = ({ duration = 5000, nextPage = '/resultpage' }) => {
 
       if (percent >= 100) {
         clearInterval(interval);
-        setTimeout(() => setLoading(false), 300); // 조금 여유를 줘서 transition 끝나고 상태 변경
+        setTimeout(() => setLoading(false), 300);
       }
-    }, 20); // 부드럽게 보이도록 빠른 주기로 계산
+    }, 20);
 
     return () => clearInterval(interval);
   }, [duration]);
