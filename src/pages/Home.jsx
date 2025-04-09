@@ -17,9 +17,6 @@ const Home = () => {
   );
 };
 
-export default Home;
-
-// styled-components
 const Container = styled.div`
   width: 390px;
   height: 844px;
@@ -34,3 +31,5 @@ const HomeImage = styled.img`
   max-height: 50%;
   cursor: pointer;
 `;
+
+export default Home;
