@@ -99,11 +99,11 @@ const RadarGraph = ({ data }) => {
                 y={pos.y}
                 fill="#ffffff"
                 fontSize="14"
-                fontWeight="800"
+                fontWeight="700"
                 fontFamily="Freesentation"
                 textAnchor="middle"
                 dominantBaseline="middle"
-                style={{ textShadow: '0 0 6px rgba(255,255,255,0.5)' }}
+                style={{ textShadow: '0 0 6px rgba(134, 134, 134, 0.2)' }}
               >
                 {item}
               </text>
