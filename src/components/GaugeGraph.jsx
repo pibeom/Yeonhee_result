@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import styled from 'styled-components';
 import { useEffect, useRef, useState } from 'react';
 
-const GaugeGraph = ({ value, max = 100, unit = '%' }) => {
+const GaugeGraph = ({ value, max = 100, unit = '%', onStatusChange }) => {
   const [gaugeValue, setGaugeValue] = useState(0);
   const animationRef = useRef(null);
 
@@ -31,12 +31,21 @@ const GaugeGraph = ({ value, max = 100, unit = '%' }) => {
   }, [value]);
 
   const percentage = Math.min(Math.max(gaugeValue / max, 0), 1);
+
   const getStatusText = (p) => {
     if (p < 0.4) return '낮음';
     if (p < 0.7) return '보통';
     return '높음';
   };
+
   const statusText = getStatusText(percentage);
+
+  // 상태 변경 시 부모로 전달
+  useEffect(() => {
+    if (onStatusChange) {
+      onStatusChange(statusText);
+    }
+  }, [statusText, onStatusChange]);
 
   const data = [
     {
@@ -47,7 +56,7 @@ const GaugeGraph = ({ value, max = 100, unit = '%' }) => {
     {
       id: 'empty',
       value: 1 - percentage,
-      color: '#ACC1D6 ',
+      color: '#ACC1D6',
     },
   ];
 
@@ -66,7 +75,7 @@ const GaugeGraph = ({ value, max = 100, unit = '%' }) => {
         colors={{ datum: 'data.color' }}
         borderWidth={0}
         sortByValue={false}
-        margin={{ top: 40, right: 80, bottom: 80, left: 80 }}
+        margin={{ top: 0, right: 80, bottom: 0, left: 80 }}
         animate={true}
         motionConfig="molasses"
         transitionMode="startAngle"
@@ -87,14 +96,15 @@ const GaugeGraph = ({ value, max = 100, unit = '%' }) => {
 
 const ChartWrapper = styled.div`
   position: relative;
-  height: 220px;
+  height: 140px;
   width: 100vh;
+  max-width: 390px;
 `;
 
 const GaugeLabel = styled(motion.div)`
   position: absolute;
   top: 35%;
-  left: 48%;
+  left: 44%;
   transform: translate(-50%, -50%);
   font-size: 24px;
   font-weight: bold;
@@ -111,6 +121,7 @@ const StatusText = styled.span`
   font-size: 14px;
   font-weight: normal;
   margin-top: 4px;
+  text-align: center;
 `;
 
 export default GaugeGraph;
