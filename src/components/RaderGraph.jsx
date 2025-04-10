@@ -1,13 +1,28 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ResponsiveRadar } from '@nivo/radar';
 import styled from 'styled-components';
 
 const RadarGraph = ({ data }) => {
-  const top2 = [...data]
+  // 처음엔 모든 값이 0인 데이터
+  const initialData = data.map((d) => ({ ...d, 나: 0 }));
+
+  const [animatedData, setAnimatedData] = useState(initialData);
+
+  // 마운트 후 0.2초 뒤 실제 데이터로 전환 (애니메이션 유도)
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setAnimatedData(data);
+    }, 200);
+    return () => clearTimeout(timeout);
+  }, [data]);
+
+  // 상위 2개 항목
+  const top2 = [...animatedData]
     .sort((a, b) => b.나 - a.나)
     .slice(0, 2)
     .map((d) => d.항목);
 
+  // 텍스트 위치
   const labelPositions = {
     완벽주의자: { x: 195, y: 60 },
     부캐부자: { x: 315, y: 100 },
@@ -23,14 +38,14 @@ const RadarGraph = ({ data }) => {
     <RadarWrapper>
       <ChartContainer>
         <svg width="100%" height="100%" viewBox="0 0 390 400">
-          {/* 🌈 원형 배경 면 추가 (안쪽부터 바깥쪽으로) */}
+          {/* 🌈 배경 그리드 영역 (수동 원으로 채우기) */}
           <circle cx="195" cy="200" r="115" fill="#96B4D0" />
           <circle cx="195" cy="200" r="78" fill="#93B0CB" />
           <circle cx="195" cy="200" r="38" fill="#90ACC7" />
 
           <foreignObject width="100%" height="100%">
             <ResponsiveRadar
-              data={data}
+              data={animatedData}
               keys={['나']}
               indexBy="항목"
               maxValue="auto"
@@ -49,7 +64,7 @@ const RadarGraph = ({ data }) => {
               colors="#ffffff"
               fillOpacity={0.3}
               blendMode="normal"
-              motionConfig="molasses"
+              motionConfig="molasses" // ← 애니메이션 효과 설정
               isInteractive={false}
               theme={{
                 textColor: '#efefef',
@@ -73,7 +88,7 @@ const RadarGraph = ({ data }) => {
             />
           </foreignObject>
 
-          {/* 텍스트 강조 */}
+          {/* 상위 2개 텍스트 강조 */}
           {top2.map((item, index) => {
             const pos = labelPositions[item];
             if (!pos) return null;
@@ -99,6 +114,7 @@ const RadarGraph = ({ data }) => {
     </RadarWrapper>
   );
 };
+
 const RadarWrapper = styled.div`
   width: 100%;
   max-width: 390px;
