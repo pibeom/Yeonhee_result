@@ -3,13 +3,11 @@ import { ResponsiveRadar } from '@nivo/radar';
 import styled from 'styled-components';
 
 const RadarGraph = ({ data }) => {
-  // 점수 기준 상위 2개 항목
   const top2 = [...data]
     .sort((a, b) => b.나 - a.나)
     .slice(0, 2)
     .map((d) => d.항목);
 
-  // 항목 텍스트 좌표 (수동 위치 설정)
   const labelPositions = {
     완벽주의자: { x: 195, y: 60 },
     부캐부자: { x: 315, y: 100 },
@@ -25,9 +23,14 @@ const RadarGraph = ({ data }) => {
     <RadarWrapper>
       <ChartContainer>
         <svg width="100%" height="100%" viewBox="0 0 390 400">
+          {/* 🌈 원형 배경 면 추가 (안쪽부터 바깥쪽으로) */}
+          <circle cx="195" cy="200" r="115" fill="#96B4D0" />
+          <circle cx="195" cy="200" r="78" fill="#93B0CB" />
+          <circle cx="195" cy="200" r="38" fill="#90ACC7" />
+
           <foreignObject width="100%" height="100%">
             <ResponsiveRadar
-              data={data} // ✅ 나: 점수 값만 포함
+              data={data}
               keys={['나']}
               indexBy="항목"
               maxValue="auto"
@@ -35,15 +38,15 @@ const RadarGraph = ({ data }) => {
               curve="linearClosed"
               borderWidth={0}
               borderColor={{ from: 'color' }}
-              gridLevels={4}
+              gridLevels={3}
               gridShape="circular"
               gridLabelOffset={25}
               enableDots={true}
               dotSize={7}
               dotColor="#eee"
-              dotBorderWidth={2}
+              dotBorderWidth={0}
               dotBorderColor={{ from: 'color' }}
-              colors="#efefef"
+              colors="#ffffff"
               fillOpacity={0.3}
               blendMode="normal"
               motionConfig="molasses"
@@ -53,7 +56,7 @@ const RadarGraph = ({ data }) => {
                 fontSize: 12,
                 grid: {
                   line: {
-                    stroke: '#cccccc33',
+                    stroke: 'rgba(149, 168, 207, 0.47)',
                   },
                 },
                 axis: {
@@ -70,7 +73,7 @@ const RadarGraph = ({ data }) => {
             />
           </foreignObject>
 
-          {/* 상위 2개 텍스트 강조 */}
+          {/* 텍스트 강조 */}
           {top2.map((item, index) => {
             const pos = labelPositions[item];
             if (!pos) return null;
@@ -96,7 +99,6 @@ const RadarGraph = ({ data }) => {
     </RadarWrapper>
   );
 };
-
 const RadarWrapper = styled.div`
   width: 100%;
   max-width: 390px;
