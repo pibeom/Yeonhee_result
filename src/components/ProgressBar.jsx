@@ -13,10 +13,6 @@ const ProgressBar = ({ step }) => {
   );
 };
 
-export default ProgressBar;
-
-// styled-components 정의
-
 const ProgressContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -56,3 +52,5 @@ const Step = styled.div`
     background 0.3s,
     color 0.3s;
 `;
+
+export default ProgressBar;
