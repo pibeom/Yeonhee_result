@@ -34,7 +34,7 @@ const Card = styled.div`
   background-color: #8fadca;
   color: white;
   text-align: center;
-  margin-bottom: 300px;
+  // margin-bottom: 300px;
 `;
 
 const Title = styled.h2`
