@@ -4,12 +4,16 @@ import PipeGraph from '../components/PipeGraph.jsx';
 import RadarGraph from '../components/RaderGraph.jsx';
 import DualScoreBar from '../components/DualScoreBar.jsx';
 import FirstPage from '../container/FirstPage.jsx';
+import SecondPage from '../container/SecondPage.jsx';
 
 const ResultPage = () => {
   return (
     <Container>
-      <PageTitle> 나는 어떤 사람일까? </PageTitle>
+      <FirstPageTitle> 나는 어떤 사람일까? </FirstPageTitle>
       <FirstPage />
+      <SecondPageTitle> 꿈꾸던 다락방 </SecondPageTitle>
+      <SecondPage />
+      <ThirdPageTitle> 나의 일상 </ThirdPageTitle>
       <PipeGraph
         data={[
           { id: 'A', label: 'A', value: 20 },
@@ -50,12 +54,30 @@ const Container = styled.div`
   background-color: #f8f9fa; /* 배경색 추후 변경 */
 `;
 
-const PageTitle = styled.h2`
+const FirstPageTitle = styled.h2`
   font-family: 'Freesentation';
   font-size: 24px;
   font-weight: 600;
   letter-spacing: 0%;
   color: #97b6d3;
-  margin: 400px 0px 15px 0px;
+  margin: 760px 0px 15px 0px;
+`;
+
+const SecondPageTitle = styled.h2`
+  font-family: 'Freesentation';
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0%;
+  color: #4b6394;
+  margin: 760px 0px 15px 0px;
+`;
+
+const ThirdPageTitle = styled.h2`
+  font-family: 'Freesentation';
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0%;
+  color: #97b6d3;
+  margin: 760px 0px 15px 0px;
 `;
 export default ResultPage;
