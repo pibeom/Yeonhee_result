@@ -1,7 +1,7 @@
 import { React } from 'react';
 import styled from 'styled-components';
 import CategoryProgressBar from '../components/CategoryProgressBar.jsx';
-import Checkbutton1 from '../assets/images/checkbutton1.png';
+import CheckIcon from '../components/CheckIcon.jsx';
 
 const SecondPage = () => {
   //   const [status] = useState('');
@@ -19,9 +19,10 @@ const SecondPage = () => {
           }
         </SubDesc>
         <CategoryProgressBar scores={[10, 7, 10, 5, 5, 7, 3, 10]} />
+        <CheckIcon circleColor="#efefef" strokeColor="#3E5A8A" />
         <Spacer />
         <Footter>
-          <CheckImage src={Checkbutton1} alt="체크로고" />
+        <CheckIcon circleColor="#4B6394" strokeColor="#efefef" />
           <FooterDesc>
             {
               '어른이 되어서도 마음에 남아 나를 지켜주는 성장 자원\n들이 있습니다. 성장 자원이 풍부할수록 어른이 되었을\n 때 스트레스, 좌절과 같은 부정적인 상황을 스스로\n 회복하는 역량이 높아지게 됩니다.'
@@ -86,13 +87,6 @@ const FooterDesc = styled.p`
   margin: 10px 0px 90px 0px;
   white-space: pre-line;
   text-align: center;
-`;
-
-const CheckImage = styled.img`
-  margin-top: 280px;
-  width: 26px;
-  height: 26px;
-  display: flex;
 `;
 
 const Spacer = styled.div`
