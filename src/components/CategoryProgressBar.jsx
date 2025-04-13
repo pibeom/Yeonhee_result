@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
+import arrowbutton from '../assets/images/arrowbutton.svg';
 
 const categoryData = [
   {
@@ -205,10 +206,6 @@ const CategoryProgressBar = ({ scores }) => {
       </Bar>
 
       <Pagination>
-        <NavButton disabled={currentPage === 0} onClick={() => paginate(0)}>
-          ◀
-        </NavButton>
-
         <AnimatePresence initial={false} custom={direction}>
           <MotionDescription
             key={currentPage}
@@ -229,9 +226,21 @@ const CategoryProgressBar = ({ scores }) => {
           </MotionDescription>
         </AnimatePresence>
 
-        <NavButton disabled={currentPage === 1} onClick={() => paginate(1)}>
-          ▶
-        </NavButton>
+        <ButtonWrapper>
+          <ArrowImage
+            src={arrowbutton}
+            alt="Previous"
+            disabled={currentPage === 0}
+            reverse
+            onClick={() => paginate(0)}
+          />
+          <ArrowImage
+            src={arrowbutton}
+            alt="Next"
+            disabled={currentPage === 1}
+            onClick={() => paginate(1)}
+          />
+        </ButtonWrapper>
       </Pagination>
     </Container>
   );
@@ -294,20 +303,29 @@ const Pagination = styled.div`
   width: 320px;
   height: 400px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  user-select: none;
   position: relative;
+  user-select: none;
   overflow: hidden;
 `;
 
-const NavButton = styled.button`
-  background: none;
-  border: none;
-  font-size: 24px;
-  color: ${({ disabled }) => (disabled ? '#9a9a9a' : '#efefef')};
+const ButtonWrapper = styled.div`
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+`;
+
+const ArrowImage = styled.img`
+  width: 40px;
+  height: 40px;
+  opacity: ${({ disabled }) => (disabled ? 0.4 : 1)};
+  transform: ${({ reverse }) => (reverse ? 'rotate(180deg)' : 'none')};
   cursor: ${({ disabled }) => (disabled ? 'default' : 'pointer')};
-  z-index: 2;
 `;
 
 const MotionDescription = styled(motion.p)`
