@@ -248,7 +248,7 @@ const CategoryProgressBar = ({ scores }) => {
 
 // Styled Components
 const Container = styled.div`
-  background-color: #4b6394;
+  // background-color: #4b6394;
   padding: 30px 0;
   display: flex;
   flex-direction: column;

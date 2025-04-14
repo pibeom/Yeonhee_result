@@ -36,6 +36,12 @@ const RadarGraph = ({ data }) => {
 
   return (
     <RadarWrapper>
+      <Desc>
+        {`자신만의 신념으로 지켜낸 가치와 함께 자라난 당신의 
+          어른 유형을 알아봅니다. 나를 움직이는 주요한 에너지
+          와 스트레스 상황에서 마주하게 되는 함정, 그리고
+          성장 전략을 살펴보세요.`.trim()}
+      </Desc>
       <ChartContainer>
         <svg width="100%" height="100%" viewBox="0 0 390 400">
           {/* 🌈 배경 그리드 영역 (수동 원으로 채우기) */}
@@ -53,7 +59,7 @@ const RadarGraph = ({ data }) => {
               curve="linearClosed"
               borderWidth={0}
               borderColor={{ from: 'color' }}
-              gridLevels={3}
+              gridLevels={4}
               gridShape="circular"
               gridLabelOffset={25}
               enableDots={true}
@@ -118,11 +124,12 @@ const RadarGraph = ({ data }) => {
 const RadarWrapper = styled.div`
   width: 100%;
   max-width: 390px;
-  height: 400px;
+  // height: 400px;
   margin: 0 auto;
-  background-color: #97b6d3;
+  // background-color: #97b6d3;
   padding: 20px 0px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
 `;
@@ -131,6 +138,18 @@ const ChartContainer = styled.div`
   width: 90%;
   height: 90%;
   font-family: 'Freesentation';
+`;
+
+const Desc = styled.p`
+  font-family: Freesentation;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0%;
+  line-height: 28px;
+  color: #efefef;
+  margin: 20px 0px 90px 0px;
+  white-space: pre-line;
+  text-align: center;
 `;
 
 export default RadarGraph;
