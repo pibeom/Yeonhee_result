@@ -53,12 +53,20 @@ const BarContainer = styled.div`
 `;
 
 const BarBackground = styled.div`
-  position: absolute;
-  left: 0;
+ position: absolute;
+  top: -4%;
+  left: -1%;
   width: 100%;
   height: 100%;
+  background-image: repeating-linear-gradient(
+    to right,
+    #9EB0C3,
+    #9EB0C3 2px,
+    transparent 1px,
+    transparent calc(100% / 8)
+  );
   background-color: rgba(255, 255, 255, 0.15);
-  border-radius: 10px;
+  border: 2px solid #9EB0C3;
 `;
 
 const LeftFill = styled.div`
@@ -69,8 +77,6 @@ const LeftFill = styled.div`
   background-color: #e9ebed;
   transform-origin: right center;
   transition: transform 0.4s ease;
-  border-top-left-radius: 10px;
-  border-bottom-left-radius: 10px;
   margin: 0px 2px 0px 0px;
 `;
 
@@ -82,8 +88,6 @@ const RightFill = styled.div`
   background-color: #e9ebed;
   transform-origin: left center;
   transition: transform 0.4s ease;
-  border-top-right-radius: 10px;
-  border-bottom-right-radius: 10px;
 `;
 
 const CenterLine = styled.div`
