@@ -2,11 +2,29 @@ import React, { useState } from 'react';
 import PaginationModal from './PaginationModal';
 import styled from 'styled-components';
 
+const ButtonWithModal = ({
+  buttonText = '다른 버디 유형이 궁금하다면!',
+  cards = [],
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <OpenButton onClick={() => setIsOpen(true)}>{buttonText}</OpenButton>
+      <PaginationModal
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        cards={cards}
+      />
+    </>
+  );
+};
+
 const OpenButton = styled.button`
   width: 220px;
   height: 40px;
-  border-radius: 9999px;
-  border: 1.5px solid white;
+  border-radius: 20px 20px 0px 20px;
+  border: 2px solid white;
   background: transparent;
   color: white;
   font-size: 14px;
@@ -17,18 +35,5 @@ const OpenButton = styled.button`
     background-color: rgba(255, 255, 255, 0.1);
   }
 `;
-
-const ButtonWithModal = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <>
-      <OpenButton onClick={() => setIsOpen(true)}>
-        다른 버디 유형이 궁금하다면!
-      </OpenButton>
-      <PaginationModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
-    </>
-  );
-};
 
 export default ButtonWithModal;
