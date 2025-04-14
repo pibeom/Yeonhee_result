@@ -13,6 +13,7 @@ import card5 from '../assets/images/card-실용주의자.png';
 import card6 from '../assets/images/card-은둔시인.png';
 import card7 from '../assets/images/card-명품조력자.png';
 import card8 from '../assets/images/card-프로헌신러.png';
+import ScorePager from '../components/ScorePager.jsx';
 
 const SecondPage = () => {
   //   const [status] = useState('');
@@ -56,6 +57,13 @@ const SecondPage = () => {
             알아야 합니다.`.trim()}
         </SubDesc>
         <Spacer />
+        {/* <DualScoreBar
+        leftLabel={'존중'}
+        rightLabel={'성장'}
+        leftValue={50}
+        rightValue={50}
+      /> */}
+        <ScorePager />
         <Footter>
           <CheckIcon circleColor="#4B6394" strokeColor="#efefef" />
           <FooterDesc>
