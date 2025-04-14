@@ -2,6 +2,18 @@ import { React } from 'react';
 import styled from 'styled-components';
 import CategoryProgressBar from '../components/CategoryProgressBar.jsx';
 import CheckIcon from '../components/CheckIcon.jsx';
+import ButtonWithModal from '../components/ButtonWithModal.jsx';
+import PipeGraph from '../components/PipeGraph.jsx';
+import backgroundImage from '../assets/images/background.png';
+
+import card1 from '../assets/images/card-세상만끽.png';
+import card2 from '../assets/images/card-천방지축.png';
+import card3 from '../assets/images/card-사랑듬뿍.png';
+import card4 from '../assets/images/card-탐험대장.png';
+import card5 from '../assets/images/card-감정만땅.png';
+import card6 from '../assets/images/card-안전제일.png';
+import card7 from '../assets/images/card-지구평화.png';
+import card8 from '../assets/images/card-어른아이.png';
 
 const SecondPage = () => {
   //   const [status] = useState('');
@@ -9,24 +21,44 @@ const SecondPage = () => {
     <Container>
       <CategorySection>
         <MainDesc>
-          {
-            '사람마다 기질에 따라 강하게 나타나는 유형이\n 있을 뿐, 우리 마음속에는 8가지 유형의 버디가\n 모두 살고 있습니다. '
-          }
+          {`사람마다 기질에 따라 강하게 나타나는 유형이 
+            있을 뿐, 우리 마음속에는 8가지 유형의 버디가
+            모두 살고 있습니다.`.trim()}
         </MainDesc>
         <SubDesc>
-          {
-            '각각의 버디들은 어른이 되어가는 나의 성격에\n 긍정적인 영향을 주는 심리적인 요소로 성장하기도\n 하고, 상처를 받아 삐딱해진 탓에 나를 함정에\n 빠뜨리기도 합니다. '
-          }
+          {`각각의 버디들은 어른이 되어가는 나의 성격에
+            긍정적인 영향을 주는 심리적인 요소로 성장하기도
+            하고, 상처를 받아 삐딱해진 탓에 나를 함정에
+            빠뜨리기도 합니다.`.trim()}
         </SubDesc>
         <CategoryProgressBar scores={[10, 7, 10, 5, 5, 7, 3, 10]} />
-        <CheckIcon circleColor="#efefef" strokeColor="#3E5A8A" />
         <Spacer />
+        <CheckIcon circleColor="#efefef" strokeColor="#3E5A8A" />
+        <SubDesc>
+          {`나답게 살고 싶은 마음이 들 때면, 내 마음속 버디를 
+            떠올려보세요. 순수했던 어린 시절의 당신을 따라가다
+            보면 그 답을 찾는 데 도움이 될 거예요.`.trim()}
+        </SubDesc>
+        <ButtonWithModal
+          buttonText="다른 버디 유형이 궁금하다면!"
+          cards={[card1, card2, card3, card4, card5, card6, card7, card8]}
+        />
+        <Spacer />
+        <PipeGraph
+          data={[
+            { id: 'A', label: 'A', value: 20 },
+            { id: 'B', label: 'B', value: 20 },
+            { id: 'C', label: 'C', value: 35 },
+            { id: 'D', label: 'D', value: 25 },
+          ]}
+        />
         <Footter>
-        <CheckIcon circleColor="#4B6394" strokeColor="#efefef" />
+          <CheckIcon circleColor="#4B6394" strokeColor="#efefef" />
           <FooterDesc>
-            {
-              '어른이 되어서도 마음에 남아 나를 지켜주는 성장 자원\n들이 있습니다. 성장 자원이 풍부할수록 어른이 되었을\n 때 스트레스, 좌절과 같은 부정적인 상황을 스스로\n 회복하는 역량이 높아지게 됩니다.'
-            }
+            {`어른이 되어서도 마음에 남아 나를 지켜주는 성장 자원
+              들이 있습니다. 성장 자원이 풍부할수록 어른이 되었을
+              때 스트레스, 좌절과 같은 부정적인 상황을 스스로
+              회복하는 역량이 높아지게 됩니다.`.trim()}
           </FooterDesc>
         </Footter>
       </CategorySection>
@@ -41,7 +73,11 @@ const Container = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #4b6394; /* 배경색 추후 변경 */
+  // background-color: #4b6394; /* 배경색 추후 변경 */
+  background-image: url(${backgroundImage}); /* ✅ 변수 사용 */
+  background-size: cover;
+  background-position: center;
+  // background-size: cover;
 `;
 
 const CategorySection = styled.div`
@@ -60,7 +96,7 @@ const MainDesc = styled.p`
   letter-spacing: 0%;
   line-height: 28px;
   color: #efefef;
-  margin: 0px 0px 35px 0px;
+  margin: 0px 0px 15px 0px;
   white-space: pre-line;
   text-align: center;
 `;
@@ -72,7 +108,7 @@ const SubDesc = styled.p`
   letter-spacing: 0%;
   line-height: 28px;
   color: #efefef;
-  margin: 0px 0px 90px 0px;
+  margin: 20px 0px 90px 0px;
   white-space: pre-line;
   text-align: center;
 `;
@@ -83,7 +119,7 @@ const FooterDesc = styled.p`
   font-weight: 400;
   letter-spacing: 0%;
   line-height: 28px;
-  color: #858784;
+  color: #4b6394;
   margin: 10px 0px 90px 0px;
   white-space: pre-line;
   text-align: center;

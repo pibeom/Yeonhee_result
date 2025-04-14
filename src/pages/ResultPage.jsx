@@ -1,10 +1,9 @@
 import React from 'react';
 import styled from 'styled-components';
-import PipeGraph from '../components/PipeGraph.jsx';
-import RadarGraph from '../components/RaderGraph.jsx';
 import DualScoreBar from '../components/DualScoreBar.jsx';
 import FirstPage from '../container/FirstPage.jsx';
 import SecondPage from '../container/SecondPage.jsx';
+import ThirdPage from '../container/ThirdPage.jsx';
 
 const ResultPage = () => {
   return (
@@ -14,26 +13,7 @@ const ResultPage = () => {
       <SecondPageTitle> 꿈꾸던 다락방 </SecondPageTitle>
       <SecondPage />
       <ThirdPageTitle> 나의 일상 </ThirdPageTitle>
-      <PipeGraph
-        data={[
-          { id: 'A', label: 'A', value: 20 },
-          { id: 'B', label: 'B', value: 20 },
-          { id: 'C', label: 'C', value: 35 },
-          { id: 'D', label: 'D', value: 25 },
-        ]}
-      />
-      <RadarGraph
-        data={[
-          { 항목: '완벽주의자', 나: 100 },
-          { 항목: '부캐부자', 나: 100 },
-          { 항목: '카멜레온', 나: 15 },
-          { 항목: '리액션천재', 나: 30 },
-          { 항목: '실용주의자', 나: 40 },
-          { 항목: '은둔시인', 나: 70 },
-          { 항목: '명품조력자', 나: 70 },
-          { 항목: '프로헌신러', 나: 70 },
-        ]}
-      />
+      <ThirdPage />
       <DualScoreBar
         leftLabel={'존중'}
         rightLabel={'성장'}
