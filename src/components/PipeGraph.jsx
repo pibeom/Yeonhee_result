@@ -69,6 +69,23 @@ const PipeGraph = ({ data: inputData }) => {
           />
         </ResponsiveWrapper>
       </ChartCanvas>
+      <ChartDesc>{'김아영 님의 성장자원 비율'}</ChartDesc>
+      <ChartList>
+        <Item>
+          <strong>A</strong> 나를 사랑해주고 지켜준 대상들을 의미합니다.
+        </Item>
+        <Item>
+          <strong>B</strong> 사람들에게 받았던 다양한 심리적 지지경험을
+          의미합니다.
+        </Item>
+        <Item>
+          <strong>C</strong> 남들보다 높게 타고난 기질과 나의 강점을 의미합니다.
+        </Item>
+        <Item>
+          <strong>D</strong> 구체적인 기억으로 남아 쉽게 떠올릴 수 있는
+          감각경험을 <br /> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;의미합니다.
+        </Item>
+      </ChartList>
     </ChartWrapper>
   );
 };
@@ -76,7 +93,7 @@ const PipeGraph = ({ data: inputData }) => {
 const ChartWrapper = styled.div`
   width: 100%;
   max-width: 390px;
-  background-color: #1b3052;
+  // background-color: #1b3052;
   padding: 20px 0px;
 `;
 
@@ -100,12 +117,42 @@ const ChartDesc = styled.h3`
   margin-bottom: 30px;
 `;
 
+const ChartList = styled.div`
+  font-family: 'Freesentation';
+  text-align: center;
+  color: #efefef;
+  white-space: pre-line;
+  line-height: 28px;
+  margin-bottom: 30px;
+`;
+
+const Item = styled.div`
+  font-family: 'Freesentation';
+  font-size: 16px;
+  font-weight: 400;
+  color: #efefef;
+  margin-bottom: 12px;
+  line-height: 1.6;
+  text-align: left;
+  max-width: 348px;
+  margin-left: auto;
+  margin-right: auto;
+  white-space: pre-line;
+
+  strong {
+    font-weight: 600;
+    display: inline-block;
+    width: 15px;
+    color: #ffd369; /* 포인트 색상 */
+  }
+`;
+
 const ChartCanvas = styled.div`
   position: relative;
   width: 100%;
   max-width: 300px;
   height: 300px;
-  margin: 0 auto;
+  margin: 50px auto;
   display: flex;
   align-items: center;
   justify-content: center;
