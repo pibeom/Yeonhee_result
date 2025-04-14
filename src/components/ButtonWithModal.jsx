@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import PaginationModal from './PaginationModal';
+import PagenationModal from './PagenationModal';
 import styled from 'styled-components';
 
 const ButtonWithModal = ({
@@ -11,7 +11,7 @@ const ButtonWithModal = ({
   return (
     <>
       <OpenButton onClick={() => setIsOpen(true)}>{buttonText}</OpenButton>
-      <PaginationModal
+      <PagenationModal
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         cards={cards}
