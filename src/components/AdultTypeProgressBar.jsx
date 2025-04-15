@@ -252,13 +252,6 @@ const CategoryProgressBar = ({ scores }) => {
         </AnimatePresence>
 
         <ButtonWrapper>
-          {/* <ArrowImage
-            src={ArrowIcon}
-            alt="Previous"
-            disabled={currentPage === 0}
-            reverse
-            onClick={() => paginate(0)}
-          /> */}
           <ArrowIcon
             size={40}
             color="#efefef"
@@ -277,12 +270,6 @@ const CategoryProgressBar = ({ scores }) => {
             disabled={currentPage === 1}
             onClick={() => paginate(1)}
           />
-          {/* <ArrowImage
-            src={ArrowIcon}
-            alt="Next"
-            disabled={currentPage === 1}
-            onClick={() => paginate(1)}
-          /> */}
         </ButtonWrapper>
       </Pagination>
     </Container>

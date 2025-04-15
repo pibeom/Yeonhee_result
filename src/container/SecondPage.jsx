@@ -15,11 +15,11 @@ import card6 from '../assets/images/card-안전제일.png';
 import card7 from '../assets/images/card-지구평화.png';
 import card8 from '../assets/images/card-어른아이.png';
 
-const SecondPage = () => {
-  //   const [status] = useState('');
+const SecondPage = ({ name }) => {
   return (
     <Container>
       <CategorySection>
+        <Title>꿈꾸던 다락방</Title>
         <MainDesc>
           {`사람마다 기질에 따라 강하게 나타나는 유형이 
             있을 뿐, 우리 마음속에는 8가지 유형의 버디가
@@ -39,10 +39,12 @@ const SecondPage = () => {
             떠올려보세요. 순수했던 어린 시절의 당신을 따라가다
             보면 그 답을 찾는 데 도움이 될 거예요.`.trim()}
         </SubDesc>
+        <ClickText>click!</ClickText>
         <ButtonWithModal
           buttonText="다른 버디 유형이 궁금하다면!"
           cards={[card1, card2, card3, card4, card5, card6, card7, card8]}
         />
+        <Spacer />
         <Spacer />
         <PipeGraph
           data={[
@@ -51,7 +53,10 @@ const SecondPage = () => {
             { id: 'C', label: 'C', value: 35 },
             { id: 'D', label: 'D', value: 25 },
           ]}
+          name={name}
         />
+        <Spacer />
+        <Spacer />
         <Footter>
           <CheckIcon circleColor="#4B6394" strokeColor="#efefef" />
           <FooterDesc>
@@ -67,6 +72,7 @@ const SecondPage = () => {
 };
 
 const Container = styled.div`
+  margin-top: 400px;
   width: 390px;
   min-height: 100vh;
   border-radius: 20px 20px 0px 0px;
@@ -81,7 +87,7 @@ const Container = styled.div`
 `;
 
 const CategorySection = styled.div`
-  margin-top: 80px;
+  // margin-top: 80px;
   width: 390px;
   min-height: 100vh;
   display: flex;
@@ -120,7 +126,7 @@ const FooterDesc = styled.p`
   letter-spacing: 0%;
   line-height: 28px;
   color: #4b6394;
-  margin: 10px 0px 90px 0px;
+  margin: 20px 0px 90px 0px;
   white-space: pre-line;
   text-align: center;
 `;
@@ -136,7 +142,22 @@ const Footter = styled.div`
   justify-content: center;
   width: 390px;
   height: 450px;
-  background: linear-gradient(to bottom, transparent 0%, #ffffff 100%);
+  background: linear-gradient(to bottom, transparent 0%, #f8f9fa 100%);
+`;
+const Title = styled.h2`
+  font-family: Freesentation;
+  margin: 130px 0px 40px 0px;
+  color: #4b6394;
+  font-size: 24px;
+  font-weight: 600;
+  padding: 15px 0px;
 `;
 
+const ClickText = styled.span`
+  // font-family: Freesentation;
+  margin: 13px 0px;
+  color: #a5b0c6;
+  font-size: 18px;
+  font-weight: 100;
+`;
 export default SecondPage;

@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
+import { motion } from 'framer-motion';
 
 const DualScoreBar = ({
   leftValue = 0,
@@ -11,29 +12,86 @@ const DualScoreBar = ({
   const left = clamp(leftValue);
   const right = clamp(rightValue);
 
+  const [isAnimating, setIsAnimating] = useState(true);
+  const [leftProgress, setLeftProgress] = useState(0);
+  const [rightProgress, setRightProgress] = useState(0);
+
+  useEffect(() => {
+    const duration = 1000;
+    const start = performance.now();
+
+    const animate = (now) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+
+      setLeftProgress(Math.round(left * progress));
+      setRightProgress(Math.round(right * progress));
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setIsAnimating(false);
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [left, right]);
+
+  // 너비를 절반 기준으로 계산
+  const leftWidth = leftProgress / 2;
+  const rightWidth = rightProgress / 2;
+
   return (
     <Wrapper>
       <BarContainer>
         <BarBackground />
-        <LeftFill style={{ transform: `scaleX(${left / 100})` }} />
-        <RightFill style={{ transform: `scaleX(${right / 100})` }} />
         <CenterLine />
 
-        {/* 왼쪽 인디케이터 */}
-        {left > 0 && (
-          <LabelWithTriangle style={{ left: `calc(50% - ${left / 2}%)` }}>
-            <Triangle />
-            <LabelText>{leftLabel}</LabelText>
-          </LabelWithTriangle>
-        )}
+        {/* 왼쪽 Fill */}
+        <Fill
+          as={motion.div}
+          initial={{ width: 0 }}
+          animate={{ width: `${leftWidth}%` }}
+          transition={{ duration: 0.4 }}
+          style={{
+            right: '50%',
+            transformOrigin: 'right',
+          }}
+        />
 
-        {/* 오른쪽 인디케이터 */}
-        {right > 0 && (
-          <LabelWithTriangle style={{ left: `calc(50% + ${right / 2}%)` }}>
-            <Triangle />
-            <LabelText>{rightLabel}</LabelText>
-          </LabelWithTriangle>
-        )}
+        {/* 오른쪽 Fill */}
+        <Fill
+          as={motion.div}
+          initial={{ width: 0 }}
+          animate={{ width: `${rightWidth}%` }}
+          transition={{ duration: 0.4 }}
+          style={{
+            left: '50%',
+            transformOrigin: 'left',
+          }}
+        />
+
+        {/* 왼쪽 라벨 */}
+        <LabelWithTriangle
+          style={{
+            left: `calc(50% - ${leftWidth}%)`,
+          }}
+        >
+          <Triangle />
+          <LabelText>{isAnimating ? leftLabel : `${leftProgress}%`}</LabelText>
+        </LabelWithTriangle>
+
+        {/* 오른쪽 라벨 */}
+        <LabelWithTriangle
+          style={{
+            left: `calc(50% + ${rightWidth}%)`,
+          }}
+        >
+          <Triangle />
+          <LabelText>
+            {isAnimating ? rightLabel : `${rightProgress}%`}
+          </LabelText>
+        </LabelWithTriangle>
       </BarContainer>
     </Wrapper>
   );
@@ -41,7 +99,7 @@ const DualScoreBar = ({
 
 const Wrapper = styled.div`
   width: 100%;
-  max-width: 360px;
+  max-width: 320px;
   background-color: #97b6d3;
   padding: 40px 15px;
 `;
@@ -49,45 +107,30 @@ const Wrapper = styled.div`
 const BarContainer = styled.div`
   position: relative;
   height: 20px;
-  background-color: transparent;
+  width: 100%;
 `;
 
 const BarBackground = styled.div`
- position: absolute;
+  position: absolute;
   top: -4%;
   left: -1%;
   width: 100%;
   height: 100%;
   background-image: repeating-linear-gradient(
     to right,
-    #9EB0C3,
-    #9EB0C3 2px,
+    #9eb0c3,
+    #9eb0c3 2px,
     transparent 1px,
     transparent calc(100% / 8)
   );
   background-color: rgba(255, 255, 255, 0.15);
-  border: 2px solid #9EB0C3;
+  border: 2px solid #9eb0c3;
 `;
 
-const LeftFill = styled.div`
+const Fill = styled(motion.div)`
   position: absolute;
-  right: 50%;
-  width: 50%;
   height: 100%;
   background-color: #e9ebed;
-  transform-origin: right center;
-  transition: transform 0.4s ease;
-  margin: 0px 2px 0px 0px;
-`;
-
-const RightFill = styled.div`
-  position: absolute;
-  left: 50%;
-  width: 50%;
-  height: 100%;
-  background-color: #e9ebed;
-  transform-origin: left center;
-  transition: transform 0.4s ease;
 `;
 
 const CenterLine = styled.div`
@@ -96,7 +139,8 @@ const CenterLine = styled.div`
   top: 0;
   width: 1px;
   height: 100%;
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(107, 107, 107, 0.8);
+  z-index: 2;
 `;
 
 const LabelWithTriangle = styled.div`

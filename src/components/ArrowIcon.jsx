@@ -3,8 +3,8 @@ const ArrowIcon = ({
   color = '#FFFFFF',
   background = '#94BADA',
   reverse = false,
-  onClick, // ← 추가
-  disabled = false, // ← 선택적
+  onClick,
+  disabled = false,
 }) => {
   const rotation = reverse ? 'rotate(180deg)' : 'none';
   const pointer = disabled ? 'default' : 'pointer';
@@ -12,7 +12,7 @@ const ArrowIcon = ({
 
   return (
     <div
-      onClick={!disabled ? onClick : undefined} // ← 적용
+      onClick={!disabled ? onClick : undefined}
       style={{
         width: size,
         height: size,

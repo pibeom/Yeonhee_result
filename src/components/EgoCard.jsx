@@ -1,31 +1,53 @@
-import { React, useState } from 'react';
+import React from 'react';
 import styled from 'styled-components';
-import GaugeGraph from '../components/GaugeGraph.jsx';
+import GaugeGraph from './GaugeGraph';
 
-const EgoCard = ({ name, level, description, interpretation }) => {
-  const [status, setStatus] = useState('');
+const EgoCard = ({ name, score, cardTitle, descriptions, interpretations }) => {
+  // 상태별 구분 함수
+  const getStatus = (score) => {
+    if (score <= 6) return '낮음';
+    if (score <= 15) return '보통';
+    return '높음';
+  };
+
+  const status = getStatus(score);
+  const percentage = Math.round((score / 24) * 100);
+
+  // 상태에 맞는 설명과 해석을 가져오는 함수
+  const descriptionText = descriptions[status] || ''; // '낮음', '보통', '높음'에 맞는 설명을 가져옴
+  const interpretationText = interpretations[status] || ''; // '낮음', '보통', '높음'에 맞는 해석을 가져옴
+
+  // 문자열로 변환하는 함수 (객체가 아니라 문자열만 들어가야 함)
+  const createMarkup = (text) => {
+    if (typeof text !== 'string') {
+      console.error('Expected a string, but received:', text);
+      return { __html: '' }; // 객체가 아니라 문자열을 반환
+    }
+    return { __html: text.replace(/\n/g, '<br />') }; // \n을 <br />로 변환
+  };
+
   return (
     <Card>
-      <Title>{name} 님의 자아강도</Title>
-      <Description>
-        {description ||
-          '삶의 다양한 문제들을 의연하게 해결해 나가고 싶지만,\n 현실적인 문제에 부딪혀 타협하거나 양보하게 되는\n 상황을 자주 마주하고 있네요.'}
-      </Description>
+      <Title>
+        {name} 님의 {cardTitle}
+      </Title>
+
+      {/* 상태에 맞는 설명 출력 */}
+      <Description dangerouslySetInnerHTML={createMarkup(descriptionText)} />
+
       <ChartWrapper>
-        <GaugeGraph
-          value={50}
-          unit="%"
-          level={status}
-          onStatusChange={setStatus}
-        />
+        <GaugeGraph value={percentage} unit="%" level={status} />
       </ChartWrapper>
-      <Interpretation>
-        {interpretation ||
-          '나도 모르게 찾아오는 불안이나 부정적인 생각에 새로\n운 것을 시도하기보다는 안전한 선택을 통해 스스로를\n 지켜내고 있을 거예요.'}
-      </Interpretation>
+
+      {/* 상태에 맞는 해석 출력 */}
+      <Interpretation
+        dangerouslySetInnerHTML={createMarkup(interpretationText)}
+      />
     </Card>
   );
 };
+
+export default EgoCard;
 
 const Card = styled.div`
   width: 100%;
@@ -34,7 +56,6 @@ const Card = styled.div`
   background-color: #8fadca;
   color: white;
   text-align: center;
-  // margin-bottom: 300px;
 `;
 
 const Title = styled.h2`
@@ -49,10 +70,8 @@ const Description = styled.p`
   font-family: Freesentation;
   font-size: 18px;
   font-weight: 400;
-  letter-spacing: 0%;
   line-height: 1.4;
   color: #f3f6f9;
-  white-space: pre-line;
   margin: 50px 0 20px 0;
 `;
 
@@ -67,10 +86,6 @@ const Interpretation = styled.p`
   font-family: Freesentation;
   font-size: 18px;
   font-weight: 400;
-  letter-spacing: 0%;
   line-height: 1.4;
   color: #f3f6f9;
-  white-space: pre-line;
 `;
-
-export default EgoCard;

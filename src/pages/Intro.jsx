@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import Dialogue from '../components/Dialogue.jsx';
 import NumberKeypad from '../components/NumberKeypad.jsx';
@@ -11,10 +12,18 @@ import LoadingButton from '../components/LoadingButton.jsx';
 const Intro = () => {
   const [step, setStep] = useState(1);
   const [name, setName] = useState('');
+  const navigate = useNavigate();
 
   const handleComplete = (value) => {
-    if (step === 3) setName(value);
-    setStep((prevStep) => prevStep + 1);
+    const nextStep = step + 1;
+
+    if (nextStep === 4) {
+      // value로 바로 넘겨주기
+      navigate('/resultpage', { state: { name: value } });
+    } else {
+      if (step === 3) setName(value); // 상태 저장은 유지해도 무방
+      setStep(nextStep);
+    }
   };
 
   return (
@@ -53,6 +62,8 @@ const Intro = () => {
     </Container>
   );
 };
+
+export default Intro;
 
 const Container = styled.div`
   display: flex;
@@ -101,5 +112,3 @@ const FinalName = styled.h2`
   color: #858784;
   text-align: center;
 `;
-
-export default Intro;

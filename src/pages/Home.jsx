@@ -12,7 +12,7 @@ const Home = () => {
 
   return (
     <Container>
-      <HomeImage src={image} alt="Home" onClick={handleClick} />
+      <HomeImage src={image} alt="집이미지" onClick={handleClick} />
     </Container>
   );
 };

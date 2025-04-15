@@ -1,28 +1,27 @@
 import React from 'react';
 import styled from 'styled-components';
-import DualScoreBar from '../components/DualScoreBar.jsx';
+import { useLocation } from 'react-router-dom';
 import FirstPage from '../container/FirstPage.jsx';
 import SecondPage from '../container/SecondPage.jsx';
 import ThirdPage from '../container/ThirdPage.jsx';
+import OutroPage from '../container/Outro.jsx';
 
 const ResultPage = () => {
+  const { state } = useLocation();
+  const name = state?.name || '사용자';
   return (
     <Container>
       <FirstPageTitle> 나는 어떤 사람일까? </FirstPageTitle>
-      <FirstPage />
-      <SecondPageTitle> 꿈꾸던 다락방 </SecondPageTitle>
-      <SecondPage />
+      <FirstPage name={name} />
+      <SecondPage name={name} />
       <ThirdPageTitle> 나의 일상 </ThirdPageTitle>
-      <ThirdPage />
-      <DualScoreBar
-        leftLabel={'존중'}
-        rightLabel={'성장'}
-        leftValue={55}
-        rightValue={80}
-      />
+      <ThirdPage name={name} />
+      <OutroPage name={name} />
     </Container>
   );
 };
+
+export default ResultPage;
 
 const Container = styled.div`
   width: 390px;
@@ -43,15 +42,6 @@ const FirstPageTitle = styled.h2`
   margin: 760px 0px 15px 0px;
 `;
 
-const SecondPageTitle = styled.h2`
-  font-family: 'Freesentation';
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: 0%;
-  color: #4b6394;
-  margin: 760px 0px 15px 0px;
-`;
-
 const ThirdPageTitle = styled.h2`
   font-family: 'Freesentation';
   font-size: 24px;
@@ -60,4 +50,3 @@ const ThirdPageTitle = styled.h2`
   color: #97b6d3;
   margin: 760px 0px 15px 0px;
 `;
-export default ResultPage;

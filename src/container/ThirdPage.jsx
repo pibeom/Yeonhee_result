@@ -15,8 +15,13 @@ import card7 from '../assets/images/card-명품조력자.png';
 import card8 from '../assets/images/card-프로헌신러.png';
 import ScorePager from '../components/ScorePager.jsx';
 
-const SecondPage = () => {
-  //   const [status] = useState('');
+const ThirdPage = ({ name }) => {
+  const scoreList = [
+    { left: 50, right: 75 },
+    { left: 40, right: 60 },
+    { left: 55, right: 45 },
+    { left: 10, right: 80 },
+  ];
   return (
     <Container>
       <AdultTypeSection>
@@ -32,13 +37,7 @@ const SecondPage = () => {
             { 항목: '프로헌신러', 나: 70 },
           ]}
         />
-        <MainDesc> 김아영 님의 성인유형 </MainDesc>
-        <SubDesc>
-          {`각각의 버디들은 어른이 되어가는 나의 성격에
-            긍정적인 영향을 주는 심리적인 요소로 성장하기도
-            하고, 상처를 받아 삐딱해진 탓에 나를 함정에
-            빠뜨리기도 합니다.`.trim()}
-        </SubDesc>
+        <MainDesc> {name} 님의 성인아이 유형 </MainDesc>
         <AdultTypeProgressBar scores={[10, 7, 10, 5, 5, 7, 3, 10]} />
         <Spacer />
         <ButtonWithModal
@@ -57,20 +56,17 @@ const SecondPage = () => {
             알아야 합니다.`.trim()}
         </SubDesc>
         <Spacer />
-        {/* <DualScoreBar
-        leftLabel={'존중'}
-        rightLabel={'성장'}
-        leftValue={50}
-        rightValue={50}
-      /> */}
-        <ScorePager />
+        <ScorePager scores={scoreList} />
+        <Spacer />
         <Footter>
-          <CheckIcon circleColor="#4B6394" strokeColor="#efefef" />
+          <CheckIcon circleColor="#f8f9fa" strokeColor="#97B6D3" />
           <FooterDesc>
-            {`어른이 되어서도 마음에 남아 나를 지켜주는 성장 자원
-              들이 있습니다. 성장 자원이 풍부할수록 어른이 되었을
-              때 스트레스, 좌절과 같은 부정적인 상황을 스스로
-              회복하는 역량이 높아지게 됩니다.`.trim()}
+            {`너무 한가지 신념만을 고수하다 보면 때론 나의 
+              중심을 크게 벗어나 헤메이게 될 수도 있습니다.
+
+              개개인의 신념 그래프 모양은 조금씩 다를 수 
+              있습니다. 하지만 한 쪽으로 지나치게 치우지지 
+              않는 것을 추천합니다.`.trim()}
           </FooterDesc>
         </Footter>
       </AdultTypeSection>
@@ -127,8 +123,8 @@ const FooterDesc = styled.p`
   font-weight: 400;
   letter-spacing: 0%;
   line-height: 28px;
-  color: #4b6394;
-  margin: 10px 0px 90px 0px;
+  color: #858784;
+  margin: 20px 0px 90px 0px;
   white-space: pre-line;
   text-align: center;
 `;
@@ -158,4 +154,4 @@ const Footter = styled.div`
   background: linear-gradient(to bottom, transparent 0%, #ffffff 100%);
 `;
 
-export default SecondPage;
+export default ThirdPage;

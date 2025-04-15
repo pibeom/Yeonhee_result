@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ResponsivePie } from '@nivo/pie';
 import styled from 'styled-components';
 
-const PipeGraph = ({ data: inputData }) => {
+const PipeGraph = ({ data: inputData, name = '사용자' }) => {
   const [chartData, setChartData] = useState([]);
   const [isFirstRender, setIsFirstRender] = useState(true);
 
@@ -69,7 +69,7 @@ const PipeGraph = ({ data: inputData }) => {
           />
         </ResponsiveWrapper>
       </ChartCanvas>
-      <ChartDesc>{'김아영 님의 성장자원 비율'}</ChartDesc>
+      <ChartDesc>{name} 님의 성장자원 비율</ChartDesc>
       <ChartList>
         <Item>
           <strong>A</strong> 나를 사랑해주고 지켜준 대상들을 의미합니다.
@@ -89,6 +89,8 @@ const PipeGraph = ({ data: inputData }) => {
     </ChartWrapper>
   );
 };
+
+export default PipeGraph;
 
 const ChartWrapper = styled.div`
   width: 100%;
@@ -178,5 +180,3 @@ const OuterCircleGlow = styled.div`
   pointer-events: none;
   z-index: 1;
 `;
-
-export default PipeGraph;
