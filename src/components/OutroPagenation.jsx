@@ -1,0 +1,216 @@
+import React from 'react';
+import styled from 'styled-components';
+import RotatingCards from '../components/RotatingCards';
+import outrobackimg from '../assets/images/outrobackimg.png';
+import intersect from '../assets/images/intersect.png';
+import intersectc from '../assets/images/intersectc.png';
+import photolog from '../assets/images/photolog.png';
+import budyroom from '../assets/images/budyroom.png';
+
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+
+const OutroPagenation = ({ name, step, onOpenModal }) => {
+  return (
+    <Container>
+      <ProgressContainer>
+        <Bar>
+          <Step active={step === 1} />
+          <Step active={step === 2} />
+          <Step active={step === 3} />
+        </Bar>
+      </ProgressContainer>
+
+      {/* 페이지별 내용 */}
+      <PageContent>
+        {step === 1 && (
+          <>
+            <MainDesc>{name} 님이 답변한 기록을 모두 확인 했어요!</MainDesc>
+            <Outrobackimg src={outrobackimg} alt="물결배경1" />
+            <Photolog src={photolog} alt="서류보는 여자사진" />
+            <SubDescA>{`이제 화면을 오른쪽으로 넘겨 ${name} 님의 
+            사진 기록을 확인해 볼까요?`}</SubDescA>
+          </>
+        )}
+        {step === 2 && (
+          <>
+            <Intersect src={intersect} alt="물결배경2" />
+            <Budyroom src={budyroom} alt="버디방 그래픽" />
+            <SubDescB>{`버디의 방 안, 
+액자 속 ${name} 님의 모습을 
+혹시 발견하셨나요? `}</SubDescB>
+          </>
+        )}
+        {step === 3 && (
+          <>
+            <Intersectc src={intersectc} alt="물결배경3" />
+            <RotatingCards />
+            <SubDescC>{`쳇바퀴를 돌듯 지겨운 일상에 
+억지로 몸을 맞추어 살아가고 있지는 않나요?`}</SubDescC>
+          </>
+        )}
+      </PageContent>
+
+      {/* 모달 버튼: 2번째와 3번째 페이지에만 표시 */}
+      {(step === 2 || step === 3) && (
+        <ModalButton onClick={onOpenModal}>나의 모습 확인하기</ModalButton>
+      )}
+    </Container>
+  );
+};
+
+export default OutroPagenation;
+
+const Container = styled.div`
+  width: 390px;
+  //   min-height: 100vh;
+  border-radius: 20px 20px 0px 0px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  margin-top: 200px;
+`;
+
+const MainDesc = styled.p`
+  font-family: Freesentation;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0%;
+  line-height: 28px;
+  color: #adadad;
+  margin: 0px 0px 35px 0px;
+  white-space: pre-line;
+  text-align: center;
+`;
+
+const ProgressContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  //   background-color: #f8f9fa;
+  //   padding-top: 80px;
+  position: absolute;
+  top: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+`;
+
+const Bar = styled.div`
+  display: flex;
+  background-color: #e1e1e1;
+  width: 173px;
+  height: 2px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  align-items: center;
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.336);
+`;
+
+const Step = styled.div`
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: ${({ active }) => (active ? '#97B6D3' : '#e1e1e1')};
+  color: ${({ active }) => (active ? 'white' : 'inherit')};
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.336);
+  transition:
+    background 0.3s,
+    color 0.3s;
+`;
+
+const ModalButton = styled.button`
+  position: absolute;
+  top: 640px;
+  width: 80%;
+  height: 50px;
+  background-color: #efefef;
+  font-family: Freesentation;
+  font-size: 20px;
+  font-weight: 600;
+  color: #858784;
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0px 4px 10px rgba(0, 0, 2, 0);
+`;
+
+const PageContent = styled.div`
+  position: relative;
+  margin-top: 100px;
+  text-align: center;
+  height: 100%;
+`;
+
+const SubDescA = styled.h2`
+  position: absolute;
+  top: 450px;
+  left: 60px;
+  font-size: 16px;
+  color: #efefef;
+  margin-bottom: 10px;
+  white-space: pre-line;
+  line-height: 1.6;
+`;
+
+const SubDescB = styled.h2`
+  position: absolute;
+  top: 430px;
+  left: 105px;
+  font-size: 16px;
+  color: #efefef;
+  margin-bottom: 10px;
+  white-space: pre-line;
+  line-height: 1.6;
+`;
+
+const SubDescC = styled.h2`
+  position: absolute;
+  top: 450px;
+  left: 60px;
+  font-size: 16px;
+  color: #efefef;
+  margin-bottom: 10px;
+  white-space: pre-line;
+  line-height: 1.6;
+`;
+
+const Outrobackimg = styled.img`
+  margin-top: 175px;
+  max-width: 100%;
+  max-height: 100%;
+`;
+
+const Intersectc = styled.img`
+  margin-top: 215px;
+  max-width: 100%;
+  max-height: 100%;
+`;
+
+const Photolog = styled.img`
+  position: absolute;
+  top: 70px;
+  left: 50px;
+  max-width: 100%;
+  max-height: 100%;
+`;
+
+const Intersect = styled.img`
+  margin-top: 236px;
+  max-width: 100%;
+  max-height: 100%;
+`;
+
+const Budyroom = styled.img`
+  position: absolute;
+  top: 39px;
+  left: 50px;
+  max-width: 100%;
+  max-height: 100%;
+`;
