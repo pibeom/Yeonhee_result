@@ -40,6 +40,7 @@ const ThirdPage = ({ name }) => {
         <MainDesc> {name} 님의 성인아이 유형 </MainDesc>
         <AdultTypeProgressBar scores={[10, 7, 10, 5, 5, 7, 3, 10]} />
         <Spacer />
+        <ClickText>click!</ClickText>
         <ButtonWithModal
           buttonText="다른 성인아이 유형이 궁금하다면!"
           cards={[card1, card2, card3, card4, card5, card6, card7, card8]}
@@ -144,6 +145,14 @@ const Spacer = styled.div`
   height: 300px; /* 원하는 만큼 조절 가능 */
 `;
 
+const ClickText = styled.span`
+  // font-family: Freesentation;
+  margin: 13px 0px;
+  color: #efefef;
+  font-size: 18px;
+  font-weight: 100;
+`;
+
 const Footter = styled.div`
   display: flex;
   flex-direction: column;
@@ -151,7 +160,7 @@ const Footter = styled.div`
   justify-content: center;
   width: 390px;
   height: 450px;
-  background: linear-gradient(to bottom, transparent 0%, #ffffff 100%);
+  background: linear-gradient(to bottom, transparent 0%, #f8f8f8 100%);
 `;
 
 export default ThirdPage;

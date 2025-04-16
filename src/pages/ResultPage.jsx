@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import FirstPage from '../container/FirstPage.jsx';
 import SecondPage from '../container/SecondPage.jsx';
 import ThirdPage from '../container/ThirdPage.jsx';
-import OutroPage from '../container/Outro.jsx';
+import OutroPage from '../container/OutroPage.jsx';
 
 const ResultPage = () => {
   const { state } = useLocation();
