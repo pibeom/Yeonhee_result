@@ -18,10 +18,9 @@ const Intro = () => {
     const nextStep = step + 1;
 
     if (nextStep === 4) {
-      // value로 바로 넘겨주기
       navigate('/resultpage', { state: { name: value } });
     } else {
-      if (step === 3) setName(value); // 상태 저장은 유지해도 무방
+      if (step === 3) setName(value);
       setStep(nextStep);
     }
   };
