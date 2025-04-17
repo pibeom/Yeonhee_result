@@ -297,7 +297,7 @@ const Bar = styled.div`
     position: absolute;
     top: 6px;
     width: 150px;
-    left: 18px;
+    left: 22px;
     height: 3px;
     background-color: #8faac5;
     z-index: 0;

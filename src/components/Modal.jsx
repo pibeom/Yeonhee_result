@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
+import Slider from 'react-slick';
+
 import photoframe from '../assets/images/photoframe.png';
 import yourphoto from '../assets/images/yourphoto.png';
 import backicon from '../assets/images/backicon.svg';
@@ -24,12 +26,14 @@ import userphoto07 from '../assets/images/userphoto07.png';
 import userphoto08 from '../assets/images/userphoto08.png';
 import userphoto09 from '../assets/images/userphoto09.png';
 
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+
 const Modal = ({ step, onClose }) => {
   const canvasRef = useRef(null);
   const [mergedImage, setMergedImage] = useState(null);
+  const [mergedImages, setMergedImages] = useState([]);
   const [currentPage, setCurrentPage] = useState(0);
-  const startX = useRef(null);
-  const [isDragging, setIsDragging] = useState(false);
 
   const photoFrames = [
     dailyframe01,
@@ -72,6 +76,22 @@ const Modal = ({ step, onClose }) => {
       img.src = src;
     });
 
+  const mergeImagesReturn = async (photoSrc, frameSrc) => {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+
+    const photoImg = await loadImage(photoSrc);
+    const frameImg = await loadImage(frameSrc);
+
+    canvas.width = frameImg.width;
+    canvas.height = frameImg.height;
+
+    ctx.drawImage(photoImg, 0, 0, frameImg.width, frameImg.height);
+    ctx.drawImage(frameImg, 0, 0, frameImg.width, frameImg.height);
+
+    return canvas.toDataURL('image/png');
+  };
+
   const mergeImages = async (photoSrc, frameSrc) => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
@@ -96,35 +116,36 @@ const Modal = ({ step, onClose }) => {
     if (step === 2) {
       mergeImages(yourphoto, photoframe);
     } else if (step === 3) {
-      mergeImages(userPhotos[currentPage], photoFrames[currentPage]);
+      const prepare = async () => {
+        const list = await Promise.all(
+          userPhotos.map((photo, i) =>
+            mergeImagesReturn(photo, photoFrames[i]),
+          ),
+        );
+        setMergedImages(list);
+      };
+      prepare();
     }
-  }, [step, currentPage]);
+  }, [step]);
 
   const handleDownload = () => {
-    if (!mergedImage) return;
+    const imageToDownload =
+      step === 2 ? mergedImage : mergedImages[currentPage];
+    if (!imageToDownload) return;
     const link = document.createElement('a');
-    link.href = mergedImage;
+    link.href = imageToDownload;
     link.download = `photo-${currentPage + 1}.png`;
     link.click();
   };
 
-  const handleTouchStart = (e) => {
-    startX.current = e.touches[0].clientX;
-    setIsDragging(true);
-  };
-
-  const handleTouchEnd = (e) => {
-    if (!isDragging) return;
-    setIsDragging(false);
-
-    const endX = e.changedTouches[0].clientX;
-    const deltaX = startX.current - endX;
-
-    if (deltaX > 50 && currentPage < 8) {
-      setCurrentPage((prev) => prev + 1);
-    } else if (deltaX < -50 && currentPage > 0) {
-      setCurrentPage((prev) => prev - 1);
-    }
+  const sliderSettings = {
+    dots: true,
+    infinite: false,
+    speed: 500,
+    arrows: false,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    afterChange: (index) => setCurrentPage(index),
   };
 
   return (
@@ -137,18 +158,22 @@ const Modal = ({ step, onClose }) => {
           <Title>{step === 2 ? '그때의 모습' : '나의 일상'}</Title>
         </ModalHeader>
 
-        <Content onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+        <Content>
           <canvas ref={canvasRef} style={{ display: 'none' }} />
-          {mergedImage && <MergedImage src={mergedImage} alt="합쳐진 이미지" />}
-        </Content>
+          {step === 2 && mergedImage && (
+            <MergedImage src={mergedImage} alt="합쳐진 이미지" />
+          )}
 
-        {step === 3 && (
-          <DotPagination>
-            {userPhotos.map((_, i) => (
-              <Dot key={i} active={i === currentPage} />
-            ))}
-          </DotPagination>
-        )}
+          {step === 3 && mergedImages.length > 0 && (
+            <StyledSlider {...sliderSettings}>
+              {mergedImages.map((img, i) => (
+                <Slide key={i}>
+                  <MergedImage src={img} alt={`슬라이드 ${i}`} />
+                </Slide>
+              ))}
+            </StyledSlider>
+          )}
+        </Content>
 
         <DownloadButton onClick={handleDownload}>다운로드 받기</DownloadButton>
       </ModalBox>
@@ -216,26 +241,24 @@ const Content = styled.div`
   color: #666;
   line-height: 1.6;
   white-space: pre-line;
-  margin: 20px 0;
   width: 100%;
   display: flex;
   justify-content: center;
+  flex-direction: column;
+  align-items: center;
 `;
 
 const DownloadButton = styled.button`
-  display: flex;
   margin-bottom: 20px;
   background-color: #efefef;
   color: #858784;
   border: none;
-  padding: 10px 90px;
+  padding: 15px 90px;
   border-radius: 10px;
   cursor: pointer;
   font-family: Freesentation;
   font-size: 20px;
   font-weight: 600;
-  align-items: center;
-  justify-content: center;
 `;
 
 const MergedImage = styled.img`
@@ -243,18 +266,33 @@ const MergedImage = styled.img`
   height: auto;
 `;
 
-const DotPagination = styled.div`
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 10px;
+const StyledSlider = styled(Slider)`
+  width: 100%;
+  .slick-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .slick-dots {
+    position: relative;
+    margin-top: 20px; /* 슬라이드와의 간격 추가 */
+    display: flex !important;
+    justify-content: center;
+    gap: 0px; /* dot 간격 조절 */
+    padding-bottom: 10px;
+  }
+  .slick-dots li button:before {
+    font-size: 8px;
+    color: #c4c4c4; /* dot 색상 */
+    opacity: 1;
+  }
+  .slick-dots li.slick-active button:before {
+    color: #666; /* 활성화된 dot 색상 */
+  }
 `;
 
-const Dot = styled.div`
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: ${({ active }) => (active ? '#97B6D3' : '#ccc')};
-  transition: background-color 0.3s;
+const Slide = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
 `;

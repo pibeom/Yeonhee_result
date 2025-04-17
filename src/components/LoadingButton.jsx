@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 
-const LoadingButton = ({ duration = 5000, nextPage = '/resultpage' }) => {
+const LoadingButton = ({ duration = 5000, onComplete }) => {
   const [progress, setProgress] = useState(0);
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const start = Date.now();
@@ -25,8 +23,8 @@ const LoadingButton = ({ duration = 5000, nextPage = '/resultpage' }) => {
   }, [duration]);
 
   const handleClick = () => {
-    if (!loading) {
-      navigate(nextPage);
+    if (!loading && onComplete) {
+      onComplete();
     }
   };
 

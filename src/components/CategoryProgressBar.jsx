@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
-import arrowbutton from '../assets/images/arrowbutton.svg';
+import ArrowIcon from '../components/ArrowIcon.jsx';
 
 const categoryData = [
   {
@@ -108,11 +108,12 @@ const categoryData = [
     안정감을 느끼는 유형입니다.
 
 
-    내향적인 성향으로, 소소하게 혼자 시간을 보내는 것을
-    좋아하기 때문에 어릴 적 큰 사고를 치는 경우가 적습니
-    다. 충분한 시간을 두고 자기 페이스를 존중받을 때 수
-    행 능력이 높아지기 때문에, 이들을 잘 이해해 주고 기
-    다려줄 수 있는 사람과 함께 성장하는 것이 좋습니다.
+    안전지향적이며 내향적인 성향으로, 소소하게 혼자 
+    시간을 보내는 것을 좋아하기 때문에 어릴 적 큰 사고를
+    치는 경우가 적습니다. 충분한 시간을 두고 자기 페이
+    스를 존중받을 때 수행 능력이 높아지기 때문에, 이들
+    을 잘 이해해 주고 기다려줄 수 있는 사람과 함께 
+    성장하는 것이 좋습니다.
 
     심리적 기능 : 안정, 인내심, 현실성
     함정 : 불안, 강박
@@ -128,7 +129,7 @@ const categoryData = [
 
     갈등을 싫어하기 때문에 주변 사람들이 불화 없이 행복
     하다면 그걸로 만족합니다. 반려동물을 키우거나, 주변
-    의 동/식물을 돌보는 것을 좋아합니다. 평화에 위협을
+    의 동식물을 돌보는 것을 좋아합니다. 평화에 위협을
     주는 스트레스 상황에 놓일 경우, 과한 책임감에 짓눌
     려 지나치게 감성적인 대처를 하거나 아예 숨어버리기
     도 합니다. 불가피한 문제 상황과 마주하고 견뎌낼 수
@@ -227,15 +228,20 @@ const CategoryProgressBar = ({ scores }) => {
         </AnimatePresence>
 
         <ButtonWrapper>
-          <ArrowImage
-            src={arrowbutton}
+          <ArrowIcon
+            size={40}
+            color="#efefef"
+            background="#4B6394"
+            true
             alt="Previous"
             disabled={currentPage === 0}
-            reverse
             onClick={() => paginate(0)}
           />
-          <ArrowImage
-            src={arrowbutton}
+          <ArrowIcon
+            size={40}
+            color="#efefef"
+            background="#4B6394"
+            reverse
             alt="Next"
             disabled={currentPage === 1}
             onClick={() => paginate(1)}
@@ -267,7 +273,7 @@ const Bar = styled.div`
     position: absolute;
     top: 6px;
     width: 150px;
-    left: 18px;
+    left: 22px;
     height: 3px;
     background-color: rgb(59, 79, 121);
     z-index: 0;
@@ -318,14 +324,6 @@ const ButtonWrapper = styled.div`
   display: flex;
   justify-content: center;
   gap: 60px;
-`;
-
-const ArrowImage = styled.img`
-  width: 40px;
-  height: 40px;
-  opacity: ${({ disabled }) => (disabled ? 0.4 : 1)};
-  transform: ${({ reverse }) => (reverse ? 'rotate(180deg)' : 'none')};
-  cursor: ${({ disabled }) => (disabled ? 'default' : 'pointer')};
 `;
 
 const MotionDescription = styled(motion.p)`

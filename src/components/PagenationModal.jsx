@@ -90,13 +90,13 @@ const CardImage = styled.img`
 
 const CloseButton = styled.button`
   position: absolute;
-  top: 7px;
-  right: 8px;
-  background: transparent;
+  top: 13px;
+  right: 16px;
   border: none;
   font-size: 20px;
   cursor: pointer;
-  color: #0000;
+  background: transparent;
+  color: transparent;
   z-index: 10;
 `;
 

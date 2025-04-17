@@ -40,7 +40,6 @@ const OutroPage = ({ name }) => {
             </Slide>
           </Slider>
         </SliderWrapper>
-        <Spacer />
         <Footer>
           <HomeImage src={image} alt="집이미지" />
           <FooterDesc>
@@ -69,17 +68,17 @@ const Container = styled.div`
 `;
 
 const OutroSection = styled.div`
+  display: flex;
   margin-top: 80px;
   width: 390px;
   min-height: 100vh;
-  display: flex;
   flex-direction: column;
   align-items: center;
 `;
 
 const SliderWrapper = styled.div`
   width: 100%;
-  // height: 500px;
+  // height: 100%;
 `;
 
 const Slide = styled.div`
@@ -88,18 +87,19 @@ const Slide = styled.div`
   align-items: center;
 `;
 
-const Spacer = styled.div`
-  display: flex;
-  height: 400px;
-  background: linear-gradient(to top, transparent 0%, #98b7d4 100%);
-`;
-
 const Footer = styled.div`
   display: flex;
+  height: 800px;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  // background: linear-gradient(to bottom, transparent 0%, #f8f9fa 100%);
+  justify-content: end;
+  width: 100%;
+  background: linear-gradient(
+    to bottom,
+    #98b7d4 0%,
+    #f7f9fb 50%,
+    transparent 100%
+  );
 `;
 
 const FooterDesc = styled.p`

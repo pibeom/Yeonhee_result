@@ -63,7 +63,7 @@ export default OutroPagenation;
 
 const Container = styled.div`
   width: 390px;
-  //   min-height: 100vh;
+  top: 3px;
   border-radius: 20px 20px 0px 0px;
   display: flex;
   flex-direction: column;
@@ -151,8 +151,10 @@ const PageContent = styled.div`
 const SubDescA = styled.h2`
   position: absolute;
   top: 450px;
-  left: 60px;
-  font-size: 16px;
+  left: 65px;
+  font-family: Freesentation;
+  font-weight: 400;
+  font-size: 19px;
   color: #efefef;
   margin-bottom: 10px;
   white-space: pre-line;
@@ -161,9 +163,11 @@ const SubDescA = styled.h2`
 
 const SubDescB = styled.h2`
   position: absolute;
-  top: 430px;
-  left: 105px;
-  font-size: 16px;
+  top: 410px;
+  left: 110px;
+  font-family: Freesentation;
+  font-weight: 400;
+  font-size: 19px;
   color: #efefef;
   margin-bottom: 10px;
   white-space: pre-line;
@@ -172,9 +176,11 @@ const SubDescB = styled.h2`
 
 const SubDescC = styled.h2`
   position: absolute;
-  top: 450px;
-  left: 60px;
-  font-size: 16px;
+  top: 420px;
+  left: 55px;
+  font-family: Freesentation;
+  font-weight: 400;
+  font-size: 19px;
   color: #efefef;
   margin-bottom: 10px;
   white-space: pre-line;

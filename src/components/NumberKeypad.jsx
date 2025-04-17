@@ -98,9 +98,8 @@ const Button = styled.button`
 const CompleteButton = styled.button`
   background-color: #e1e1e1;
   color: #858784;
-  width: 330px;
+  width: 100%;
   height: 50px;
-  max-width: 330px;
   border: none;
   padding: 10px 15px;
   margin: 10px 0px;
