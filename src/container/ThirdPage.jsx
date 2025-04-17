@@ -86,7 +86,6 @@ const Container = styled.div`
 `;
 
 const AdultTypeSection = styled.div`
-  margin-top: 80px;
   width: 390px;
   min-height: 100vh;
   display: flex;
@@ -107,6 +106,7 @@ const MainDesc = styled.p`
 `;
 
 const SubDesc = styled.p`
+  display: flex;
   font-family: Freesentation;
   font-size: 18px;
   font-weight: 400;

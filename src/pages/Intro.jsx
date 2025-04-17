@@ -17,12 +17,8 @@ const Intro = () => {
   const handleComplete = (value) => {
     const nextStep = step + 1;
 
-    if (nextStep === 4) {
-      navigate('/resultpage', { state: { name: value } });
-    } else {
-      if (step === 3) setName(value);
-      setStep(nextStep);
-    }
+    if (step === 3) setName(value);
+    setStep(nextStep);
   };
 
   return (
@@ -54,7 +50,9 @@ const Intro = () => {
         {step === 4 && (
           <FinalContainer>
             <FinalName>{name}</FinalName>
-            <LoadingButton />
+            <LoadingButton
+              onComplete={() => navigate('/resultpage', { state: { name } })}
+            />
           </FinalContainer>
         )}
       </Content>

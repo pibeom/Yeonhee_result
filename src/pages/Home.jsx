@@ -19,16 +19,17 @@ const Home = () => {
 
 const Container = styled.div`
   width: 390px;
-  height: 844px;
+  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
+  align-content: center;
   background-color: #f8f9fa;
 `;
 
 const HomeImage = styled.img`
-  max-width: 80%;
-  max-height: 50%;
+  max-width: 100%;
+  max-height: 100%;
   cursor: pointer;
 `;
 

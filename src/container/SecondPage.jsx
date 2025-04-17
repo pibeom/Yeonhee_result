@@ -79,11 +79,9 @@ const Container = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  // background-color: #4b6394; /* 배경색 추후 변경 */
   background-image: url(${backgroundImage}); /* ✅ 변수 사용 */
   background-size: cover;
   background-position: center;
-  // background-size: cover;
 `;
 
 const CategorySection = styled.div`
@@ -146,7 +144,7 @@ const Footter = styled.div`
 `;
 const Title = styled.h2`
   font-family: Freesentation;
-  margin: 130px 0px 40px 0px;
+  margin: 190px 0px 40px 0px;
   color: #4b6394;
   font-size: 24px;
   font-weight: 600;
