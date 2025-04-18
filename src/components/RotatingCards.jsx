@@ -44,8 +44,8 @@ const RotatingCards = () => {
         const relativeIndex =
           ((i - offset + CARD_COUNT) % CARD_COUNT) - Math.floor(CARD_COUNT / 2);
         const x = relativeIndex * 170 + 120;
-        const y = 0 - 0.1 * relativeIndex ** 2 * 90; // 포물선 곡선
-        const angle = -relativeIndex * 6; // 기울기 각도
+        const y = 1 - 0.2 * relativeIndex ** 2 * 90; // 카드 곡선 궤도
+        const angle = -relativeIndex * 9; // 기울기 각도
 
         return (
           <Card
@@ -53,7 +53,7 @@ const RotatingCards = () => {
             style={{
               transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`,
               zIndex: 100 - Math.abs(relativeIndex),
-              opacity: Math.abs(relativeIndex) > 3 ? 0 : 1, // 중앙에서 멀면 숨김
+              opacity: Math.abs(relativeIndex) > 3 ? 0 : 1, // 숨김
             }}
           >
             <CardContent>

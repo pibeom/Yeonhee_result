@@ -6,6 +6,7 @@ import intersect from '../assets/images/intersect.png';
 import intersectc from '../assets/images/intersectc.png';
 import photolog from '../assets/images/photolog.png';
 import budyroom from '../assets/images/budyroom.png';
+import highlight from '../assets/images/highlight.png';
 
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
@@ -35,6 +36,7 @@ const OutroPagenation = ({ name, step, onOpenModal }) => {
         {step === 2 && (
           <>
             <Intersect src={intersect} alt="물결배경2" />
+            <Highlight src={highlight} alt="강조표시 이미지" />
             <Budyroom src={budyroom} alt="버디방 그래픽" />
             <SubDescB>{`버디의 방 안, 
 액자 속 ${name} 님의 모습을 
@@ -215,8 +217,30 @@ const Intersect = styled.img`
 
 const Budyroom = styled.img`
   position: absolute;
-  top: 39px;
+  top: 53px;
   left: 50px;
   max-width: 100%;
   max-height: 100%;
+`;
+
+const Highlight = styled.img`
+  position: absolute;
+  top: 35px;
+  left: 190px;
+  max-width: 100%;
+  max-height: 100%;
+
+  animation: blinking 1.5s infinite;
+
+  @keyframes blinking {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
 `;

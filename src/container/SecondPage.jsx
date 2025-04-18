@@ -48,7 +48,7 @@ const SecondPage = ({ name }) => {
         <Spacer />
         <PipeGraph
           data={[
-            { id: 'A', label: 'A', value: 20 },
+            { id: 'A', label: 'A', value: 19 },
             { id: 'B', label: 'B', value: 20 },
             { id: 'C', label: 'C', value: 35 },
             { id: 'D', label: 'D', value: 25 },
@@ -144,7 +144,7 @@ const Footter = styled.div`
 `;
 const Title = styled.h2`
   font-family: Freesentation;
-  margin: 190px 0px 40px 0px;
+  margin: 350px 0px 40px 0px;
   color: #4b6394;
   font-size: 24px;
   font-weight: 600;

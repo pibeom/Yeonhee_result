@@ -221,17 +221,6 @@ const OuterCircleGlow = styled.div`
 `;
 
 const ZodiacWrapper = styled.div`
-  padding: 40px 20px;
   color: #efefef;
   text-align: center;
-
-  h3 {
-    font-size: 22px;
-    margin-bottom: 16px;
-  }
-
-  p {
-    font-size: 16px;
-    line-height: 1.6;
-  }
 `;
