@@ -17,10 +17,10 @@ import ScorePager from '../components/ScorePager.jsx';
 
 const ThirdPage = ({ name }) => {
   const scoreList = [
-    { left: 50, right: 75 },
-    { left: 40, right: 60 },
-    { left: 55, right: 45 },
-    { left: 10, right: 80 },
+    { left: 50, right: 75, leftLabel:'존중', rightLabel:'성장' },
+    { left: 40, right: 60, leftLabel:'유연성', rightLabel:'절대성' },
+    { left: 55, right: 45, leftLabel:'인내', rightLabel:'의사표현' },
+    { left: 10, right: 80, leftLabel:'독립성', rightLabel:'관계성' },
   ];
   return (
     <Container>
@@ -40,11 +40,11 @@ const ThirdPage = ({ name }) => {
         <MainDesc> {name} 님의 성인아이 유형 </MainDesc>
         <AdultTypeProgressBar scores={[10, 7, 10, 5, 5, 7, 3, 10]} />
         <Spacer />
-        <ClickText>click!</ClickText>
         <ButtonWithModal
           buttonText="다른 성인아이 유형이 궁금하다면!"
           cards={[card1, card2, card3, card4, card5, card6, card7, card8]}
-        />
+          />
+          <ClickText>click!</ClickText>
         <Spacer />
         <Title> 신념 </Title>
         <SubDesc>
@@ -145,11 +145,11 @@ const Spacer = styled.div`
 `;
 
 const ClickText = styled.span`
-  // font-family: Freesentation;
+  font-family: Freesentation;
   margin: 13px 0px;
   color: #efefef;
   font-size: 18px;
-  font-weight: 100;
+  font-weight: 300;
 `;
 
 const Footter = styled.div`

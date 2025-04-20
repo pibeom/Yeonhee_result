@@ -39,11 +39,11 @@ const SecondPage = ({ name }) => {
             떠올려보세요. 순수했던 어린 시절의 당신을 따라가다
             보면 그 답을 찾는 데 도움이 될 거예요.`.trim()}
         </SubDesc>
-        <ClickText>click!</ClickText>
         <ButtonWithModal
           buttonText="다른 버디 유형이 궁금하다면!"
           cards={[card1, card2, card3, card4, card5, card6, card7, card8]}
-        />
+          />
+          <ClickText>click!</ClickText>
         <Spacer />
         <Spacer />
         <PipeGraph
@@ -152,9 +152,9 @@ const Title = styled.h2`
 `;
 
 const ClickText = styled.span`
-  // font-family: Freesentation;
+  font-family: Freesentation;
   margin: 13px 0px;
-  color: #a5b0c6;
+  color: #A5B0C6;
   font-size: 18px;
   font-weight: 100;
 `;

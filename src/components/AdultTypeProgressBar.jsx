@@ -321,7 +321,7 @@ const Square = styled.div`
 const Label = styled.span`
   margin-top: 20px;
   font-size: 18px;
-  font-weight: ${({ active }) => (active ? 'bold' : 'normal')};
+  font-weight: 700;
   color: ${({ active }) => (active ? '#EFEFEF' : '#8FAAC5')};
   transition: color 0.3s ease;
   font-family: Freesentation;

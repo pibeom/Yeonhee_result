@@ -58,7 +58,7 @@ const StepWrapper = styled.div`
 const Square = styled.div`
   width: 14px;
   height: 14px;
-  background-color: ${({ active }) => (active ? '#ffffff' : '#8FAAC5')};
+  background-color: ${({ active }) => (active ? '#efefef' : '#8FAAC5')};
   transition: background-color 0.3s ease;
 `;
 
@@ -66,7 +66,7 @@ const Label = styled.span`
   margin-top: 20px;
   font-size: 16px;
   font-weight: ${({ active }) => (active ? 'bold' : 'normal')};
-  color: ${({ active }) => (active ? '#ffffff' : '#8FAAC5')};
+  color: ${({ active }) => (active ? '#efefef' : '#8FAAC5')};
   transition: color 0.3s ease;
   font-family: Freesentation;
 `;

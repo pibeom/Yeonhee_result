@@ -16,11 +16,21 @@ const DualScoreBar = ({
   const [leftProgress, setLeftProgress] = useState(0);
   const [rightProgress, setRightProgress] = useState(0);
 
+  // '과' 또는 '와' 자동 조합
+  const getJoinText = (left, right) => {
+    const lastChar = left.charAt(left.length - 1);
+    const isFinal = (lastChar.charCodeAt(0) - 44032) % 28 !== 0;
+    const connector = isFinal ? '과' : '와';
+    return `${left}${connector} ${right}`;
+  };
+
   useEffect(() => {
+    const delay = 1000; // 1초 대기
     const duration = 1000;
-    const start = performance.now();
+    let start;
 
     const animate = (now) => {
+      if (!start) start = now;
       const elapsed = now - start;
       const progress = Math.min(elapsed / duration, 1);
 
@@ -34,10 +44,13 @@ const DualScoreBar = ({
       }
     };
 
-    requestAnimationFrame(animate);
+    const timeout = setTimeout(() => {
+      requestAnimationFrame(animate);
+    }, delay);
+
+    return () => clearTimeout(timeout);
   }, [left, right]);
 
-  // 너비를 절반 기준으로 계산
   const leftWidth = leftProgress / 2;
   const rightWidth = rightProgress / 2;
 
@@ -74,24 +87,32 @@ const DualScoreBar = ({
         {/* 왼쪽 라벨 */}
         <LabelWithTriangle
           style={{
-            left: `calc(50% - ${leftWidth}%)`,
-          }}
-        >
-          <Triangle />
-          <LabelText>{isAnimating ? leftLabel : `${leftProgress}%`}</LabelText>
-        </LabelWithTriangle>
-
-        {/* 오른쪽 라벨 */}
-        <LabelWithTriangle
-          style={{
-            left: `calc(50% + ${rightWidth}%)`,
+            left: leftProgress === 0 ? '50%' : `calc(50% - ${leftWidth}%)`,
           }}
         >
           <Triangle />
           <LabelText>
-            {isAnimating ? rightLabel : `${rightProgress}%`}
+            {isAnimating
+              ? leftProgress === 0
+                ? getJoinText(leftLabel, rightLabel)
+                : leftLabel
+              : `${leftProgress}%`}
           </LabelText>
         </LabelWithTriangle>
+
+        {/* 오른쪽 라벨 (1% 이상일 때만 표시) */}
+        {rightProgress >= 1 && (
+          <LabelWithTriangle
+            style={{
+              left: `calc(50% + ${rightWidth}%)`,
+            }}
+          >
+            <Triangle />
+            <LabelText>
+              {isAnimating ? rightLabel : `${rightProgress}%`}
+            </LabelText>
+          </LabelWithTriangle>
+        )}
       </BarContainer>
     </Wrapper>
   );
@@ -113,7 +134,7 @@ const BarContainer = styled.div`
 const BarBackground = styled.div`
   position: absolute;
   top: -4%;
-  left: -1%;
+  left: 0%;
   width: 100%;
   height: 100%;
   background-image: repeating-linear-gradient(
@@ -129,7 +150,7 @@ const BarBackground = styled.div`
 
 const Fill = styled(motion.div)`
   position: absolute;
-  height: 100%;
+  height: 90%;
   background-color: #e9ebed;
 `;
 

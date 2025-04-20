@@ -18,7 +18,6 @@ const Home = () => {
 };
 
 const Container = styled.div`
-  width: 390px;
   height: 100vh;
   display: flex;
   justify-content: center;

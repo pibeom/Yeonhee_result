@@ -65,7 +65,7 @@ export default OutroPagenation;
 
 const Container = styled.div`
   width: 390px;
-  top: 3px;
+  top: 5px;
   border-radius: 20px 20px 0px 0px;
   display: flex;
   flex-direction: column;

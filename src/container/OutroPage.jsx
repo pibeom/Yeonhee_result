@@ -112,6 +112,16 @@ const FooterDesc = styled.p`
   margin: 10px 0px 50px 0px;
   white-space: pre-line;
   text-align: center;
+
+  animation: fadein 10s ;
+
+  @keyframes fadein {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+  }
 `;
 
 const HomeImage = styled.img`

@@ -275,7 +275,7 @@ const Bar = styled.div`
     width: 150px;
     left: 22px;
     height: 3px;
-    background-color: rgb(59, 79, 121);
+    background-color: #4B6394;
     z-index: 0;
   }
 `;
@@ -291,15 +291,15 @@ const Square = styled.div`
   width: 14px;
   height: 14px;
   background-color: ${({ active }) =>
-    active ? '#EFEFEF' : 'rgb(59, 79, 121)'};
+    active ? '#efefef' : '#4B6394'};
   transition: background-color 0.3s ease;
 `;
 
 const Label = styled.span`
   margin-top: 20px;
   font-size: 18px;
-  font-weight: ${({ active }) => (active ? 'bold' : 'normal')};
-  color: ${({ active }) => (active ? '#EFEFEF' : 'rgb(59, 79, 121)')};
+  font-weight: 700;
+  color: ${({ active }) => (active ? '#EFEFEF' : '#4B6394')};
   transition: color 0.3s ease;
   font-family: Freesentation;
 `;

@@ -6,7 +6,6 @@ import EgoTrustCard from '../components/EgoTrustCard.jsx';
 import EgoRelianceCard from '../components/EgoRelianceCard.jsx';
 import Checkbutton1 from '../assets/images/checkbutton1.png';
 
-// 텍스트에서 \n을 <br />로 변환하는 함수
 const createMarkup = (text) => {
   if (typeof text !== 'string') {
     console.error('Expected a string, but received:', text);
@@ -138,7 +137,7 @@ const CheckImage = styled.img`
 `;
 
 const Spacer = styled.div`
-  height: 300px; /* 원하는 만큼 조절 가능 */
+  height: 300px;
 `;
 
 const Footter = styled.div`

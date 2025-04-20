@@ -35,9 +35,9 @@ const scoreData = [
                   찾아올 수 있습니다.`,
   },
   {
-    leftLabel: '인내심',
-    rightLabel: '한계',
-    title: '인내심과 한계',
+    leftLabel: '인내',
+    rightLabel: '의사표현',
+    title: '인내와 의사표현',
     description: `우리는 '참아야 하는 순간'과 '자신을 표현해야 하는 
                   상황'을 분별하기 위해 노력합니다. 
                   마음 내키는 대로만 살 수 없는 세상 속 어려운 상황을 
@@ -94,6 +94,7 @@ const ScorePager = ({ scores }) => {
   return (
     <Container>
       <DualScoreBar
+       key={`scorebar-${page}`}
         leftValue={left}
         rightValue={right}
         leftLabel={leftLabel}

@@ -52,13 +52,14 @@ export default EgoCard;
 const Card = styled.div`
   width: 100%;
   max-width: 356px;
+  color: #efefef;
   height: 540px;
   background-color: #8fadca;
-  color: white;
   text-align: center;
-`;
-
-const Title = styled.h2`
+  `;
+  
+  const Title = styled.h2`
+  color: #efefef;
   font-family: Freesentation;
   font-size: 18px;
   font-weight: bold;
@@ -71,7 +72,7 @@ const Description = styled.p`
   font-size: 18px;
   font-weight: 400;
   line-height: 1.4;
-  color: #f3f6f9;
+  color: #efefef;
   margin: 50px 0 20px 0;
 `;
 
@@ -87,5 +88,5 @@ const Interpretation = styled.p`
   font-size: 18px;
   font-weight: 400;
   line-height: 1.4;
-  color: #f3f6f9;
+  color: #efefef;
 `;
