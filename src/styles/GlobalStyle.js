@@ -90,6 +90,19 @@ const GlobalStyle = createGlobalStyle`
     font: inherit;
     cursor: pointer;
   }
+
+  .slick-dots li button:before {
+    width: 8px;
+    height: 8px;
+    border-radius: 0; /* 동그라미 ❌ → 사각형 ⬛ */
+    background-color: #ccc;
+    opacity: 1;
+    content: '';
+  }
+
+  .slick-dots li.slick-active button:before {
+    background-color: #ADADAD; /* 활성화된 도트 색상 */
+  }
 `;
 
 export default GlobalStyle;
