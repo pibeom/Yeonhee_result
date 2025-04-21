@@ -44,7 +44,7 @@ const RotatingCards = () => {
         const relativeIndex =
           ((i - offset + CARD_COUNT) % CARD_COUNT) - Math.floor(CARD_COUNT / 2);
         const x = relativeIndex * 170 + 120;
-        const y = 1 - 0.2 * relativeIndex ** 2 * 90; // 카드 곡선 궤도
+        const y = 1 - 0.2 * relativeIndex ** 2 * 90; // 카드 곡선 궤도90
         const angle = -relativeIndex * 9; // 기울기 각도
 
         return (

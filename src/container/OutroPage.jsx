@@ -45,7 +45,7 @@ const OutroPage = ({ name }) => {
           <FooterDesc>
             {`내면의 방을 열고 나와 마주한 시간어떠셨나요?
             어쩌면,모든 해답은 항상 내 안에 있었을지도
-            모릅니다.당신의 내일에 행운을 빌며 - 
+            모릅니다. 당신의 내일에 행운을 빌며 - 
             또 만나요!`}
           </FooterDesc>
         </Footer>
@@ -113,7 +113,7 @@ const FooterDesc = styled.p`
   white-space: pre-line;
   text-align: center;
 
-  animation: fadein 10s ;
+  animation: fadein 15s ;
 
   @keyframes fadein {
     from {
@@ -127,4 +127,14 @@ const FooterDesc = styled.p`
 const HomeImage = styled.img`
   max-width: 100%;
   max-height: 100%;
+
+  animation: fadein 15s ;
+
+  @keyframes fadein {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+  }
 `;

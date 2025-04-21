@@ -20,8 +20,8 @@ const scoreData = [
     leftLabel: '유연함',
     rightLabel: '절대성',
     title: '유연함과 절대성',
-    description: `우리는 '절대적으로 지켜야 하는 가치'와 '유연한 사고' 사
-                  이에서 갈등하곤 합니다. 
+    description: `우리는 '절대적으로 지켜야 하는 가치'와 '유연한 사고'
+                  사이에서 갈등하곤 합니다. 
                   법과 상식, 규칙 등 우리 사회를 이루는 절대적인 가치는
                   개인이 노력한 만큼의 정당한 결과를 가져다주며, 옳고 그
                   름을 판단하는 기준이 됩니다. 그러나 정해진 규칙대로만
@@ -94,7 +94,7 @@ const ScorePager = ({ scores }) => {
   return (
     <Container>
       <DualScoreBar
-       key={`scorebar-${page}`}
+        key={`scorebar-${page}`}
         leftValue={left}
         rightValue={right}
         leftLabel={leftLabel}

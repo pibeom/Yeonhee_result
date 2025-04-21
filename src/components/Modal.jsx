@@ -146,6 +146,26 @@ const Modal = ({ step, onClose }) => {
     slidesToShow: 1,
     slidesToScroll: 1,
     afterChange: (index) => setCurrentPage(index),
+    appendDots: (dots) => {
+      const maxVisible = 5;
+      const firstLimit = 3;
+      const lastLimit = dots.length - 3;
+
+      let start = 0;
+
+      if (currentPage <= firstLimit) {
+        start = 0;
+      } else if (currentPage >= lastLimit) {
+        start = dots.length - maxVisible;
+      } else {
+        start = currentPage - Math.floor(maxVisible / 2);
+      }
+
+      const visibleDots = dots.slice(start, start + maxVisible);
+
+      return <DotWrapper>{visibleDots}</DotWrapper>;
+    },
+    customPaging: (i) => <Dot isActive={i === currentPage} />,
   };
 
   return (
@@ -259,6 +279,7 @@ const DownloadButton = styled.button`
   font-family: Freesentation;
   font-size: 20px;
   font-weight: 600;
+  box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.25);
 `;
 
 const MergedImage = styled.img`
@@ -287,7 +308,7 @@ const StyledSlider = styled(Slider)`
     opacity: 1;
   }
   .slick-dots li.slick-active button:before {
-    color: #666; /* 활성화된 dot 색상 */
+    color: #858784; /* 활성화된 dot 색상 */
   }
 `;
 
@@ -295,4 +316,24 @@ const Slide = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+`;
+
+const DotWrapper = styled.ul`
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+  padding: 10px 0;
+  overflow: hidden;
+  max-width: 120px; /* 최대 5개 도트 기준 */
+  margin: 0 auto;
+  transition: transform 0.3s ease;
+`;
+
+const Dot = styled.div`
+  width: 8px;
+  height: 8px;
+  border-radius: 0%;
+  background-color: ${({ isActive }) => (isActive ? '#858784' : '#efefef')};
+  transition: background-color 0.2s;
 `;

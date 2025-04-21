@@ -59,7 +59,7 @@ const categoryData = [
       의 정도가 성장에 많은 영향을 줍니다.
 
       심리적 기능 : 연대감, 높은 사회성
-      함정 : 의존 or 고립
+      함정 : 의존,고립
       `.trim(),
   },
   {
@@ -254,7 +254,6 @@ const CategoryProgressBar = ({ scores }) => {
 
 // Styled Components
 const Container = styled.div`
-  // background-color: #4b6394;
   padding: 30px 0;
   display: flex;
   flex-direction: column;
@@ -265,17 +264,17 @@ const Bar = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 200px;
+  width: 180px;
   position: relative;
 
   &::before {
     content: '';
     position: absolute;
-    top: 6px;
-    width: 150px;
-    left: 22px;
-    height: 3px;
-    background-color: #4B6394;
+    top: 5px;
+    width: 130px;
+    left: 25px;
+    height: 2px;
+    background-color: #4b6394;
     z-index: 0;
   }
 `;
@@ -288,10 +287,9 @@ const StepWrapper = styled.div`
 `;
 
 const Square = styled.div`
-  width: 14px;
-  height: 14px;
-  background-color: ${({ active }) =>
-    active ? '#efefef' : '#4B6394'};
+  width: 12px;
+  height: 12px;
+  background-color: ${({ active }) => (active ? '#efefef' : '#4B6394')};
   transition: background-color 0.3s ease;
 `;
 
@@ -299,7 +297,7 @@ const Label = styled.span`
   margin-top: 20px;
   font-size: 18px;
   font-weight: 700;
-  color: ${({ active }) => (active ? '#EFEFEF' : '#4B6394')};
+  color: ${({ active }) => (active ? '#efefef' : '#4B6394')};
   transition: color 0.3s ease;
   font-family: Freesentation;
 `;
@@ -330,6 +328,7 @@ const MotionDescription = styled(motion.p)`
   width: 325px;
   color: #efefef;
   font-size: 16px;
+  font-weight: 300;
   line-height: 1.6;
   text-align: center;
   font-family: Freesentation;

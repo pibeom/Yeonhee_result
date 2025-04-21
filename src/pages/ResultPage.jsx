@@ -5,6 +5,7 @@ import FirstPage from '../container/FirstPage.jsx';
 import SecondPage from '../container/SecondPage.jsx';
 import ThirdPage from '../container/ThirdPage.jsx';
 import OutroPage from '../container/OutroPage.jsx';
+import paper from '../assets/images/paper.png';
 
 const ResultPage = () => {
   const { state } = useLocation();
@@ -32,7 +33,7 @@ const Container = styled.div`
   flex-direction: column;
   align-items: center;
   align-content: center;
-  background-color: #f8f9fa; /* 배경색 추후 변경 */
+  background-image: url(${paper});
 `;
 
 const FirstPageTitle = styled.h2`
@@ -41,7 +42,7 @@ const FirstPageTitle = styled.h2`
   font-weight: 600;
   letter-spacing: 0%;
   color: #97b6d3;
-  margin: 760px 0px 15px 0px;
+  margin: 840px 0px 15px 0px;
 `;
 
 const ThirdPageTitle = styled.h2`

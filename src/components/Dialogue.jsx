@@ -24,7 +24,7 @@ const Overlay = styled.div`
   left: 0;
   right: 0;
   bottom: 0;
-  // background-color: rgba(0, 0, 0, 0.4);
+  // background-color: rgba(0, 0, 0, 0.2);
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -35,6 +35,7 @@ const ModalContainer = styled.div`
   background: #efefef;
   width: 100%;
   max-width: 400px;
+  min-width: 350px;
   border-radius: 20px 20px 0 0;
 `;
 

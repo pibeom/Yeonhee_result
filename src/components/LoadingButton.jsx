@@ -63,11 +63,12 @@ const ProgressBar = styled.div`
   left: 0;
   top: 0;
   height: ${({ loading }) => (loading ? '100%' : '0')};
-  background: linear-gradient(90deg, #c2d7ec, #8abdf3);
+  background: #c2d7ec;
   transition: width 0.2s linear;
   z-index: 1;
   opacity: ${({ loading }) => (loading ? 0.8 : 0)};
   display: ${({ loading }) => (loading ? 'block' : 'none')};
+  border-radius: 10px;
 `;
 
 const ButtonText = styled.span`

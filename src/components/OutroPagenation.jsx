@@ -107,7 +107,7 @@ const Bar = styled.div`
   justify-content: space-between;
   margin-bottom: 20px;
   align-items: center;
-  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.336);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 25%);
 `;
 
 const Step = styled.div`
@@ -120,7 +120,7 @@ const Step = styled.div`
   color: ${({ active }) => (active ? 'white' : 'inherit')};
   font-size: 18px;
   font-weight: bold;
-  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.336);
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 25%);
   transition:
     background 0.3s,
     color 0.3s;
@@ -140,7 +140,7 @@ const ModalButton = styled.button`
   border-radius: 10px;
   border: none;
   cursor: pointer;
-  box-shadow: 0px 4px 10px rgba(0, 0, 2, 0);
+  box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.25);
 `;
 
 const PageContent = styled.div`

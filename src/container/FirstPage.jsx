@@ -8,12 +8,10 @@ import Checkbutton1 from '../assets/images/checkbutton1.png';
 
 const createMarkup = (text) => {
   if (typeof text !== 'string') {
-    console.error('Expected a string, but received:', text);
     return { __html: '' };
   }
 
   const processedText = text.replace(/\n/g, '<br />');
-  console.log('Text after processing:', processedText);
   return { __html: processedText };
 };
 
@@ -76,7 +74,7 @@ export default FirstPage;
 
 const Container = styled.div`
   width: 390px;
-  min-height: 100vh;
+  // min-height: 100vh;
   border-radius: 20px 20px 0px 0px;
   display: flex;
   flex-direction: column;
