@@ -42,8 +42,8 @@ const SecondPage = ({ name }) => {
         <ButtonWithModal
           buttonText="다른 버디 유형이 궁금하다면!"
           cards={[card1, card2, card3, card4, card5, card6, card7, card8]}
-          />
-          <ClickText>click!</ClickText>
+        />
+        <ClickText>click!</ClickText>
         <Spacer />
         <Spacer />
         <PipeGraph
@@ -144,7 +144,7 @@ const Footter = styled.div`
 `;
 const Title = styled.h2`
   font-family: Freesentation;
-  margin: 350px 0px 40px 0px;
+  margin: 320px 0px 40px 0px;
   color: #4b6394;
   font-size: 24px;
   font-weight: 600;
@@ -154,7 +154,7 @@ const Title = styled.h2`
 const ClickText = styled.span`
   font-family: Freesentation;
   margin: 13px 0px;
-  color: #A5B0C6;
+  color: #a5b0c6;
   font-size: 18px;
   font-weight: 100;
 `;
