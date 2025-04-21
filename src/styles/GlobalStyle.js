@@ -26,6 +26,9 @@ const GlobalStyle = createGlobalStyle`
     -moz-osx-font-smoothing: grayscale;
     background-color: #f8f9fa;
     overflow-x: hidden;
+    display: flex;
+    // align-items: center;
+    justify-content: center;
   }
 
    /* ✅ 각 weight마다 개별 등록 */
@@ -94,14 +97,14 @@ const GlobalStyle = createGlobalStyle`
   .slick-dots li button:before {
     width: 8px;
     height: 8px;
-    border-radius: 0; /* 동그라미 ❌ → 사각형 ⬛ */
-    background-color: #ccc;
+    border-radius: 0;
+    background-color: #ADADAD;
     opacity: 1;
     content: '';
   }
 
   .slick-dots li.slick-active button:before {
-    background-color: #ADADAD; /* 활성화된 도트 색상 */
+    background-color: #fefefe;
   }
 `;
 

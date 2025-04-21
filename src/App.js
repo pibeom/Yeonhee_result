@@ -1,4 +1,4 @@
-import {  Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 // BrowserRouter as Router,
 import Home from './pages/Home.jsx';
 import Intro from './pages/Intro.jsx';
@@ -6,7 +6,7 @@ import ResultPage from './pages/ResultPage.jsx';
 import { useEffect } from 'react';
 
 function App() {
-   useEffect(() => {
+  useEffect(() => {
     const saveScroll = () => {
       sessionStorage.setItem('scrollY', window.scrollY);
     };
@@ -25,13 +25,12 @@ function App() {
   }, []);
   return (
     <div className="app">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/home" element={<Home />} />
-          <Route path="/intro" element={<Intro />} />
-          <Route path="/resultpage" element={<ResultPage />} />
-        </Routes>
-
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/home" element={<Home />} />
+        <Route path="/intro" element={<Intro />} />
+        <Route path="/resultpage" element={<ResultPage />} />
+      </Routes>
     </div>
   );
 }
