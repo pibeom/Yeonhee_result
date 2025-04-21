@@ -119,9 +119,11 @@ const DraggableColumn = ({
 // 📅 메인 날짜 선택 컴포넌트
 const DatePickerSpinner = ({ onComplete }) => {
   const currentYear = new Date().getFullYear();
-  const [year, setYear] = useState(null);
-  const [month, setMonth] = useState(null);
-  const [day, setDay] = useState(null);
+  const today = new Date();
+
+  const [year, setYear] = useState(today.getFullYear());
+  const [month, setMonth] = useState(today.getMonth() + 1);
+  const [day, setDay] = useState(today.getDate());
 
   const years = generateArray(currentYear - 100, currentYear).reverse();
   const months = generateArray(1, 12);
@@ -241,6 +243,7 @@ export const CompleteButton = styled.button`
   color: #858784;
   border: none;
   border-radius: 10px;
+  box-shadow: 0px 0px 2px 0px rgb(0 0 0 / 25%);
   cursor: pointer;
   font-size: 20px;
   font-family: 'Freesentation';
@@ -248,8 +251,8 @@ export const CompleteButton = styled.button`
   transition: background-color 0.3s;
 
   &:hover {
-    background-color: #3f3f3f;
-    color: white;
+    background-color: #858784;
+    color: #efefef;
   }
 `;
 export default DatePickerSpinner;
