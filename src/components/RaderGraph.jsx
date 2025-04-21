@@ -46,8 +46,9 @@ const RadarGraph = ({ data }) => {
         <svg width="100%" height="100%" viewBox="0 0 390 400">
           {/* 🌈 배경 그리드 영역 (수동 원으로 채우기) */}
           <circle cx="195" cy="200" r="115" fill="#96B4D0" />
-          <circle cx="195" cy="200" r="78" fill="#93B0CB" />
-          <circle cx="195" cy="200" r="38" fill="#90ACC7" />
+          <circle cx="195" cy="200" r="86" fill="#93B0CB" />
+          <circle cx="195" cy="200" r="58" fill="#90ACC7" />
+          <circle cx="195" cy="200" r="29" fill="#8BA6C0" />
 
           <foreignObject width="100%" height="100%">
             <ResponsiveRadar
@@ -62,13 +63,13 @@ const RadarGraph = ({ data }) => {
               gridLevels={4}
               gridShape="circular"
               gridLabelOffset={25}
-              enableDots={true}
+              enableDots={false}
               dotSize={7}
-              dotColor="#eee"
+              dotColor="#efefef"
               dotBorderWidth={0}
               dotBorderColor={{ from: 'color' }}
-              colors="#ffffff"
-              fillOpacity={0.3}
+              colors="#efefef"
+              fillOpacity={0.4}
               blendMode="normal"
               motionConfig="molasses" // ← 애니메이션 효과 설정
               isInteractive={false}
@@ -103,9 +104,9 @@ const RadarGraph = ({ data }) => {
                 key={index}
                 x={pos.x}
                 y={pos.y}
-                fill="#ffffff"
+                fill="#efefef"
                 fontSize="14"
-                fontWeight="700"
+                fontWeight="600"
                 fontFamily="Freesentation"
                 textAnchor="middle"
                 dominantBaseline="middle"
