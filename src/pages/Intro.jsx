@@ -8,6 +8,7 @@ import image from '../assets/images/keyhole.png';
 import DatePickerSpinner from '../components/DatePickerSpinner.jsx';
 import NameInput from '../components/NameInput.jsx';
 import LoadingButton from '../components/LoadingButton.jsx';
+import { motion } from 'framer-motion';
 
 const Intro = () => {
   const [step, setStep] = useState(1);
@@ -22,41 +23,51 @@ const Intro = () => {
   };
 
   return (
-    <Container>
-      {step < 4 && (
-        <ProgressBarWrapper>
-          <ProgressBar step={step} />
-        </ProgressBarWrapper>
-      )}
-      <Content>
-        <Logo src={image} alt="Logo" />
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 2, ease: 'easeOut' }}
+    >
+      <Container>
+        {step < 4 && (
+          <ProgressBarWrapper>
+            <ProgressBar step={step} />
+          </ProgressBarWrapper>
+        )}
+        <Content>
+          <Logo src={image} alt="Logo" />
 
-        {step === 1 && (
-          <Dialogue item={<NumberKeypad onComplete={handleComplete} />} />
-        )}
-        {step === 2 && (
-          <Dialogue
-            title={'언제 방문 하셨나요?'}
-            item={<DatePickerSpinner onComplete={handleComplete} />}
-          />
-        )}
-        {step === 3 && (
-          <Dialogue
-            title={'성함을 입력해 주세요.'}
-            item={<NameInput onComplete={handleComplete} />}
-          />
-        )}
-
-        {step === 4 && (
-          <FinalContainer>
-            <FinalName>{name}</FinalName>
-            <LoadingButton
-              onComplete={() => navigate('/resultpage', { state: { name } })}
+          {step === 1 && (
+            <Dialogue item={<NumberKeypad onComplete={handleComplete} />} />
+          )}
+          {step === 2 && (
+            <Dialogue
+              title={'언제 방문 하셨나요?'}
+              item={<DatePickerSpinner onComplete={handleComplete} />}
             />
-          </FinalContainer>
-        )}
-      </Content>
-    </Container>
+          )}
+          {step === 3 && (
+            <Dialogue
+              title={'성함을 입력해 주세요.'}
+              item={<NameInput onComplete={handleComplete} />}
+            />
+          )}
+
+          {step === 4 && (
+            <FinalContainer>
+              <FinalName>{name}</FinalName>
+            </FinalContainer>
+          )}
+          {step === 4 && (
+            <ButtonWapper>
+              <LoadingButton
+                onComplete={() => navigate('/resultpage', { state: { name } })}
+              />
+            </ButtonWapper>
+          )}
+        </Content>
+      </Container>
+    </motion.div>
   );
 };
 
@@ -65,10 +76,11 @@ export default Intro;
 const Container = styled.div`
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
   background-color: #f8f9fa;
   width: 100%;
-  min-height: 100vh;
+  height: 50%;
   position: relative;
 `;
 
@@ -85,7 +97,8 @@ const Content = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 120px;
+  margin-top: 15vh;
+  height: 85vh;
 `;
 
 const Logo = styled.img`
@@ -97,9 +110,10 @@ const Logo = styled.img`
 
 const FinalContainer = styled.div`
   display: flex;
+  justify-content: space-between;
   flex-direction: column;
   align-items: center;
-  gap: 275px;
+  // height: 50%;
 `;
 
 const FinalName = styled.h2`
@@ -108,4 +122,9 @@ const FinalName = styled.h2`
   font-weight: 600;
   color: #858784;
   text-align: center;
+`;
+
+const ButtonWapper = styled.div`
+  position: absolute;
+  bottom: 20px;
 `;
