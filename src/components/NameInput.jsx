@@ -36,8 +36,7 @@ const Container = styled.div`
   align-items: center;
   gap: 10px;
   padding: 20px 15px;
-  width: 100%;
-  max-width: 260px;
+  width: 330px;
 `;
 
 const Input = styled.input`
@@ -50,6 +49,7 @@ const Input = styled.input`
   border-radius: 5px;
   outline: none;
   text-align: center;
+  box-shadow: 0px 0px 2px 0px rgb(0 0 0 / 25%);
   background-color: #fafafa;
   font-family: 'Freesentation';
   color: #898784;
@@ -63,18 +63,19 @@ const Input = styled.input`
 const SubmitButton = styled.button`
   background-color: #e1e1e1;
   color: #858784;
-  padding: 12px 0px;
+  padding: 13px 0px;
   width: 330px;
   font-size: 20px;
   border: none;
   border-radius: 10px;
+  box-shadow: 0px 0px 2px 0px rgb(0 0 0 / 25%);
   cursor: pointer;
   font-family: 'Freesentation';
   font-weight: 600;
 
   &:hover {
-    background-color: #3f3f3f;
-    color: white;
+    background-color: #858784;
+    color: #efefef;
   }
 `;
 

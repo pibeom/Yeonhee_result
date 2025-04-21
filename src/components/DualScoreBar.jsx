@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import { motion } from 'framer-motion';
+import { motion, animate } from 'framer-motion';
 
 const DualScoreBar = ({
   leftValue = 0,
@@ -8,15 +8,16 @@ const DualScoreBar = ({
   leftLabel = '존중',
   rightLabel = '성장',
 }) => {
-  const clamp = (v) => Math.max(0, Math.min(100, v));
-  const left = clamp(leftValue);
-  const right = clamp(rightValue);
-
-  const [isAnimating, setIsAnimating] = useState(true);
+  const [progress, setProgress] = useState(0); // 0 ~ 1
   const [leftProgress, setLeftProgress] = useState(0);
   const [rightProgress, setRightProgress] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(true);
 
-  // '과' 또는 '와' 자동 조합
+  const left = Math.max(0, Math.min(100, leftValue));
+  const right = Math.max(0, Math.min(100, rightValue));
+  const leftWidth = (left / 2) * progress;
+  const rightWidth = (right / 2) * progress;
+
   const getJoinText = (left, right) => {
     const lastChar = left.charAt(left.length - 1);
     const isFinal = (lastChar.charCodeAt(0) - 44032) % 28 !== 0;
@@ -25,34 +26,28 @@ const DualScoreBar = ({
   };
 
   useEffect(() => {
-    const delay = 1000; // 1초 대기
-    const duration = 1000;
-    let start;
-
-    const animate = (now) => {
-      if (!start) start = now;
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-
-      setLeftProgress(Math.round(left * progress));
-      setRightProgress(Math.round(right * progress));
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      } else {
-        setIsAnimating(false);
-      }
-    };
+    const delay = 1000;
 
     const timeout = setTimeout(() => {
-      requestAnimationFrame(animate);
+      const controls = animate(0, 1, {
+        duration: 1,
+        onUpdate: (v) => {
+          setProgress(v);
+          setLeftProgress(Math.round(left * v));
+          setRightProgress(Math.round(right * v));
+        },
+        onComplete: () => {
+          setIsAnimating(false);
+        },
+      });
+
+      // 정리
+      return () => controls.stop();
     }, delay);
 
+    // 타이머 정리
     return () => clearTimeout(timeout);
   }, [left, right]);
-
-  const leftWidth = leftProgress / 2;
-  const rightWidth = rightProgress / 2;
 
   return (
     <Wrapper>
@@ -60,53 +55,49 @@ const DualScoreBar = ({
         <BarBackground />
         <CenterLine />
 
-        {/* 왼쪽 Fill */}
+        {/* 왼쪽 막대 */}
         <Fill
           as={motion.div}
-          initial={{ width: 0 }}
           animate={{ width: `${leftWidth}%` }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0 }}
           style={{
             right: '50%',
             transformOrigin: 'right',
           }}
         />
 
-        {/* 오른쪽 Fill */}
+        {/* 오른쪽 막대 */}
         <Fill
           as={motion.div}
-          initial={{ width: 0 }}
           animate={{ width: `${rightWidth}%` }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0 }}
           style={{
             left: '50%',
             transformOrigin: 'left',
           }}
         />
 
-        {/* 왼쪽 라벨 */}
-        <LabelWithTriangle
-          style={{
-            left: leftProgress === 0 ? '50%' : `calc(50% - ${leftWidth}%)`,
-          }}
-        >
-          <Triangle />
-          <LabelText>
-            {isAnimating
-              ? leftProgress === 0
-                ? getJoinText(leftLabel, rightLabel)
-                : leftLabel
-              : `${leftProgress}%`}
-          </LabelText>
-        </LabelWithTriangle>
+        {/* 중앙 텍스트 */}
+        {progress === 0 && (
+          <LabelWithTriangle style={{ left: '50%' }}>
+            <Triangle />
+            <LabelText>{getJoinText(leftLabel, rightLabel)}</LabelText>
+          </LabelWithTriangle>
+        )}
 
-        {/* 오른쪽 라벨 (1% 이상일 때만 표시) */}
-        {rightProgress >= 1 && (
-          <LabelWithTriangle
-            style={{
-              left: `calc(50% + ${rightWidth}%)`,
-            }}
-          >
+        {/* 왼쪽 라벨 */}
+        {left > 0 && progress > 0 && (
+          <LabelWithTriangle style={{ left: `calc(50% - ${leftWidth}%)` }}>
+            <Triangle />
+            <LabelText>
+              {isAnimating ? leftLabel : `${leftProgress}%`}
+            </LabelText>
+          </LabelWithTriangle>
+        )}
+
+        {/* 오른쪽 라벨 */}
+        {right > 0 && progress > 0 && (
+          <LabelWithTriangle style={{ left: `calc(50% + ${rightWidth}%)` }}>
             <Triangle />
             <LabelText>
               {isAnimating ? rightLabel : `${rightProgress}%`}
@@ -117,6 +108,8 @@ const DualScoreBar = ({
     </Wrapper>
   );
 };
+
+export default DualScoreBar;
 
 const Wrapper = styled.div`
   width: 100%;
@@ -133,7 +126,7 @@ const BarContainer = styled.div`
 
 const BarBackground = styled.div`
   position: absolute;
-  top: -4%;
+  top: -5%;
   left: 0%;
   width: 100%;
   height: 100%;
@@ -158,9 +151,9 @@ const CenterLine = styled.div`
   position: absolute;
   left: 50%;
   top: 0;
-  width: 1px;
+  width: 2px;
   height: 100%;
-  background-color: rgba(107, 107, 107, 0.8);
+  background-color: #9eb0c3;
   z-index: 2;
 `;
 
@@ -177,8 +170,9 @@ const LabelWithTriangle = styled.div`
 const LabelText = styled.span`
   color: #efefef;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   font-family: 'Freesentation';
+  text-shadow: 0px 0px 1px rgb(0 0 0 / 25%);
 `;
 
 const Triangle = styled.div`
@@ -189,5 +183,3 @@ const Triangle = styled.div`
   border-right: 6px solid transparent;
   border-top: 9px solid #efefef;
 `;
-
-export default DualScoreBar;

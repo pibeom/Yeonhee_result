@@ -5,23 +5,41 @@ const NumberKeypad = ({ onChange, onComplete }) => {
   const [inputValue, setInputValue] = useState('');
 
   const handleNumberClick = (num) => {
-    const newValue = inputValue + num;
-    setInputValue(newValue);
-    if (onChange) onChange(newValue);
+    const rawValue = inputValue.replace('-', ''); // 하이픈 제외
+    if (rawValue.length >= 6) return;
+
+    const newRawValue = rawValue + num;
+    const formatted = formatValue(newRawValue);
+
+    setInputValue(formatted);
+    if (onChange) onChange(formatted);
   };
 
   const handleDelete = () => {
-    const newValue = inputValue.slice(0, -1);
-    setInputValue(newValue);
-    if (onChange) onChange(newValue);
+    const rawValue = inputValue.replace('-', '');
+    const newRawValue = rawValue.slice(0, -1);
+    const formatted = formatValue(newRawValue);
+
+    setInputValue(formatted);
+    if (onChange) onChange(formatted);
   };
 
   const handleComplete = () => {
-    if (inputValue === '') {
-      alert('번지수를 입력해 주세요.');
+    const rawValue = inputValue.replace('-', '');
+    if (rawValue.length !== 6) {
+      alert('정확한 번지수를 입력해 주세요. (예: 1234-56)');
       return;
     }
     if (onComplete) onComplete(inputValue);
+    console.log('입력된 번지수:', inputValue);
+  };
+
+  const formatValue = (value) => {
+    if (value.length <= 4) {
+      return value;
+    } else {
+      return value.slice(0, 4) + '-' + value.slice(4);
+    }
   };
 
   return (
@@ -46,8 +64,8 @@ const NumberKeypad = ({ onChange, onComplete }) => {
 };
 
 const Container = styled.div`
-  width: 100%;
-  padding: 10px;
+  width: 330px;
+  padding: 10px 0px;
   background: #efefef;
   display: flex;
   flex-direction: column;
@@ -101,6 +119,7 @@ const CompleteButton = styled.button`
   width: 100%;
   height: 50px;
   border: none;
+  box-shadow: 0px 0px 2px 0px rgb(0 0 0 / 25%);
   padding: 10px 15px;
   margin: 10px 0px;
   cursor: pointer;
@@ -110,8 +129,8 @@ const CompleteButton = styled.button`
   font-weight: 600;
 
   &:hover {
-    background-color: #3f3f3f;
-    color: white;
+    background-color: #858784;
+    color: #efefef;
   }
 `;
 
