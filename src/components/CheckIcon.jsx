@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 const CheckIcon = ({
   circleColor = '#3E5A8A',
   strokeColor = 'white',
+  circleRadius = '13',
+  circleStroke = '#97B6D3',
 }) => {
   return (
     <motion.svg
@@ -14,7 +16,14 @@ const CheckIcon = ({
       xmlns="http://www.w3.org/2000/svg"
     >
       {/* 원 배경 */}
-      <circle cx="13" cy="13" r="13" fill={circleColor} />
+      <circle
+        cx="13"
+        cy="13"
+        r={circleRadius}
+        fill={circleColor}
+        stroke={circleStroke}
+        stroke-width="2px"
+      />
 
       {/* 체크 선 */}
       <motion.path
