@@ -8,12 +8,24 @@ import image from '../assets/images/keyhole.png';
 import DatePickerSpinner from '../components/DatePickerSpinner.jsx';
 import NameInput from '../components/NameInput.jsx';
 import LoadingButton from '../components/LoadingButton.jsx';
+import LightTransition from '../components/LightTransition.jsx';
 import { motion } from 'framer-motion';
 
 const Intro = () => {
   const [step, setStep] = useState(1);
   const [name, setName] = useState('');
   const navigate = useNavigate();
+
+  const [showLight, setShowLight] = useState(false);
+
+  const handleTransition = () => {
+    setShowLight(true); // 하얀 빛 애니메이션 먼저 시작
+
+    // 애니메이션 끝나고 navigate
+    setTimeout(() => {
+      navigate('/resultpage', { state: { name } });
+    }, 6000);
+  };
 
   const handleComplete = (value) => {
     const nextStep = step + 1;
@@ -60,9 +72,8 @@ const Intro = () => {
           )}
           {step === 4 && (
             <ButtonWapper>
-              <LoadingButton
-                onComplete={() => navigate('/resultpage', { state: { name } })}
-              />
+              <LoadingButton onComplete={handleTransition} />
+              {showLight && <LightTransition />}
             </ButtonWapper>
           )}
         </Content>
