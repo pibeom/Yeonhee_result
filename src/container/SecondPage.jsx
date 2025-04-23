@@ -1,25 +1,25 @@
 import { React } from 'react';
 import styled from 'styled-components';
-// import CategoryProgressBar from '../components/CategoryProgressBar.jsx';
+import CategoryProgressBar from '../components/CategoryProgressBar.jsx';
 import CheckIcon from '../components/CheckIcon.jsx';
-// import ButtonWithModal from '../components/ButtonWithModal.jsx';
+import ButtonWithModal from '../components/ButtonWithModal.jsx';
 import PipeGraph from '../components/PipeGraph.jsx';
 import backgroundImage from '../assets/images/background.png';
 
-// import card1 from '../assets/images/card-세상만끽.png';
-// import card2 from '../assets/images/card-천방지축.png';
-// import card3 from '../assets/images/card-사랑듬뿍.png';
-// import card4 from '../assets/images/card-탐험대장.png';
-// import card5 from '../assets/images/card-감정만땅.png';
-// import card6 from '../assets/images/card-안전제일.png';
-// import card7 from '../assets/images/card-지구평화.png';
-// import card8 from '../assets/images/card-어른아이.png';
+import card1 from '../assets/images/card-세상만끽.png';
+import card2 from '../assets/images/card-천방지축.png';
+import card3 from '../assets/images/card-사랑듬뿍.png';
+import card4 from '../assets/images/card-탐험대장.png';
+import card5 from '../assets/images/card-감정만땅.png';
+import card6 from '../assets/images/card-안전제일.png';
+import card7 from '../assets/images/card-지구평화.png';
+import card8 from '../assets/images/card-어른아이.png';
 
 const SecondPage = ({ name }) => {
   return (
     <Container>
       <CategorySection>
-        {/* <Title>꿈꾸던 다락방</Title>
+        <Title>꿈꾸던 다락방</Title>
         <MainDesc>
           {`사람마다 기질에 따라 강하게 나타나는 유형이 
             있을 뿐, 우리 마음속에는 8가지 유형의 버디가
@@ -49,7 +49,7 @@ const SecondPage = ({ name }) => {
         />
         <ClickText>click!</ClickText>
         <Spacer />
-        <Spacer /> */}
+        <Spacer />
         <PipeGraph
           data={[
             { id: 'A', label: 'A', value: 19 },
@@ -80,7 +80,7 @@ const SecondPage = ({ name }) => {
 };
 
 const Container = styled.div`
-  // margin-top: 400px;
+  margin-top: 400px;
   width: 390px;
   min-height: 100vh;
   border-radius: 20px 20px 0px 0px;
@@ -93,7 +93,7 @@ const Container = styled.div`
 `;
 
 const CategorySection = styled.div`
-  // margin-top: 80px;
+  margin-top: 80px;
   width: 390px;
   min-height: 100vh;
   display: flex;
@@ -101,29 +101,29 @@ const CategorySection = styled.div`
   align-items: center;
 `;
 
-// const MainDesc = styled.p`
-//   font-family: Freesentation;
-//   font-size: 18px;
-//   font-weight: 500;
-//   letter-spacing: 0%;
-//   line-height: 28px;
-//   color: #efefef;
-//   margin: 0px 0px 15px 0px;
-//   white-space: pre-line;
-//   text-align: center;
-// `;
+const MainDesc = styled.p`
+  font-family: Freesentation;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0%;
+  line-height: 28px;
+  color: #efefef;
+  margin: 0px 0px 15px 0px;
+  white-space: pre-line;
+  text-align: center;
+`;
 
-// const SubDesc = styled.p`
-//   font-family: Freesentation;
-//   font-size: 18px;
-//   font-weight: 400;
-//   letter-spacing: 0%;
-//   line-height: 28px;
-//   color: #efefef;
-//   margin: 20px 0px 90px 0px;
-//   white-space: pre-line;
-//   text-align: center;
-// `;
+const SubDesc = styled.p`
+  font-family: Freesentation;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0%;
+  line-height: 28px;
+  color: #efefef;
+  margin: 20px 0px 90px 0px;
+  white-space: pre-line;
+  text-align: center;
+`;
 
 const FooterDesc = styled.p`
   font-family: Freesentation;
@@ -150,20 +150,20 @@ const Footter = styled.div`
   height: 450px;
   background: linear-gradient(to bottom, transparent 0%, #f8f9fa 100%);
 `;
-// const Title = styled.h2`
-//   font-family: Freesentation;
-//   margin: 320px 0px 40px 0px;
-//   color: #4b6394;
-//   font-size: 24px;
-//   font-weight: 600;
-//   padding: 15px 0px;
-// `;
+const Title = styled.h2`
+  font-family: Freesentation;
+  margin: 320px 0px 40px 0px;
+  color: #4b6394;
+  font-size: 24px;
+  font-weight: 600;
+  padding: 15px 0px;
+`;
 
-// const ClickText = styled.span`
-//   font-family: Freesentation;
-//   margin: 13px 0px;
-//   color: #a5b0c6;
-//   font-size: 18px;
-//   font-weight: 100;
-// `;
+const ClickText = styled.span`
+  font-family: Freesentation;
+  margin: 13px 0px;
+  color: #a5b0c6;
+  font-size: 18px;
+  font-weight: 100;
+`;
 export default SecondPage;
