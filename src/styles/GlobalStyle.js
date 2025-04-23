@@ -99,7 +99,7 @@ const GlobalStyle = createGlobalStyle`
     height: 8px;
     border-radius: 0;
     background-color: #ADADAD;
-    opacity: 1;
+    opacity: 0.5;
     content: '';
   }
 
