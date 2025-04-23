@@ -35,50 +35,49 @@ const Intro = () => {
   };
 
   return (
-    <motion.div
+    <Container
+      as={motion.div}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 2, ease: 'easeOut' }}
     >
-      <Container>
-        {step < 4 && (
-          <ProgressBarWrapper>
-            <ProgressBar step={step} />
-          </ProgressBarWrapper>
+      {step < 4 && (
+        <ProgressBarWrapper>
+          <ProgressBar step={step} />
+        </ProgressBarWrapper>
+      )}
+      <Content>
+        <Logo src={image} alt="Logo" />
+
+        {step === 1 && (
+          <Dialogue item={<NumberKeypad onComplete={handleComplete} />} />
         )}
-        <Content>
-          <Logo src={image} alt="Logo" />
+        {step === 2 && (
+          <Dialogue
+            title={'언제 방문 하셨나요?'}
+            item={<DatePickerSpinner onComplete={handleComplete} />}
+          />
+        )}
+        {step === 3 && (
+          <Dialogue
+            title={'성함을 입력해 주세요.'}
+            item={<NameInput onComplete={handleComplete} />}
+          />
+        )}
 
-          {step === 1 && (
-            <Dialogue item={<NumberKeypad onComplete={handleComplete} />} />
-          )}
-          {step === 2 && (
-            <Dialogue
-              title={'언제 방문 하셨나요?'}
-              item={<DatePickerSpinner onComplete={handleComplete} />}
-            />
-          )}
-          {step === 3 && (
-            <Dialogue
-              title={'성함을 입력해 주세요.'}
-              item={<NameInput onComplete={handleComplete} />}
-            />
-          )}
-
-          {step === 4 && (
-            <FinalContainer>
-              <FinalName>{name}</FinalName>
-            </FinalContainer>
-          )}
-          {step === 4 && (
-            <ButtonWapper>
-              <LoadingButton onComplete={handleTransition} />
-              {showLight && <LightTransition />}
-            </ButtonWapper>
-          )}
-        </Content>
-      </Container>
-    </motion.div>
+        {step === 4 && (
+          <FinalContainer>
+            <FinalName>{name}</FinalName>
+          </FinalContainer>
+        )}
+        {step === 4 && (
+          <ButtonWapper>
+            <LoadingButton onComplete={handleTransition} />
+            {showLight && <LightTransition />}
+          </ButtonWapper>
+        )}
+      </Content>
+    </Container>
   );
 };
 

@@ -12,20 +12,19 @@ const ResultPage = () => {
   const { state } = useLocation();
   const name = state?.name || '사용자';
   return (
-    <motion.div
+    <Container
+      as={motion.div}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 2 }}
     >
-      <Container>
-        <FirstPageTitle> 나는 어떤 사람일까? </FirstPageTitle>
-        <FirstPage name={name} />
-        <SecondPage name={name} />
-        <ThirdPageTitle> 나의 일상 </ThirdPageTitle>
-        <ThirdPage name={name} />
-        <OutroPage name={name} />
-      </Container>
-    </motion.div>
+      <FirstPageTitle> 나는 어떤 사람일까? </FirstPageTitle>
+      <FirstPage name={name} />
+      <SecondPage name={name} />
+      <ThirdPageTitle> 나의 일상 </ThirdPageTitle>
+      <ThirdPage name={name} />
+      <OutroPage name={name} />
+    </Container>
   );
 };
 
@@ -34,6 +33,7 @@ export default ResultPage;
 const Container = styled.div`
   overflow-x: hidden;
   width: 390px;
+  min-width: 100vh;
   min-height: 100vh;
   display: flex;
   justify-content: center;

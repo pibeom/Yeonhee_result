@@ -26,7 +26,6 @@ const Home = () => {
         src={image}
         alt="집이미지"
         onClick={handleClick}
-        whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         transition={{ duration: 0.4 }}
       />
