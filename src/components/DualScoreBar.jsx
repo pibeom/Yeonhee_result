@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import { motion, animate } from 'framer-motion';
+import { motion, animate, AnimatePresence } from 'framer-motion';
 
 const DualScoreBar = ({
   leftValue = 0,
@@ -11,7 +11,6 @@ const DualScoreBar = ({
   const [progress, setProgress] = useState(0); // 0 ~ 1
   const [leftProgress, setLeftProgress] = useState(0);
   const [rightProgress, setRightProgress] = useState(0);
-  // const [isAnimating, setIsAnimating] = useState(true);
 
   const left = Math.max(0, Math.min(100, leftValue));
   const right = Math.max(0, Math.min(100, rightValue));
@@ -29,9 +28,7 @@ const DualScoreBar = ({
           setLeftProgress(Math.round(left * v));
           setRightProgress(Math.round(right * v));
         },
-        onComplete: () => {
-          // setIsAnimating(false);
-        },
+        onComplete: () => {},
       });
 
       // 애니메이션 클린업
@@ -69,42 +66,53 @@ const DualScoreBar = ({
             transformOrigin: 'left',
           }}
         />
+        <AnimatePresence>
+          {/* 왼쪽 라벨 */}
+          {left > 0 && progress === 1 && (
+            <>
+              <LabelWithTriangle
+                initial={{ opacity: 0, x: `-50%`, y: -5 }}
+                animate={{ opacity: 1, x: `-50%`, y: 0 }}
+                transition={{ duration: 1 }}
+                style={{ left: `calc(50% - ${leftWidth}%)` }}
+              >
+                <Triangle />
+                <LabelText>{leftLabel}</LabelText>
+              </LabelWithTriangle>
+              <PercentText
+                initial={{ opacity: 0, x: `-50%`, y: -5 }}
+                animate={{ opacity: 1, x: `-50%`, y: 0 }}
+                transition={{ duration: 1 }}
+                style={{ left: `calc(50% - ${leftWidth}%)` }}
+              >
+                {leftProgress}%
+              </PercentText>
+            </>
+          )}
 
-        {/* 왼쪽 라벨 */}
-        {left > 0 && progress === 1 && (
-          <>
-            <LabelWithTriangle
-              initial={{ opacity: 0, y: -5 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              style={{ left: `calc(50% - ${leftWidth}%)` }}
-            >
-              <Triangle />
-              <LabelText>{leftLabel}</LabelText>
-            </LabelWithTriangle>
-            <PercentText style={{ left: `calc(50% - ${leftWidth}%)` }}>
-              {leftProgress}%
-            </PercentText>
-          </>
-        )}
-
-        {/* 오른쪽 라벨 */}
-        {right > 0 && progress === 1 && (
-          <>
-            <LabelWithTriangle
-              initial={{ opacity: 0, y: -5 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              style={{ left: `calc(50% + ${rightWidth}%)` }}
-            >
-              <Triangle />
-              <LabelText>{rightLabel}</LabelText>
-            </LabelWithTriangle>
-            <PercentText style={{ left: `calc(50% + ${rightWidth}%)` }}>
-              {rightProgress}%
-            </PercentText>
-          </>
-        )}
+          {/* 오른쪽 라벨 */}
+          {right > 0 && progress === 1 && (
+            <>
+              <LabelWithTriangle
+                initial={{ opacity: 0, x: `-50%`, y: -5 }}
+                animate={{ opacity: 1, x: `-50%`, y: 0 }}
+                transition={{ duration: 1 }}
+                style={{ left: `calc(50% + ${rightWidth}%)` }}
+              >
+                <Triangle />
+                <LabelText>{rightLabel}</LabelText>
+              </LabelWithTriangle>
+              <PercentText
+                initial={{ opacity: 0, x: `-50%`, y: -5 }}
+                animate={{ opacity: 1, x: `-50%`, y: 0 }}
+                transition={{ duration: 1 }}
+                style={{ left: `calc(50% + ${rightWidth}%)` }}
+              >
+                {rightProgress}%
+              </PercentText>
+            </>
+          )}
+        </AnimatePresence>
       </BarContainer>
     </Wrapper>
   );
@@ -158,7 +166,7 @@ const CenterLine = styled.div`
   z-index: 2;
 `;
 
-const LabelWithTriangle = styled.div`
+const LabelWithTriangle = styled(motion.div)`
   position: absolute;
   top: -35px;
   transform: translateX(-50%);
@@ -166,15 +174,6 @@ const LabelWithTriangle = styled.div`
   flex-direction: column-reverse;
   align-items: center;
   pointer-events: none;
-  animation: fadein 5s ;
-
-  @keyframes fadein {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-  }
 `;
 
 const LabelText = styled.span`
@@ -194,7 +193,7 @@ const Triangle = styled.div`
   border-top: 9px solid #efefef;
 `;
 
-const PercentText = styled.div`
+const PercentText = styled(motion.div)`
   position: absolute;
   top: 23px;
   transform: translateX(-50%);
@@ -204,13 +203,4 @@ const PercentText = styled.div`
   font-family: 'Freesentation';
   text-align: center;
   text-shadow: 0px 0px 1px rgb(0 0 0 / 25%);
-  animation: fadein 5s ;
-
-  @keyframes fadein {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-  }
 `;
