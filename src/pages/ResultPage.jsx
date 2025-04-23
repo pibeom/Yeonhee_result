@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { useLocation } from 'react-router-dom';
-import FirstPage from '../container/FirstPage.jsx';
+// import FirstPage from '../container/FirstPage.jsx';
 import SecondPage from '../container/SecondPage.jsx';
 import ThirdPage from '../container/ThirdPage.jsx';
 import OutroPage from '../container/OutroPage.jsx';
@@ -12,8 +12,8 @@ const ResultPage = () => {
   const name = state?.name || '사용자';
   return (
     <Container>
-      <FirstPageTitle> 나는 어떤 사람일까? </FirstPageTitle>
-      <FirstPage name={name} />
+      {/* <FirstPageTitle> 나는 어떤 사람일까? </FirstPageTitle>
+      <FirstPage name={name} /> */}
       <SecondPage name={name} />
       <ThirdPageTitle> 나의 일상 </ThirdPageTitle>
       <ThirdPage name={name} />
@@ -36,14 +36,14 @@ const Container = styled.div`
   background-image: url(${paper});
 `;
 
-const FirstPageTitle = styled.h2`
-  font-family: 'Freesentation';
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: 0%;
-  color: #97b6d3;
-  margin: 840px 0px 15px 0px;
-`;
+// const FirstPageTitle = styled.h2`
+//   font-family: 'Freesentation';
+//   font-size: 24px;
+//   font-weight: 600;
+//   letter-spacing: 0%;
+//   color: #97b6d3;
+//   margin: 840px 0px 15px 0px;
+// `;
 
 const ThirdPageTitle = styled.h2`
   font-family: 'Freesentation';

@@ -1,18 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import { ResponsiveRadar } from '@nivo/radar';
 import styled from 'styled-components';
+import { motion } from 'framer-motion';
 
 const RadarGraph = ({ data }) => {
   // 처음엔 모든 값이 0인 데이터
   const initialData = data.map((d) => ({ ...d, 나: 0 }));
 
   const [animatedData, setAnimatedData] = useState(initialData);
+  const [showLabels, setShowLabels] = useState(false);
 
   // 마운트 후 0.2초 뒤 실제 데이터로 전환 (애니메이션 유도)
   useEffect(() => {
     const timeout = setTimeout(() => {
       setAnimatedData(data);
+
+      // 1800ms 후 텍스트 표시 (nivo 모션 끝나는 시점 예상)
+      setTimeout(() => setShowLabels(true), 1800);
     }, 200);
+
     return () => clearTimeout(timeout);
   }, [data]);
 
@@ -65,13 +71,13 @@ const RadarGraph = ({ data }) => {
               gridLabelOffset={25}
               enableDots={false}
               dotSize={7}
-              dotColor="#efefef"
+              dotColor="#c4dce3"
               dotBorderWidth={0}
               dotBorderColor={{ from: 'color' }}
               colors="#efefef"
               fillOpacity={0.4}
               blendMode="normal"
-              motionConfig="molasses" // ← 애니메이션 효과 설정
+              motionConfig="molasses"
               isInteractive={false}
               theme={{
                 textColor: '#efefef',
@@ -96,26 +102,30 @@ const RadarGraph = ({ data }) => {
           </foreignObject>
 
           {/* 상위 2개 텍스트 강조 */}
-          {top2.map((item, index) => {
-            const pos = labelPositions[item];
-            if (!pos) return null;
-            return (
-              <text
-                key={index}
-                x={pos.x}
-                y={pos.y}
-                fill="#efefef"
-                fontSize="14"
-                fontWeight="600"
-                fontFamily="Freesentation"
-                textAnchor="middle"
-                dominantBaseline="middle"
-                style={{ textShadow: '0 0 6px rgba(134, 134, 134, 0.2)' }}
-              >
-                {item}
-              </text>
-            );
-          })}
+          {showLabels &&
+            top2.map((item, index) => {
+              const pos = labelPositions[item];
+              if (!pos) return null;
+              return (
+                <motion.text
+                  key={index}
+                  x={pos.x}
+                  y={pos.y}
+                  initial={{ opacity: 0, y: -1 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 4, delay: index * 0.2 }}
+                  fill="#efefef"
+                  fontSize="14"
+                  fontWeight="600"
+                  fontFamily="Freesentation"
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  style={{ textShadow: '0 0 6px rgba(134, 134, 134, 0.2)' }}
+                >
+                  {item}
+                </motion.text>
+              );
+            })}
         </svg>
       </ChartContainer>
     </RadarWrapper>

@@ -11,19 +11,12 @@ const DualScoreBar = ({
   const [progress, setProgress] = useState(0); // 0 ~ 1
   const [leftProgress, setLeftProgress] = useState(0);
   const [rightProgress, setRightProgress] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(true);
+  // const [isAnimating, setIsAnimating] = useState(true);
 
   const left = Math.max(0, Math.min(100, leftValue));
   const right = Math.max(0, Math.min(100, rightValue));
   const leftWidth = (left / 2) * progress;
   const rightWidth = (right / 2) * progress;
-
-  const getJoinText = (left, right) => {
-    const lastChar = left.charAt(left.length - 1);
-    const isFinal = (lastChar.charCodeAt(0) - 44032) % 28 !== 0;
-    const connector = isFinal ? '과' : '와';
-    return `${left}${connector} ${right}`;
-  };
 
   useEffect(() => {
     const delay = 1000;
@@ -37,15 +30,15 @@ const DualScoreBar = ({
           setRightProgress(Math.round(right * v));
         },
         onComplete: () => {
-          setIsAnimating(false);
+          // setIsAnimating(false);
         },
       });
 
-      // 정리
+      // 애니메이션 클린업
       return () => controls.stop();
     }, delay);
 
-    // 타이머 정리
+    // 타이머 클린업
     return () => clearTimeout(timeout);
   }, [left, right]);
 
@@ -77,32 +70,40 @@ const DualScoreBar = ({
           }}
         />
 
-        {/* 중앙 텍스트 */}
-        {progress === 0 && (
-          <LabelWithTriangle style={{ left: '50%' }}>
-            <Triangle />
-            <LabelText>{getJoinText(leftLabel, rightLabel)}</LabelText>
-          </LabelWithTriangle>
-        )}
-
         {/* 왼쪽 라벨 */}
-        {left > 0 && progress > 0 && (
-          <LabelWithTriangle style={{ left: `calc(50% - ${leftWidth}%)` }}>
-            <Triangle />
-            <LabelText>
-              {isAnimating ? leftLabel : `${leftProgress}%`}
-            </LabelText>
-          </LabelWithTriangle>
+        {left > 0 && progress === 1 && (
+          <>
+            <LabelWithTriangle
+              initial={{ opacity: 0, y: -5 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              style={{ left: `calc(50% - ${leftWidth}%)` }}
+            >
+              <Triangle />
+              <LabelText>{leftLabel}</LabelText>
+            </LabelWithTriangle>
+            <PercentText style={{ left: `calc(50% - ${leftWidth}%)` }}>
+              {leftProgress}%
+            </PercentText>
+          </>
         )}
 
         {/* 오른쪽 라벨 */}
-        {right > 0 && progress > 0 && (
-          <LabelWithTriangle style={{ left: `calc(50% + ${rightWidth}%)` }}>
-            <Triangle />
-            <LabelText>
-              {isAnimating ? rightLabel : `${rightProgress}%`}
-            </LabelText>
-          </LabelWithTriangle>
+        {right > 0 && progress === 1 && (
+          <>
+            <LabelWithTriangle
+              initial={{ opacity: 0, y: -5 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              style={{ left: `calc(50% + ${rightWidth}%)` }}
+            >
+              <Triangle />
+              <LabelText>{rightLabel}</LabelText>
+            </LabelWithTriangle>
+            <PercentText style={{ left: `calc(50% + ${rightWidth}%)` }}>
+              {rightProgress}%
+            </PercentText>
+          </>
         )}
       </BarContainer>
     </Wrapper>
@@ -165,6 +166,15 @@ const LabelWithTriangle = styled.div`
   flex-direction: column-reverse;
   align-items: center;
   pointer-events: none;
+  animation: fadein 5s ;
+
+  @keyframes fadein {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+  }
 `;
 
 const LabelText = styled.span`
@@ -182,4 +192,25 @@ const Triangle = styled.div`
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
   border-top: 9px solid #efefef;
+`;
+
+const PercentText = styled.div`
+  position: absolute;
+  top: 23px;
+  transform: translateX(-50%);
+  color: #efefef;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Freesentation';
+  text-align: center;
+  text-shadow: 0px 0px 1px rgb(0 0 0 / 25%);
+  animation: fadein 5s ;
+
+  @keyframes fadein {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+  }
 `;
