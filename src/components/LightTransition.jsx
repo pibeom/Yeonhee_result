@@ -46,7 +46,7 @@ const Shine = motion(styled.div`
 const NoiseOverlay = styled.div`
   position: absolute;
   inset: 0;
-  background-image: url('../assets/images/noise-texture.svg'); // 경로를 실제 파일명으로 바꿔줘!
+  background-image: url('../assets/images/noise-texture.svg');
   background-size: cover;
   opacity: 0.4;
   pointer-events: none;
