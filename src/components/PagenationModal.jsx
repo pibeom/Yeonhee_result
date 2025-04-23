@@ -29,9 +29,7 @@ const PaginationModal = ({ isOpen, onClose, cards = [] }) => {
         <StyledSlider {...settings}>
           {cards.map((img, idx) => (
             <CardWrapper key={idx}>
-              {idx === currentIndex && (
-                <CloseButton onClick={onClose}>✕</CloseButton>
-              )}
+              <CloseButton onClick={onClose}>✕</CloseButton>
               <CardImage
                 src={img}
                 alt={`card-${idx}`}
@@ -44,6 +42,9 @@ const PaginationModal = ({ isOpen, onClose, cards = [] }) => {
     </ModalBackdrop>
   );
 };
+
+export default PaginationModal;
+
 const ModalBackdrop = styled.div`
   position: fixed;
   inset: 0;
@@ -99,5 +100,3 @@ const CloseButton = styled.button`
   color: transparent;
   z-index: 10;
 `;
-
-export default PaginationModal;

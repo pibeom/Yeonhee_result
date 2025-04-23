@@ -79,7 +79,12 @@ const Container = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #97b6d3; /* 배경색 추후 변경 */
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    #98b7d4 15%,
+    #98b7d4 100%
+  );
 `;
 
 const StrengthSection = styled.div`
@@ -145,5 +150,5 @@ const Footter = styled.div`
   justify-content: center;
   width: 390px;
   height: 450px;
-  background: linear-gradient(to bottom, transparent 0%, #f8f9fa 100%);
+  // background: linear-gradient(to bottom, transparent 0%, #f8f9fa 100%);
 `;

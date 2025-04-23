@@ -223,4 +223,5 @@ const OuterCircleGlow = styled.div`
 const ZodiacWrapper = styled.div`
   color: #efefef;
   text-align: center;
+  margin: 0px 0px 80px 0px;
 `;

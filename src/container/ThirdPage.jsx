@@ -86,7 +86,12 @@ const Container = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #98b7d4;
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    #98b7d4 20%,
+    #98b7d4 100%
+  );
 `;
 
 const AdultTypeSection = styled.div`
@@ -164,7 +169,6 @@ const Footter = styled.div`
   justify-content: center;
   width: 390px;
   height: 450px;
-  background: linear-gradient(to bottom, transparent 0%, #f8f8f8 100%);
 `;
 
 export default ThirdPage;
