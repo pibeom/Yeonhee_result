@@ -64,7 +64,7 @@ const NumberKeypad = ({ onChange, onComplete }) => {
 };
 
 const Container = styled.div`
-  width: 330px;
+  width: 85vw;
   padding: 10px 0px;
   background: #efefef;
   display: flex;

@@ -17,6 +17,8 @@ const LightTransition = ({ onAnimationComplete }) => {
 export default LightTransition;
 
 const Overlay = styled.div`
+  display: flex;
+  justify-content: center;
   position: fixed;
   top: 0;
   left: 0;
@@ -33,7 +35,7 @@ const Shine = motion(styled.div`
   background: radial-gradient(
     circle,
     rgba(255, 255, 255, 1) 0%,
-    rgba(255, 237, 226, 0.7) 50%,
+    rgba(255, 255, 255, 0.7) 50%,
     rgba(255, 255, 255, 0) 100%
   );
   position: absolute;

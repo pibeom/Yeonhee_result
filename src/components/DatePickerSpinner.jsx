@@ -162,8 +162,6 @@ const DatePickerSpinner = ({ onComplete }) => {
 
 export default DatePickerSpinner;
 
-// 💅 스타일드 컴포넌트들
-
 const SpinnerWrapper = styled.div`
   display: flex;
   flex-direction: column;

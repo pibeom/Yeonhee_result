@@ -221,7 +221,7 @@ const ModalBox = styled.div`
   flex-direction: column;
   background: white;
   width: 90%;
-  height: 90%;
+  height: 95%;
   border-radius: 20px;
   text-align: center;
   animation: fadeIn 0.4s ease;
@@ -273,7 +273,9 @@ const DownloadButton = styled.button`
   background-color: #efefef;
   color: #858784;
   border: none;
-  padding: 15px 90px;
+  width: 80vw;
+  height: 5.9vh;
+  // padding: 15px 90px;
   border-radius: 10px;
   cursor: pointer;
   font-family: Freesentation;
@@ -284,19 +286,21 @@ const DownloadButton = styled.button`
 
 const MergedImage = styled.img`
   max-width: 100%;
-  height: auto;
+  // height: auto;
 `;
 
 const StyledSlider = styled(Slider)`
-  width: 100%;
+  width: 100vw;
+  height: 470px;
   .slick-slide {
+    width: 90vw;
     display: flex;
     justify-content: center;
     align-items: center;
   }
   .slick-dots {
     position: relative;
-    margin-top: 20px; /* 슬라이드와의 간격 추가 */
+    // margin-top: 20px; /* 슬라이드와의 간격 추가 */
     display: flex !important;
     justify-content: center;
     gap: 0px; /* dot 간격 조절 */
@@ -313,6 +317,7 @@ const StyledSlider = styled(Slider)`
 `;
 
 const Slide = styled.div`
+  width: 100vw;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -325,6 +330,7 @@ const DotWrapper = styled.ul`
   list-style: none;
   padding: 10px 0;
   overflow: hidden;
+  width: 80vw;
   max-width: 120px; /* 최대 5개 도트 기준 */
   margin: 0 auto;
   transition: transform 0.3s ease;

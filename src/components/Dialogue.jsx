@@ -33,9 +33,9 @@ const Overlay = styled.div`
 
 const ModalContainer = styled.div`
   background: #efefef;
-  width: 100%;
-  max-width: 400px;
-  min-width: 350px;
+  width: 100vw;
+  // max-width: 400px;
+  min-width: 320px;
   border-radius: 20px 20px 0 0;
 `;
 
