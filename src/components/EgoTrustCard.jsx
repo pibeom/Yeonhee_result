@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 import EgoCard from '../components/EgoCard';
 
-const EgoTrustCard = ({ name, score }) => {
+const EgoTrustCard = forwardRef(({ name, score, inView }, ref) => {
   return (
     <EgoCard
+      ref={ref}
+      inView={inView}
       name={name}
       score={score}
       cardTitle="자아 신뢰도"
@@ -19,6 +21,6 @@ const EgoTrustCard = ({ name, score }) => {
       }}
     />
   );
-};
+});
 
 export default EgoTrustCard;

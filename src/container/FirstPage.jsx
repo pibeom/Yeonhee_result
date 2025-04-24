@@ -1,10 +1,12 @@
-import React from 'react';
+import { React, useRef } from 'react';
 import styled from 'styled-components';
 import EgoProgressBar from '../components/EgoProgressBar.jsx';
 import EgoStrengthCard from '../components/EgoStrengthCard.jsx';
 import EgoTrustCard from '../components/EgoTrustCard.jsx';
 import EgoRelianceCard from '../components/EgoRelianceCard.jsx';
-import Checkbutton1 from '../assets/images/checkbutton1.png';
+import CheckIcon from '../components/CheckIcon.jsx';
+import { motion } from 'framer-motion';
+import { useInView } from 'framer-motion';
 
 const createMarkup = (text) => {
   if (typeof text !== 'string') {
@@ -16,6 +18,16 @@ const createMarkup = (text) => {
 };
 
 const FirstPage = ({ name }) => {
+  const EgoStrengthCardRef = useRef(null);
+  const EgoTrustCardRef = useRef(null);
+  const EgoRelianceCardRef = useRef(null);
+  const checkIconRef = useRef(null);
+
+  const inView1 = useInView(EgoStrengthCardRef, { once: true, amount: 1 });
+  const inView2 = useInView(EgoTrustCardRef, { once: true, amount: 1 });
+  const inView3 = useInView(EgoRelianceCardRef, { once: true, amount: 1 });
+  const inView4 = useInView(checkIconRef, { once: true, amount: 1 });
+
   return (
     <Container>
       <StrengthSection>
@@ -30,7 +42,16 @@ const FirstPage = ({ name }) => {
             "살면서 겪게 되는 여러 상황의 '결과'로 삶을 평가하지\n 않고, 하나의 '과정'을 겪는 경험으로 받아들이는 내적\n 단단함은 나를 지키는 중요한 요소 중 하나입니다.",
           )}
         />
-        <EgoStrengthCard name={name} score={6} />
+        <EgoStrengthCard
+          inView={inView1}
+          ref={EgoStrengthCardRef}
+          as={motion.div}
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView1 ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 1, duration: 0.8 }}
+          name={name}
+          score={6}
+        />
         <Spacer />
         <EgoProgressBar step={2} />
         <MainDesc
@@ -43,7 +64,16 @@ const FirstPage = ({ name }) => {
             '문제가 생겼을 때 스스로 생각하고 해결하기 위해서는\n 나 자신을 얼마나 믿고 있는지가 중요합니다. 타고나는\n 것이 아닌, 꾸준한 노력으로 성공 경험을 쌓다 보면\n 키워나갈 수 있는 부분입니다.',
           )}
         />
-        <EgoTrustCard name={name} score={18} />
+        <EgoTrustCard
+          inView={inView2}
+          ref={EgoTrustCardRef}
+          as={motion.div}
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView2 ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 1, duration: 0.8 }}
+          name={name}
+          score={18}
+        />
         <Spacer />
         <EgoProgressBar step={3} />
         <MainDesc
@@ -56,9 +86,29 @@ const FirstPage = ({ name }) => {
             '사람들과 관계 맺기 위해서는 어느 정도의 공감과 배려\n가 필요 하지만, 나와 타인 사이의 적절한 균형을 잃지\n 않는 것 또한 중요합니다.',
           )}
         />
-        <EgoRelianceCard name={name} score={10} />
+        <EgoRelianceCard
+          inView={inView3}
+          ref={EgoRelianceCardRef}
+          as={motion.div}
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView2 ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 1, duration: 0.8 }}
+          name={name}
+          score={10}
+        />
+        <Spacer />
         <Footter>
-          <CheckImage src={Checkbutton1} alt="체크로고" />
+          <CheckIcon
+            inView={inView4}
+            ref={checkIconRef}
+            as={motion.div}
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView4 ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 1, duration: 0.8 }}
+            circleColor="#94B7DA"
+            strokeColor="#efefef"
+            circleStroke="none"
+          />
           <FooterDesc
             dangerouslySetInnerHTML={createMarkup(
               '조금 더 단단해지고 싶다면, 작은 관점의 변화부터 시\n도해 보세요. 어느새 단단해진 나의 마음을 발견할 수\n 있을 거예요.',
@@ -73,8 +123,8 @@ const FirstPage = ({ name }) => {
 export default FirstPage;
 
 const Container = styled.div`
-  width: 390px;
-  // min-height: 100vh;
+  width: 100vw;
+  // min-width: 100vw;
   border-radius: 20px 20px 0px 0px;
   display: flex;
   flex-direction: column;
@@ -132,13 +182,6 @@ const FooterDesc = styled.p`
   text-align: center;
 `;
 
-const CheckImage = styled.img`
-  margin-top: 280px;
-  width: 26px;
-  height: 26px;
-  display: flex;
-`;
-
 const Spacer = styled.div`
   height: 300px;
 `;
@@ -150,5 +193,4 @@ const Footter = styled.div`
   justify-content: center;
   width: 390px;
   height: 450px;
-  // background: linear-gradient(to bottom, transparent 0%, #f8f9fa 100%);
 `;

@@ -25,31 +25,31 @@ const OutroPagenation = ({ name, step, onOpenModal }) => {
       {/* 페이지별 내용 */}
       <PageContent>
         {step === 1 && (
-          <>
+          <PageWraper>
             <MainDesc>{name} 님이 답변한 기록을 모두 확인 했어요!</MainDesc>
             <Outrobackimg src={outrobackimg} alt="물결배경1" />
             <Photolog src={photolog} alt="서류보는 여자사진" />
             <SubDescA>{`이제 화면을 오른쪽으로 넘겨 ${name} 님의 
             사진 기록을 확인해 볼까요?`}</SubDescA>
-          </>
+          </PageWraper>
         )}
         {step === 2 && (
-          <>
+          <PageWraper>
             <Intersect src={intersect} alt="물결배경2" />
             <Highlight src={highlight} alt="강조표시 이미지" />
             <Budyroom src={budyroom} alt="버디방 그래픽" />
             <SubDescB>{`버디의 방 안, 
 액자 속 ${name} 님의 모습을 
 혹시 발견하셨나요? `}</SubDescB>
-          </>
+          </PageWraper>
         )}
         {step === 3 && (
-          <>
+          <PageWraper>
             <Intersectc src={intersectc} alt="물결배경3" />
             <RotatingCards />
             <SubDescC>{`쳇바퀴를 돌듯 지겨운 일상에 
 억지로 몸을 맞추어 살아가고 있지는 않나요?`}</SubDescC>
-          </>
+          </PageWraper>
         )}
       </PageContent>
 
@@ -64,14 +64,22 @@ const OutroPagenation = ({ name, step, onOpenModal }) => {
 export default OutroPagenation;
 
 const Container = styled.div`
-  width: 390px;
-  top: 5px;
+  width: 100vw;
+  // height: 100vh;
+  top: 7px;
   border-radius: 20px 20px 0px 0px;
   display: flex;
   flex-direction: column;
   align-items: center;
   position: relative;
   margin-top: 200px;
+`;
+
+const PageWraper = styled.div`
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 `;
 
 const MainDesc = styled.p`
@@ -87,6 +95,7 @@ const MainDesc = styled.p`
 `;
 
 const ProgressContainer = styled.div`
+  width: 100vw;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -129,7 +138,7 @@ const Step = styled.div`
 const ModalButton = styled.button`
   position: absolute;
   top: 640px;
-  width: 80%;
+  width: 80vw;
   height: 50px;
   background-color: #efefef;
   font-family: Freesentation;
@@ -148,17 +157,16 @@ const PageContent = styled.div`
   margin-top: 100px;
   text-align: center;
   height: 100%;
+  width: 100vw;
 `;
 
 const SubDescA = styled.h2`
   position: absolute;
-  top: 450px;
-  left: 65px;
+  margin-top: 450px;
   font-family: Freesentation;
   font-weight: 400;
   font-size: 19px;
   color: #efefef;
-  margin-bottom: 10px;
   white-space: pre-line;
   line-height: 1.6;
 `;
@@ -166,7 +174,6 @@ const SubDescA = styled.h2`
 const SubDescB = styled.h2`
   position: absolute;
   top: 410px;
-  left: 110px;
   font-family: Freesentation;
   font-weight: 400;
   font-size: 19px;
@@ -179,7 +186,6 @@ const SubDescB = styled.h2`
 const SubDescC = styled.h2`
   position: absolute;
   top: 420px;
-  left: 55px;
   font-family: Freesentation;
   font-weight: 400;
   font-size: 19px;
@@ -190,29 +196,34 @@ const SubDescC = styled.h2`
 `;
 
 const Outrobackimg = styled.img`
-  margin-top: 175px;
-  max-width: 100%;
-  max-height: 100%;
+  margin-top: 172px;
+  width: 100vw;
+  // max-width: 100%;
+  // max-height: 100%;
 `;
 
 const Intersectc = styled.img`
-  margin-top: 215px;
-  max-width: 100%;
-  max-height: 100%;
+  margin-top: 247px;
+  width: 100vw;
+  // max-width: 100%;
+  // max-height: 100%;
 `;
 
 const Photolog = styled.img`
   position: absolute;
+  transform: translate(-50% -50%);
   top: 70px;
   left: 50px;
-  max-width: 100%;
-  max-height: 100%;
+  width: 70vw;
+  // max-width: 100%;
+  // max-height: 100%;
 `;
 
 const Intersect = styled.img`
-  margin-top: 236px;
-  max-width: 100%;
-  max-height: 100%;
+  margin-top: 267px;
+  width: 100vw;
+  // max-width: 100%;
+  // max-height: 100%;
 `;
 
 const Budyroom = styled.img`

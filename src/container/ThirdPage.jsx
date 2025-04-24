@@ -80,7 +80,7 @@ const ThirdPage = ({ name }) => {
 };
 
 const Container = styled.div`
-  width: 390px;
+  width: 100vw;
   min-height: 100vh;
   border-radius: 20px 20px 0px 0px;
   display: flex;
@@ -95,7 +95,7 @@ const Container = styled.div`
 `;
 
 const AdultTypeSection = styled.div`
-  width: 390px;
+  width: 100vw;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -140,7 +140,7 @@ const FooterDesc = styled.p`
 `;
 
 const Title = styled.h2`
-  font-family: Freesentation;
+  // font-family: Freesentation;
   font-size: 24px;
   font-weight: 600;
   letter-spacing: 0%;
@@ -148,6 +148,7 @@ const Title = styled.h2`
   margin: 10px 0px 40px 0px;
   white-space: pre-line;
   text-align: center;
+  text-shadow: 0px 1px 2px rgb(0 0 0 1);
 `;
 
 const Spacer = styled.div`

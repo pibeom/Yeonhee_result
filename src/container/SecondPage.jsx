@@ -1,10 +1,12 @@
-import { React } from 'react';
+import { React, useRef } from 'react';
 import styled from 'styled-components';
 import CategoryProgressBar from '../components/CategoryProgressBar.jsx';
 import CheckIcon from '../components/CheckIcon.jsx';
 import ButtonWithModal from '../components/ButtonWithModal.jsx';
 import PipeGraph from '../components/PipeGraph.jsx';
 import backgroundImage from '../assets/images/background.png';
+import { motion } from 'framer-motion';
+import { useInView } from 'framer-motion';
 
 import card1 from '../assets/images/card-세상만끽.png';
 import card2 from '../assets/images/card-천방지축.png';
@@ -16,10 +18,18 @@ import card7 from '../assets/images/card-지구평화.png';
 import card8 from '../assets/images/card-어른아이.png';
 
 const SecondPage = ({ name }) => {
+  const checkIconRef1 = useRef(null);
+  const PipeGraphRef = useRef(null);
+  const checkIconRef2 = useRef(null);
+
+  const inView1 = useInView(checkIconRef1, { once: true, amount: 1 });
+  const inView2 = useInView(PipeGraphRef, { once: true, amount: 1 });
+  const inView3 = useInView(checkIconRef2, { once: true, amount: 1 });
+
   return (
     <Container>
       <CategorySection>
-        <Title>꿈꾸던 다락방</Title>
+        {/* <Title>꿈꾸던 다락방</Title> */}
         <MainDesc>
           {`사람마다 기질에 따라 강하게 나타나는 유형이 
             있을 뿐, 우리 마음속에는 8가지 유형의 버디가
@@ -43,6 +53,7 @@ const SecondPage = ({ name }) => {
             떠올려보세요. 순수했던 어린 시절의 당신을 따라가다
             보면 그 답을 찾는 데 도움이 될 거예요.`.trim()}
         </SubDesc>
+        <Spacer />
         <ButtonWithModal
           buttonText="다른 버디 유형이 궁금하다면!"
           cards={[card1, card2, card3, card4, card5, card6, card7, card8]}
@@ -51,6 +62,12 @@ const SecondPage = ({ name }) => {
         <Spacer />
         <Spacer />
         <PipeGraph
+          inView={inView1}
+          ref={EgoTrustCardRef}
+          as={motion.div}
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView2 ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 1, duration: 0.8 }}
           data={[
             { id: 'A', label: 'A', value: 19 },
             { id: 'B', label: 'B', value: 20 },
@@ -61,8 +78,15 @@ const SecondPage = ({ name }) => {
         />
         <Spacer />
         <Spacer />
+        <Spacer />
         <Footter>
           <CheckIcon
+            inView={inView2}
+            ref={checkIconRef}
+            as={motion.div}
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView2 ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 1, duration: 0.8 }}
             circleColor="#4B6394"
             strokeColor="#efefef"
             circleStroke="none"
@@ -80,9 +104,8 @@ const SecondPage = ({ name }) => {
 };
 
 const Container = styled.div`
-  margin-top: 400px;
-  width: 390px;
-  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
   border-radius: 20px 20px 0px 0px;
   display: flex;
   flex-direction: column;
@@ -93,8 +116,8 @@ const Container = styled.div`
 `;
 
 const CategorySection = styled.div`
-  margin-top: 80px;
-  width: 390px;
+  margin-top: 40px;
+  width: 100vw;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -146,18 +169,18 @@ const Footter = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 390px;
+  width: 100vw;
   height: 450px;
   background: linear-gradient(to bottom, transparent 0%, #f8f9fa 100%);
 `;
-const Title = styled.h2`
-  font-family: Freesentation;
-  margin: 320px 0px 40px 0px;
-  color: #4b6394;
-  font-size: 24px;
-  font-weight: 600;
-  padding: 15px 0px;
-`;
+// const Title = styled.h2`
+//   font-family: Freesentation;
+//   margin: 320px 0px 40px 0px;
+//   color: #4b6394;
+//   font-size: 24px;
+//   font-weight: 600;
+//   padding: 15px 0px;
+// `;
 
 const ClickText = styled.span`
   font-family: Freesentation;

@@ -1,10 +1,12 @@
 // components/EgoStrengthCard.jsx
-import React from 'react';
+import React, { forwardRef } from 'react';
 import EgoCard from './EgoCard';
 
-const EgoStrengthCard = ({ name, score }) => {
+const EgoStrengthCard = forwardRef(({ name, score, inView }, ref) => {
   return (
     <EgoCard
+      ref={ref}
+      inView={inView}
       name={name}
       score={score}
       cardTitle="자아강도"
@@ -20,6 +22,6 @@ const EgoStrengthCard = ({ name, score }) => {
       }}
     />
   );
-};
+});
 
 export default EgoStrengthCard;

@@ -3,17 +3,25 @@ import { motion } from 'framer-motion';
 import styled from 'styled-components';
 import { useEffect, useRef, useState } from 'react';
 
-const GaugeGraph = ({ value, max = 100, unit = '%', onStatusChange }) => {
+const GaugeGraph = ({
+  value,
+  max = 100,
+  unit = '%',
+  onStatusChange,
+  animate,
+}) => {
   const [gaugeValue, setGaugeValue] = useState(0);
   const animationRef = useRef(null);
 
   useEffect(() => {
+    if (!animate) return;
+
     const startValue = 0;
     const numericValue = value;
-    const duration = 1000;
+    const duration = 2000;
     const start = performance.now();
 
-    const animate = (now) => {
+    const animateFn = (now) => {
       const elapsed = now - start;
       const progress = Math.min(elapsed / duration, 1);
       const newValue = startValue + (numericValue - startValue) * progress;
@@ -21,14 +29,14 @@ const GaugeGraph = ({ value, max = 100, unit = '%', onStatusChange }) => {
       setGaugeValue(newValue);
 
       if (progress < 1) {
-        animationRef.current = requestAnimationFrame(animate);
+        animationRef.current = requestAnimationFrame(animateFn);
       }
     };
 
-    animationRef.current = requestAnimationFrame(animate);
+    animationRef.current = requestAnimationFrame(animateFn);
 
     return () => cancelAnimationFrame(animationRef.current);
-  }, [value]);
+  }, [value, animate]);
 
   const percentage = Math.min(Math.max(gaugeValue / max, 0), 1);
 
@@ -97,7 +105,7 @@ const GaugeGraph = ({ value, max = 100, unit = '%', onStatusChange }) => {
 const ChartWrapper = styled.div`
   position: relative;
   height: 140px;
-  width: 100vh;
+  width: 100vw;
   max-width: 390px;
 `;
 
