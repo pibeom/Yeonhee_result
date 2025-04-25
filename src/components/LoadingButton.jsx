@@ -42,7 +42,7 @@ const ButtonWrapper = styled.div`
   height: 50px;
   background: ${({ loading }) => (loading ? '#efefef' : '#c2d7ec')};
   border-radius: 10px;
-  box-shadow: 0px 0px 2px 0px rgb(0 0 0 / 25%);
+  // box-shadow: 0px 0px 2px 0px rgb(0 0 0 / 25%);
   overflow: hidden;
   display: flex;
   align-items: center;
