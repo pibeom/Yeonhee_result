@@ -29,25 +29,25 @@ const ThirdPage = ({ name, raderGrapeScore, dualScore }) => {
   const scoreList = [
     {
       left: dualScore?.[0] ?? 0,
-      right: dualScore?.[1],
+      right: dualScore?.[1] ?? 0,
       leftLabel: '존중',
       rightLabel: '성장',
     },
     {
-      left: dualScore?.[2],
-      right: dualScore?.[3],
+      left: dualScore?.[2] ?? 0,
+      right: dualScore?.[3] ?? 0,
       leftLabel: '유연성',
       rightLabel: '절대성',
     },
     {
-      left: dualScore?.[4],
-      right: dualScore?.[5],
+      left: dualScore?.[4] ?? 0,
+      right: dualScore?.[5] ?? 0,
       leftLabel: '인내',
       rightLabel: '의사표현',
     },
     {
-      left: dualScore?.[6],
-      right: dualScore?.[7],
+      left: dualScore?.[6] ?? 0,
+      right: dualScore?.[7] ?? 0,
       leftLabel: '독립성',
       rightLabel: '관계성',
     },

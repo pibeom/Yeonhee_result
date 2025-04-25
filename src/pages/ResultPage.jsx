@@ -22,6 +22,7 @@ const ResultPage = () => {
 
   const [raderGrapeScore, setraderGrapeScore] = useState([]);
   const [dualScore, setdualScore] = useState([]);
+  const [urPhoto, seturPhoto] = useState([]);
 
   useEffect(() => {
     if (!idx_user) return;
@@ -59,6 +60,11 @@ const ResultPage = () => {
         const val8 = await res8.text();
         const dualScore = val8.split(',').map((num) => parseInt(num));
         setdualScore(dualScore);
+
+        const res9 = await fetch(`/WWW/CHECKfile.cfm?idx_user=${idx_user}`);
+        const val9 = await res9.text();
+        const urPhoto = val9.split(','); // split만 하고 숫자 변환은 제거!
+        seturPhoto(urPhoto);
       } catch (error) {
         console.error('점수 요청 실패:', error);
       }
@@ -128,7 +134,7 @@ const ResultPage = () => {
         raderGrapeScore={raderGrapeScore}
         dualScore={dualScore}
       />
-      <OutroPage name={name} />
+      <OutroPage name={name} urPhoto={urPhoto} />
     </Container>
   );
 };
@@ -137,8 +143,7 @@ export default ResultPage;
 
 const Container = styled.div`
   overflow-x: hidden;
-  width: 390px;
-  min-width: 100vh;
+  width: 100vh;
   min-height: 100vh;
   display: flex;
   justify-content: center;

@@ -9,7 +9,7 @@ import { motion, useInView } from 'framer-motion';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
-const OutroPage = ({ name }) => {
+const OutroPage = ({ name, urPhoto }) => {
   const [step, setStep] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -62,7 +62,9 @@ const OutroPage = ({ name }) => {
         </Footer>
       </OutroSection>
 
-      {isModalOpen && <Modal step={step} onClose={closeModal} />}
+      {isModalOpen && (
+        <Modal step={step} onClose={closeModal} urPhoto={urPhoto} />
+      )}
     </Container>
   );
 };

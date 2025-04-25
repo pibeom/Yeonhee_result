@@ -1,9 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, {
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+  useMemo,
+} from 'react';
 import styled from 'styled-components';
 import Slider from 'react-slick';
 
 import photoframe from '../assets/images/photoframe.png';
-import yourphoto from '../assets/images/yourphoto.png';
+
 import backicon from '../assets/images/backicon.svg';
 
 import dailyframe01 from '../assets/images/dailyframe01.png';
@@ -16,48 +22,32 @@ import dailyframe07 from '../assets/images/dailyframe07.png';
 import dailyframe08 from '../assets/images/dailyframe08.png';
 import dailyframe09 from '../assets/images/dailyframe09.png';
 
-import userphoto01 from '../assets/images/userphoto01.png';
-import userphoto02 from '../assets/images/userphoto02.png';
-import userphoto03 from '../assets/images/userphoto03.png';
-import userphoto04 from '../assets/images/userphoto04.png';
-import userphoto05 from '../assets/images/userphoto05.png';
-import userphoto06 from '../assets/images/userphoto06.png';
-import userphoto07 from '../assets/images/userphoto07.png';
-import userphoto08 from '../assets/images/userphoto08.png';
-import userphoto09 from '../assets/images/userphoto09.png';
-
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
-const Modal = ({ step, onClose }) => {
+const Modal = ({ step, onClose, urPhoto }) => {
   const canvasRef = useRef(null);
   const [mergedImage, setMergedImage] = useState(null);
   const [mergedImages, setMergedImages] = useState([]);
   const [currentPage, setCurrentPage] = useState(0);
 
-  const photoFrames = [
-    dailyframe01,
-    dailyframe02,
-    dailyframe03,
-    dailyframe04,
-    dailyframe05,
-    dailyframe06,
-    dailyframe07,
-    dailyframe08,
-    dailyframe09,
-  ];
+  const photoFrames = useMemo(
+    () => [
+      dailyframe01,
+      dailyframe02,
+      dailyframe03,
+      dailyframe04,
+      dailyframe05,
+      dailyframe06,
+      dailyframe07,
+      dailyframe08,
+      dailyframe09,
+    ],
+    [],
+  );
 
-  const userPhotos = [
-    userphoto01,
-    userphoto02,
-    userphoto03,
-    userphoto04,
-    userphoto05,
-    userphoto06,
-    userphoto07,
-    userphoto08,
-    userphoto09,
-  ];
+  const yourphoto = urPhoto?.[0] ?? ''; // 자아강도 사진
+  const userPhotos = urPhoto?.slice(1, 10) ?? []; // 나의 일상 사진들
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
@@ -76,7 +66,7 @@ const Modal = ({ step, onClose }) => {
       img.src = src;
     });
 
-  const mergeImagesReturn = async (photoSrc, frameSrc) => {
+  const mergeImagesReturn = useCallback(async (photoSrc, frameSrc) => {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
 
@@ -90,27 +80,30 @@ const Modal = ({ step, onClose }) => {
     ctx.drawImage(frameImg, 0, 0, frameImg.width, frameImg.height);
 
     return canvas.toDataURL('image/png');
-  };
+  }, []);
 
-  const mergeImages = async (photoSrc, frameSrc) => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
+  const mergeImages = useCallback(
+    async (photoSrc, frameSrc) => {
+      const canvas = canvasRef.current;
+      const ctx = canvas.getContext('2d');
 
-    const photoImg = await loadImage(photoSrc);
-    const frameImg = await loadImage(frameSrc);
+      const photoImg = await loadImage(photoSrc);
+      const frameImg = await loadImage(frameSrc);
 
-    const width = frameImg.width;
-    const height = frameImg.height;
-    canvas.width = width;
-    canvas.height = height;
+      const width = frameImg.width;
+      const height = frameImg.height;
+      canvas.width = width;
+      canvas.height = height;
 
-    ctx.clearRect(0, 0, width, height);
-    ctx.drawImage(photoImg, 0, 0, width, height);
-    ctx.drawImage(frameImg, 0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
+      ctx.drawImage(photoImg, 0, 0, width, height);
+      ctx.drawImage(frameImg, 0, 0, width, height);
 
-    const dataURL = canvas.toDataURL('image/png');
-    setMergedImage(dataURL);
-  };
+      const dataURL = canvas.toDataURL('image/png');
+      setMergedImage(dataURL);
+    },
+    [canvasRef],
+  );
 
   useEffect(() => {
     if (step === 2) {
@@ -126,7 +119,14 @@ const Modal = ({ step, onClose }) => {
       };
       prepare();
     }
-  }, [step]);
+  }, [
+    step,
+    yourphoto,
+    userPhotos,
+    photoFrames,
+    mergeImagesReturn,
+    mergeImages,
+  ]);
 
   const handleDownload = () => {
     const imageToDownload =

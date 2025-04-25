@@ -11,7 +11,8 @@ import highlight from '../assets/images/highlight.png';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
-const OutroPagenation = ({ name, step, onOpenModal }) => {
+const OutroPagenation = ({ name, step, onOpenModal, urPhoto }) => {
+  console.log('urPhoto in parent:', urPhoto);
   return (
     <Container>
       <ProgressContainer>
@@ -55,7 +56,9 @@ const OutroPagenation = ({ name, step, onOpenModal }) => {
 
       {/* 모달 버튼: 2번째와 3번째 페이지에만 표시 */}
       {(step === 2 || step === 3) && (
-        <ModalButton onClick={onOpenModal}>나의 모습 확인하기</ModalButton>
+        <ModalButton onClick={onOpenModal} urPhoto={urPhoto}>
+          나의 모습 확인하기
+        </ModalButton>
       )}
     </Container>
   );
