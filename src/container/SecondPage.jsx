@@ -29,7 +29,6 @@ const SecondPage = ({ name }) => {
   return (
     <Container>
       <CategorySection>
-        {/* <Title>꿈꾸던 다락방</Title> */}
         <MainDesc>
           {`사람마다 기질에 따라 강하게 나타나는 유형이 
             있을 뿐, 우리 마음속에는 8가지 유형의 버디가
@@ -44,6 +43,12 @@ const SecondPage = ({ name }) => {
         <CategoryProgressBar scores={[10, 7, 10, 5, 5, 7, 3, 10]} />
         <Spacer />
         <CheckIcon
+          inView={inView1}
+          ref={checkIconRef1}
+          as={motion.div}
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView1 ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 1, duration: 0.8 }}
           circleColor="#efefef"
           strokeColor="#3E5A8A"
           circleStroke="none"
@@ -62,8 +67,8 @@ const SecondPage = ({ name }) => {
         <Spacer />
         <Spacer />
         <PipeGraph
-          inView={inView1}
-          ref={EgoTrustCardRef}
+          inView={inView2}
+          ref={PipeGraphRef}
           as={motion.div}
           initial={{ opacity: 0, y: 20 }}
           animate={inView2 ? { opacity: 1, y: 0 } : {}}
@@ -81,11 +86,11 @@ const SecondPage = ({ name }) => {
         <Spacer />
         <Footter>
           <CheckIcon
-            inView={inView2}
-            ref={checkIconRef}
+            inView={inView3}
+            ref={checkIconRef2}
             as={motion.div}
             initial={{ opacity: 0, y: 20 }}
-            animate={inView2 ? { opacity: 1, y: 0 } : {}}
+            animate={inView3 ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 1, duration: 0.8 }}
             circleColor="#4B6394"
             strokeColor="#efefef"
@@ -173,14 +178,6 @@ const Footter = styled.div`
   height: 450px;
   background: linear-gradient(to bottom, transparent 0%, #f8f9fa 100%);
 `;
-// const Title = styled.h2`
-//   font-family: Freesentation;
-//   margin: 320px 0px 40px 0px;
-//   color: #4b6394;
-//   font-size: 24px;
-//   font-weight: 600;
-//   padding: 15px 0px;
-// `;
 
 const ClickText = styled.span`
   font-family: Freesentation;
