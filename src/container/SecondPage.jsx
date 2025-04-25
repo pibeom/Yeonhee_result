@@ -17,7 +17,7 @@ import card6 from '../assets/images/card-안전제일.png';
 import card7 from '../assets/images/card-지구평화.png';
 import card8 from '../assets/images/card-어른아이.png';
 
-const SecondPage = ({ name }) => {
+const SecondPage = ({ name, budyScore, pipeGrapeScore }) => {
   const checkIconRef1 = useRef(null);
   const PipeGraphRef = useRef(null);
   const checkIconRef2 = useRef(null);
@@ -40,7 +40,7 @@ const SecondPage = ({ name }) => {
             하고, 상처를 받아 삐딱해진 탓에 나를 함정에
             빠뜨리기도 합니다.`.trim()}
         </SubDesc>
-        <CategoryProgressBar scores={[10, 7, 10, 5, 5, 7, 3, 10]} />
+        <CategoryProgressBar scores={budyScore} />
         <Spacer />
         <CheckIcon
           inView={inView1}
@@ -74,10 +74,10 @@ const SecondPage = ({ name }) => {
           animate={inView2 ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1, duration: 0.8 }}
           data={[
-            { id: 'A', label: 'A', value: 19 },
-            { id: 'B', label: 'B', value: 20 },
-            { id: 'C', label: 'C', value: 35 },
-            { id: 'D', label: 'D', value: 25 },
+            { id: 'A', label: 'A', value: pipeGrapeScore?.[0] ?? 0 },
+            { id: 'B', label: 'B', value: pipeGrapeScore?.[1] ?? 0 },
+            { id: 'C', label: 'C', value: pipeGrapeScore?.[2] ?? 0 },
+            { id: 'D', label: 'D', value: pipeGrapeScore?.[3] ?? 0 },
           ]}
           name={name}
         />

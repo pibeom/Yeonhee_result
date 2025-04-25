@@ -99,8 +99,8 @@ const ScorePager = forwardRef(({ scores, inView }, ref) => {
     <Container ref={ref} inView={inView}>
       <DualScoreBar
         key={`scorebar-${page}`}
-        leftValue={left}
-        rightValue={right}
+        leftValue={(left / 12) * 100}
+        rightValue={(right / 12) * 100}
         leftLabel={leftLabel}
         rightLabel={rightLabel}
       />

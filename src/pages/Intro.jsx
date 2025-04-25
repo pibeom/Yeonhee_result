@@ -13,24 +13,56 @@ import { motion } from 'framer-motion';
 
 const Intro = () => {
   const [step, setStep] = useState(1);
+  const [address, setAddress] = useState('');
+  const [date, setDate] = useState('');
   const [name, setName] = useState('');
+  const [showLight, setShowLight] = useState(false);
   const navigate = useNavigate();
 
-  const [showLight, setShowLight] = useState(false);
+  // 최종 단계에서 서버 요청 및 라우팅
+  const handleSubmit = async () => {
+    if (!address || !name || !date) {
+      alert('모든 정보를 입력해주세요.');
+      return;
+    }
 
-  const handleTransition = () => {
-    setShowLight(true);
+    try {
+      const formattedDate =
+        typeof date === 'string' ? date : date.toISOString().split('T')[0]; // YYYY-MM-DD 포맷
 
-    setTimeout(() => {
-      navigate('/resultpage', { state: { name } });
-    }, 6000);
+      const response = await fetch(
+        `/WWW/checkAddress.cfm?address=${address}&name=${name}&dates=${formattedDate}`,
+      );
+
+      if (!response.ok) {
+        throw new Error('응답 상태 오류');
+      }
+
+      const text = await response.text();
+      const idx_user = text.trim();
+
+      if (!idx_user || idx_user === '0') {
+        alert('해당 정보로 조회된 유저가 없습니다.');
+        return;
+      }
+
+      setShowLight(true);
+      setTimeout(() => {
+        navigate('/resultpage', {
+          state: { name, idx_user },
+        });
+      }, 6000);
+    } catch (err) {
+      console.error('서버 요청 중 오류:', err);
+      alert('서버 요청 중 오류가 발생했습니다.');
+    }
   };
 
   const handleComplete = (value) => {
-    const nextStep = step + 1;
-
+    if (step === 1) setAddress(value);
+    if (step === 2) setDate(value);
     if (step === 3) setName(value);
-    setStep(nextStep);
+    setStep(step + 1);
   };
 
   return (
@@ -45,6 +77,7 @@ const Intro = () => {
           <ProgressBar step={step} />
         </ProgressBarWrapper>
       )}
+
       <Content>
         <Logo src={image} alt="Logo" />
 
@@ -68,7 +101,7 @@ const Intro = () => {
         )}
         {step === 4 && (
           <ButtonWapper>
-            <LoadingButton onComplete={handleTransition} />
+            <LoadingButton onComplete={handleSubmit} />
             {showLight && <LightTransition />}
           </ButtonWapper>
         )}
@@ -79,6 +112,7 @@ const Intro = () => {
 
 export default Intro;
 
+// Styled Components
 const Container = styled.div`
   display: flex;
   flex-direction: column;
@@ -119,7 +153,6 @@ const FinalContainer = styled.div`
   justify-content: space-between;
   flex-direction: column;
   align-items: center;
-  // height: 50%;
 `;
 
 const FinalName = styled.h2`

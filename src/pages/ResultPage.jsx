@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { useLocation } from 'react-router-dom';
 import FirstPage from '../container/FirstPage.jsx';
@@ -11,6 +11,61 @@ import { motion, useInView } from 'framer-motion';
 const ResultPage = () => {
   const { state } = useLocation();
   const name = state?.name || '사용자';
+  const idx_user = state?.idx_user;
+
+  const [strengthScore, setStrengthScore] = useState(0);
+  const [trustScore, setTrustScore] = useState(0);
+  const [relianceScore, setRelianceScore] = useState(0);
+
+  const [budyScore, setbudyScore] = useState([]);
+  const [pipeGrapeScore, setpipeGrapeScore] = useState([]);
+
+  const [raderGrapeScore, setraderGrapeScore] = useState([]);
+  const [dualScore, setdualScore] = useState([]);
+
+  useEffect(() => {
+    if (!idx_user) return;
+
+    const fetchScores = async () => {
+      try {
+        const res1 = await fetch(`/WWW/CHECK4b.cfm?idx_user=${idx_user}`);
+        const val1 = await res1.text();
+        setStrengthScore(parseInt(val1));
+
+        const res2 = await fetch(`/WWW/CHECK4c.cfm?idx_user=${idx_user}`);
+        const val2 = await res2.text();
+        setTrustScore(parseInt(val2));
+
+        const res3 = await fetch(`/WWW/CHECK19a.cfm?idx_user=${idx_user}`);
+        const val3 = await res3.text();
+        setRelianceScore(parseInt(val3));
+
+        const res4 = await fetch(`/WWW/CHECK6a9a10a.cfm?idx_user=${idx_user}`);
+        const val4 = await res4.text();
+        const scores = val4.split(',').map((num) => parseInt(num));
+        setbudyScore(scores);
+
+        const res5 = await fetch(`/WWW/CHECK12a.cfm?idx_user=${idx_user}`);
+        const val5 = await res5.text();
+        const pipeGrapeScore = val5.split(',').map((num) => parseInt(num));
+        setpipeGrapeScore(pipeGrapeScore);
+
+        const res7 = await fetch(`/WWW/CHECK17a.cfm?idx_user=${idx_user}`);
+        const val7 = await res7.text();
+        const raderGrapeScore = val7.split(',').map((num) => parseInt(num));
+        setraderGrapeScore(raderGrapeScore);
+
+        const res8 = await fetch(`/WWW/CHECK18a.cfm?idx_user=${idx_user}`);
+        const val8 = await res8.text();
+        const dualScore = val8.split(',').map((num) => parseInt(num));
+        setdualScore(dualScore);
+      } catch (error) {
+        console.error('점수 요청 실패:', error);
+      }
+    };
+
+    fetchScores();
+  }, [idx_user]);
 
   const firstTitleRef = useRef(null);
   const secondTitleRef = useRef(null);
@@ -37,7 +92,12 @@ const ResultPage = () => {
         {' '}
         나는 어떤 사람일까?{' '}
       </FirstPageTitle>
-      <FirstPage name={name} />
+      <FirstPage
+        name={name}
+        strengthScore={strengthScore}
+        trustScore={trustScore}
+        relianceScore={relianceScore}
+      />
       <SecondPageTitle
         ref={secondTitleRef}
         as={motion.h2}
@@ -48,7 +108,11 @@ const ResultPage = () => {
         {' '}
         꿈꾸던 다락방{' '}
       </SecondPageTitle>
-      <SecondPage name={name} />
+      <SecondPage
+        name={name}
+        budyScore={budyScore}
+        pipeGrapeScore={pipeGrapeScore}
+      />
       <ThirdPageTitle
         ref={thirdTitleRef}
         as={motion.h2}
@@ -59,7 +123,11 @@ const ResultPage = () => {
         {' '}
         나의 일상{' '}
       </ThirdPageTitle>
-      <ThirdPage name={name} />
+      <ThirdPage
+        name={name}
+        raderGrapeScore={raderGrapeScore}
+        dualScore={dualScore}
+      />
       <OutroPage name={name} />
     </Container>
   );

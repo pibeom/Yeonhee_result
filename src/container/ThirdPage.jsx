@@ -17,7 +17,7 @@ import card7 from '../assets/images/card-명품조력자.png';
 import card8 from '../assets/images/card-프로헌신러.png';
 import ScorePager from '../components/ScorePager.jsx';
 
-const ThirdPage = ({ name }) => {
+const ThirdPage = ({ name, raderGrapeScore, dualScore }) => {
   const RadarGraphRef = useRef(null);
   const ScorePagerRef = useRef(null);
   const checkIconRef = useRef(null);
@@ -27,10 +27,30 @@ const ThirdPage = ({ name }) => {
   const inView3 = useInView(checkIconRef, { once: true, amount: 1 });
 
   const scoreList = [
-    { left: 50, right: 75, leftLabel: '존중', rightLabel: '성장' },
-    { left: 40, right: 60, leftLabel: '유연성', rightLabel: '절대성' },
-    { left: 55, right: 45, leftLabel: '인내', rightLabel: '의사표현' },
-    { left: 10, right: 78, leftLabel: '독립성', rightLabel: '관계성' },
+    {
+      left: dualScore?.[0] ?? 0,
+      right: dualScore?.[1],
+      leftLabel: '존중',
+      rightLabel: '성장',
+    },
+    {
+      left: dualScore?.[2],
+      right: dualScore?.[3],
+      leftLabel: '유연성',
+      rightLabel: '절대성',
+    },
+    {
+      left: dualScore?.[4],
+      right: dualScore?.[5],
+      leftLabel: '인내',
+      rightLabel: '의사표현',
+    },
+    {
+      left: dualScore?.[6],
+      right: dualScore?.[7],
+      leftLabel: '독립성',
+      rightLabel: '관계성',
+    },
   ];
   return (
     <Container>
@@ -43,18 +63,18 @@ const ThirdPage = ({ name }) => {
           animate={inView2 ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
           data={[
-            { 항목: '완벽주의자', 나: 100 },
-            { 항목: '부캐부자', 나: 100 },
-            { 항목: '카멜레온', 나: 15 },
-            { 항목: '리액션천재', 나: 30 },
-            { 항목: '실용주의자', 나: 40 },
-            { 항목: '은둔시인', 나: 70 },
-            { 항목: '명품조력자', 나: 70 },
-            { 항목: '프로헌신러', 나: 70 },
+            { 항목: '완벽주의자', 나: raderGrapeScore?.[0] ?? 0 },
+            { 항목: '부캐부자', 나: raderGrapeScore?.[1] ?? 0 },
+            { 항목: '카멜레온', 나: raderGrapeScore?.[2] ?? 0 },
+            { 항목: '리액션천재', 나: raderGrapeScore?.[3] ?? 0 },
+            { 항목: '실용주의자', 나: raderGrapeScore?.[4] ?? 0 },
+            { 항목: '은둔시인', 나: raderGrapeScore?.[5] ?? 0 },
+            { 항목: '명품조력자', 나: raderGrapeScore?.[6] ?? 0 },
+            { 항목: '프로헌신러', 나: raderGrapeScore?.[7] ?? 0 },
           ]}
         />
         <MainDesc> {name} 님의 성인아이 유형 </MainDesc>
-        <AdultTypeProgressBar scores={[10, 10, 2, 3, 4, 7, 3, 7]} />
+        <AdultTypeProgressBar scores={raderGrapeScore} />
         <Spacer />
         <ButtonWithModal
           buttonText="다른 성인아이 유형이 궁금하다면!"

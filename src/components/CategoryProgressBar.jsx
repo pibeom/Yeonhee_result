@@ -316,7 +316,7 @@ const Pagination = styled.div`
 
 const ButtonWrapper = styled.div`
   position: absolute;
-  bottom: 10px;
+  bottom: 2px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;

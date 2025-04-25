@@ -17,7 +17,7 @@ const createMarkup = (text) => {
   return { __html: processedText };
 };
 
-const FirstPage = ({ name }) => {
+const FirstPage = ({ name, strengthScore, trustScore, relianceScore }) => {
   const EgoStrengthCardRef = useRef(null);
   const EgoTrustCardRef = useRef(null);
   const EgoRelianceCardRef = useRef(null);
@@ -50,7 +50,7 @@ const FirstPage = ({ name }) => {
           animate={inView1 ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
           name={name}
-          score={6}
+          score={strengthScore}
         />
         <Spacer />
         <EgoProgressBar step={2} />
@@ -72,7 +72,7 @@ const FirstPage = ({ name }) => {
           animate={inView2 ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
           name={name}
-          score={18}
+          score={trustScore}
         />
         <Spacer />
         <EgoProgressBar step={3} />
@@ -94,7 +94,7 @@ const FirstPage = ({ name }) => {
           animate={inView2 ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
           name={name}
-          score={10}
+          score={relianceScore}
         />
         <Spacer />
         <Footter>
