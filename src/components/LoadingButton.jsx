@@ -31,7 +31,7 @@ const LoadingButton = ({ duration = 5000, onComplete }) => {
   return (
     <ButtonWrapper loading={loading} onClick={handleClick}>
       <ProgressBar style={{ width: `${progress}%` }} loading={loading} />
-      <ButtonText>{loading ? '결과 확인 중...' : '결과 확인하기'}</ButtonText>
+      <ButtonText>{loading ? '결과 확인하기' : '결과 확인하기'}</ButtonText>
     </ButtonWrapper>
   );
 };
@@ -55,7 +55,7 @@ const ButtonWrapper = styled.div`
   pointer-events: ${({ loading }) => (loading ? 'none' : 'auto')};
 
   &:hover {
-    background: ${({ loading }) => (!loading ? '#55a7ff' : '')};
+    background: ${({ loading }) => (!loading ? '#c2d7ec' : '')};
   }
 `;
 

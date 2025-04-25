@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
 import Slider from 'react-slick';
 import image from '../assets/images/home.png';
 import OutroPagenation from '../components/OutroPagenation';
 import Modal from '../components/Modal.jsx';
+import { motion, useInView } from 'framer-motion';
 
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
@@ -14,6 +15,9 @@ const OutroPage = ({ name }) => {
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
+
+  const footerRef = useRef(null);
+  const isInView = useInView(footerRef, { once: true, amount: 0.7 });
 
   const settings = {
     dots: true,
@@ -41,13 +45,20 @@ const OutroPage = ({ name }) => {
           </Slider>
         </SliderWrapper>
         <Footer>
-          <HomeImage src={image} alt="집이미지" />
-          <FooterDesc>
-            {`내면의 방을 열고 나와 마주한 시간어떠셨나요?
+          <MotionFooter
+            ref={footerRef}
+            initial={{ opacity: 0, y: 40 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 5 }}
+          >
+            <HomeImage src={image} alt="집이미지" />
+            <FooterDesc>
+              {`내면의 방을 열고 나와 마주한 시간어떠셨나요?
             어쩌면,모든 해답은 항상 내 안에 있었을지도
             모릅니다. 당신의 내일에 행운을 빌며 - 
             또 만나요!`}
-          </FooterDesc>
+            </FooterDesc>
+          </MotionFooter>
         </Footer>
       </OutroSection>
 
@@ -87,6 +98,13 @@ const Slide = styled.div`
   align-items: center;
 `;
 
+const MotionFooter = styled(motion.div)`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  width: 100%;
+`;
 const Footer = styled.div`
   display: flex;
   height: 800px;

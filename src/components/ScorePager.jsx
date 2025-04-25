@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, forwardRef } from 'react';
 import styled from 'styled-components';
 import DualScoreBar from './DualScoreBar';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -79,7 +79,7 @@ const scoreData = [
 const swipeConfidenceThreshold = 100; // 스와이프 감도
 const swipePower = (offset, velocity) => Math.abs(offset) * velocity;
 
-const ScorePager = ({ scores }) => {
+const ScorePager = forwardRef(({ scores, inView }, ref) => {
   const [page, setPage] = useState(0);
   const [direction, setDirection] = useState(0); // -1: left, 1: right
   const totalPages = scoreData.length;
@@ -96,7 +96,7 @@ const ScorePager = ({ scores }) => {
   const { left, right } = scores[page] || {};
 
   return (
-    <Container>
+    <Container ref={ref} inView={inView}>
       <DualScoreBar
         key={`scorebar-${page}`}
         leftValue={left}
@@ -154,7 +154,7 @@ const ScorePager = ({ scores }) => {
       </PaginationControls>
     </Container>
   );
-};
+});
 
 // 애니메이션 variants
 const variants = {

@@ -23,9 +23,9 @@ const FirstPage = ({ name }) => {
   const EgoRelianceCardRef = useRef(null);
   const checkIconRef = useRef(null);
 
-  const inView1 = useInView(EgoStrengthCardRef, { once: true, amount: 1 });
-  const inView2 = useInView(EgoTrustCardRef, { once: true, amount: 1 });
-  const inView3 = useInView(EgoRelianceCardRef, { once: true, amount: 1 });
+  const inView1 = useInView(EgoStrengthCardRef, { once: true, amount: 0.7 });
+  const inView2 = useInView(EgoTrustCardRef, { once: true, amount: 0.7 });
+  const inView3 = useInView(EgoRelianceCardRef, { once: true, amount: 0.7 });
   const inView4 = useInView(checkIconRef, { once: true, amount: 1 });
 
   return (
@@ -48,7 +48,7 @@ const FirstPage = ({ name }) => {
           as={motion.div}
           initial={{ opacity: 0, y: 20 }}
           animate={inView1 ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 1, duration: 0.8 }}
+          transition={{ duration: 0.8 }}
           name={name}
           score={6}
         />
@@ -70,7 +70,7 @@ const FirstPage = ({ name }) => {
           as={motion.div}
           initial={{ opacity: 0, y: 20 }}
           animate={inView2 ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 1, duration: 0.8 }}
+          transition={{ duration: 0.8 }}
           name={name}
           score={18}
         />
@@ -92,7 +92,7 @@ const FirstPage = ({ name }) => {
           as={motion.div}
           initial={{ opacity: 0, y: 20 }}
           animate={inView2 ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 1, duration: 0.8 }}
+          transition={{ duration: 0.8 }}
           name={name}
           score={10}
         />

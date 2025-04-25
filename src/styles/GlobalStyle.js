@@ -31,54 +31,61 @@ const GlobalStyle = createGlobalStyle`
     justify-content: center;
   }
 
-   /* ✅ 각 weight마다 개별 등록 */
   @font-face {
     font-family: 'Freesentation';
     src: url(${Freesentation100}) format('truetype');
     font-weight: 100;
     font-style: normal;
+    font-display: swap;
   }
   @font-face {
     font-family: 'Freesentation';
     src: url(${Freesentation200}) format('truetype');
     font-weight: 200;
     font-style: normal;
+    font-display: swap;
   }
   @font-face {
     font-family: 'Freesentation';
     src: url(${Freesentation300}) format('truetype');
     font-weight: 300;
     font-style: normal;
+    font-display: swap;
   }
   @font-face {
     font-family: 'Freesentation';
     src: url(${Freesentation400}) format('truetype');
     font-weight: 400;
     font-style: normal;
+    font-display: swap;
   }
   @font-face {
     font-family: 'Freesentation';
     src: url(${Freesentation500}) format('truetype');
     font-weight: 500;
     font-style: normal;
+    font-display: swap;
   }
   @font-face {
     font-family: 'Freesentation';
     src: url(${Freesentation600}) format('truetype');
     font-weight: 600;
     font-style: normal;
+    font-display: swap;
   }
   @font-face {
     font-family: 'Freesentation';
     src: url(${Freesentation700}) format('truetype');
     font-weight: 700;
     font-style: normal;
+    font-display: swap;
   }
   @font-face {
     font-family: 'Freesentation';
     src: url(${Freesentation800}) format('truetype');
     font-weight: 800;
     font-style: normal;
+    font-display: swap;
   }
 
   /* ✅ 기타 기본 요소 초기화 */

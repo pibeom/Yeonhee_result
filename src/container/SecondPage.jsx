@@ -1,4 +1,4 @@
-import { React, useRef } from 'react';
+import React, { useRef } from 'react';
 import styled from 'styled-components';
 import CategoryProgressBar from '../components/CategoryProgressBar.jsx';
 import CheckIcon from '../components/CheckIcon.jsx';
@@ -23,7 +23,7 @@ const SecondPage = ({ name }) => {
   const checkIconRef2 = useRef(null);
 
   const inView1 = useInView(checkIconRef1, { once: true, amount: 1 });
-  const inView2 = useInView(PipeGraphRef, { once: true, amount: 1 });
+  const inView2 = useInView(PipeGraphRef, { once: true, amount: 0.3 });
   const inView3 = useInView(checkIconRef2, { once: true, amount: 1 });
 
   return (
@@ -108,6 +108,8 @@ const SecondPage = ({ name }) => {
   );
 };
 
+export default SecondPage;
+
 const Container = styled.div`
   width: 100vw;
   overflow-x: hidden;
@@ -186,4 +188,3 @@ const ClickText = styled.span`
   font-size: 18px;
   font-weight: 100;
 `;
-export default SecondPage;

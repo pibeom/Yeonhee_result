@@ -1,9 +1,11 @@
-import { React } from 'react';
+import React, { useRef } from 'react';
 import styled from 'styled-components';
 import AdultTypeProgressBar from '../components/AdultTypeProgressBar.jsx';
 import CheckIcon from '../components/CheckIcon.jsx';
 import ButtonWithModal from '../components/ButtonWithModal.jsx';
 import RadarGraph from '../components/RaderGraph.jsx';
+import { motion } from 'framer-motion';
+import { useInView } from 'framer-motion';
 
 import card1 from '../assets/images/card-완벽주의자.png';
 import card2 from '../assets/images/card-부캐부자.png';
@@ -16,6 +18,14 @@ import card8 from '../assets/images/card-프로헌신러.png';
 import ScorePager from '../components/ScorePager.jsx';
 
 const ThirdPage = ({ name }) => {
+  const RadarGraphRef = useRef(null);
+  const ScorePagerRef = useRef(null);
+  const checkIconRef = useRef(null);
+
+  const inView1 = useInView(RadarGraphRef, { once: true, amount: 0.7 });
+  const inView2 = useInView(ScorePagerRef, { once: true, amount: 1 });
+  const inView3 = useInView(checkIconRef, { once: true, amount: 1 });
+
   const scoreList = [
     { left: 50, right: 75, leftLabel: '존중', rightLabel: '성장' },
     { left: 40, right: 60, leftLabel: '유연성', rightLabel: '절대성' },
@@ -26,6 +36,12 @@ const ThirdPage = ({ name }) => {
     <Container>
       <AdultTypeSection>
         <RadarGraph
+          inView={inView1}
+          ref={RadarGraphRef}
+          as={motion.div}
+          initial={{ opacity: 0, y: 0 }}
+          animate={inView2 ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
           data={[
             { 항목: '완벽주의자', 나: 100 },
             { 항목: '부캐부자', 나: 100 },
@@ -57,10 +73,24 @@ const ThirdPage = ({ name }) => {
             역할을 합니다.`.trim()}
         </SubDesc>
         <Spacer />
-        <ScorePager scores={scoreList} />
+        <ScorePager
+          inView={inView2}
+          ref={ScorePagerRef}
+          as={motion.div}
+          initial={{ opacity: 0, y: 0 }}
+          animate={inView2 ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+          scores={scoreList}
+        />
         <Spacer />
         <Footter>
           <CheckIcon
+            inView={inView3}
+            ref={checkIconRef}
+            as={motion.div}
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView3 ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 1, duration: 0.8 }}
             circleColor="none"
             strokeColor="#97B6D3"
             circleStroke="#97B6D3"

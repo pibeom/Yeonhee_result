@@ -10,7 +10,7 @@ const NameInput = ({ onComplete }) => {
 
   const handleSubmit = () => {
     if (name.trim() === '') {
-      alert('이름을 입력해 주세요.');
+      alert('성함을 입력해 주세요.');
       return;
     }
     console.log('입력된 이름:', name);
@@ -23,7 +23,7 @@ const NameInput = ({ onComplete }) => {
         type="text"
         value={name}
         onChange={handleChange}
-        placeholder="이름을 입력해 주세요."
+        placeholder="성함을 입력해 주세요."
       />
       <SubmitButton onClick={handleSubmit}>입력 완료</SubmitButton>
     </Container>
@@ -43,7 +43,7 @@ const Input = styled.input`
   width: 100%;
   max-width: 260px;
   padding: 15px 0px;
-  margin: 93.5px 0px;
+  margin: 0px 0px 200px 0px;
   font-size: 20px;
   border: none;
   border-radius: 5px;

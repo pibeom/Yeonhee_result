@@ -18,7 +18,7 @@ const GaugeGraph = ({
 
     const startValue = 0;
     const numericValue = value;
-    const duration = 2000;
+    const duration = 1000;
     const start = performance.now();
 
     const animateFn = (now) => {

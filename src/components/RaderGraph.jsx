@@ -1,28 +1,28 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, forwardRef } from 'react';
 import { ResponsiveRadar } from '@nivo/radar';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 
-const RadarGraph = ({ data }) => {
+const RadarGraph = forwardRef(({ data, inView }, ref) => {
   // 처음엔 모든 값이 0인 데이터
   const initialData = data.map((d) => ({ ...d, 나: 0 }));
 
   const [animatedData, setAnimatedData] = useState(initialData);
   const [showLabels, setShowLabels] = useState(false);
+  const [hasAnimated, setHasAnimated] = useState(false);
 
-  // 마운트 후 0.2초 뒤 실제 데이터로 전환 (애니메이션 유도)
   useEffect(() => {
-    const timeout = setTimeout(() => {
+    if (inView && !hasAnimated) {
       setAnimatedData(data);
 
-      // 1800ms 후 텍스트 표시 (nivo 모션 끝나는 시점 예상)
+      // 텍스트는 1800ms 뒤에 등장
       setTimeout(() => setShowLabels(true), 1800);
-    }, 200);
 
-    return () => clearTimeout(timeout);
-  }, [data]);
+      setHasAnimated(true); // 딱 한 번만 실행
+    }
+  }, [inView, data, hasAnimated]);
 
-  // 상위 2개 항목
+  // 상위 2개 항목 강조
   const top2 = [...animatedData]
     .sort((a, b) => b.나 - a.나)
     .slice(0, 2)
@@ -30,8 +30,8 @@ const RadarGraph = ({ data }) => {
 
   // 텍스트 위치
   const labelPositions = {
-    완벽주의자: { x: 195, y: 60 },
-    부캐부자: { x: 315, y: 100 },
+    완벽주의자: { x: 195, y: 61 },
+    부캐부자: { x: 315, y: 101 },
     카멜레온: { x: 355, y: 200 },
     리액션천재: { x: 320, y: 299 },
     실용주의자: { x: 195, y: 340 },
@@ -41,7 +41,7 @@ const RadarGraph = ({ data }) => {
   };
 
   return (
-    <RadarWrapper>
+    <RadarWrapper ref={ref} inView={inView}>
       <Desc>
         {`자신만의 신념으로 지켜낸 가치와 함께 자라난 당신의 
           어른 유형을 알아봅니다. 나를 움직이는 주요한 에너지
@@ -50,7 +50,7 @@ const RadarGraph = ({ data }) => {
       </Desc>
       <ChartContainer>
         <svg width="100%" height="100%" viewBox="0 0 390 400">
-          {/* 🌈 배경 그리드 영역 (수동 원으로 채우기) */}
+          {/* 배경 그리드 영역 (수동 원으로 채우기) */}
           <circle cx="195" cy="200" r="115" fill="#96B4D0" />
           <circle cx="195" cy="200" r="86" fill="#93B0CB" />
           <circle cx="195" cy="200" r="58" fill="#90ACC7" />
@@ -111,9 +111,9 @@ const RadarGraph = ({ data }) => {
                   key={index}
                   x={pos.x}
                   y={pos.y}
-                  initial={{ opacity: 0, y: -1 }}
+                  initial={{ opacity: 0, y: 0 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 4, delay: index * 0.2 }}
+                  transition={{ duration: 0 /*delay: index * 0.2 */ }}
                   fill="#efefef"
                   fontSize="14"
                   fontWeight="600"
@@ -130,7 +130,7 @@ const RadarGraph = ({ data }) => {
       </ChartContainer>
     </RadarWrapper>
   );
-};
+});
 
 const RadarWrapper = styled.div`
   width: 100%;

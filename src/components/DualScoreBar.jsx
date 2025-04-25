@@ -1,127 +1,132 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef, forwardRef } from 'react';
 import styled from 'styled-components';
-import { motion, animate, AnimatePresence } from 'framer-motion';
+import { motion, animate, useInView, AnimatePresence } from 'framer-motion';
 
-const DualScoreBar = ({
-  leftValue = 0,
-  rightValue = 0,
-  leftLabel = '존중',
-  rightLabel = '성장',
-}) => {
-  const [progress, setProgress] = useState(0); // 0 ~ 1
-  const [leftProgress, setLeftProgress] = useState(0);
-  const [rightProgress, setRightProgress] = useState(0);
+const DualScoreBar = forwardRef(
+  (
+    { leftValue = 0, rightValue = 0, leftLabel = '존중', rightLabel = '성장' },
+    ref,
+  ) => {
+    const [progress, setProgress] = useState(0);
+    const [leftProgress, setLeftProgress] = useState(0);
+    const [rightProgress, setRightProgress] = useState(0);
+    const [leftWidthAnim, setLeftWidthAnim] = useState(0);
+    const [rightWidthAnim, setRightWidthAnim] = useState(0);
 
-  const left = Math.max(0, Math.min(100, leftValue));
-  const right = Math.max(0, Math.min(100, rightValue));
-  const leftWidth = (left / 2) * progress;
-  const rightWidth = (right / 2) * progress;
+    const left = Math.max(0, Math.min(100, leftValue));
+    const right = Math.max(0, Math.min(100, rightValue));
 
-  useEffect(() => {
-    const delay = 1000;
+    const containerRef = useRef(null);
+    const isInView = useInView(containerRef, { once: true });
 
-    const timeout = setTimeout(() => {
-      const controls = animate(0, 1, {
-        duration: 1,
-        onUpdate: (v) => {
-          setProgress(v);
-          setLeftProgress(Math.round(left * v));
-          setRightProgress(Math.round(right * v));
-        },
-        onComplete: () => {},
-      });
+    useEffect(() => {
+      if (!isInView) return;
 
-      // 애니메이션 클린업
-      return () => controls.stop();
-    }, delay);
+      const delay = 500;
 
-    // 타이머 클린업
-    return () => clearTimeout(timeout);
-  }, [left, right]);
+      const timeout = setTimeout(() => {
+        animate(0, 1, {
+          duration: 1,
+          onUpdate: (v) => {
+            setProgress(v);
+            setLeftProgress(Math.round(left * v));
+            setRightProgress(Math.round(right * v));
+            setLeftWidthAnim((left / 2) * v);
+            setRightWidthAnim((right / 2) * v);
+          },
+        });
+      }, delay);
 
-  return (
-    <Wrapper>
-      <BarContainer>
-        <BarBackground />
-        <CenterLine />
+      return () => clearTimeout(timeout);
+    }, [isInView, left, right]);
 
-        {/* 왼쪽 막대 */}
-        <Fill
-          as={motion.div}
-          animate={{ width: `${leftWidth}%` }}
-          transition={{ duration: 0 }}
-          style={{
-            right: '50%',
-            transformOrigin: 'right',
-          }}
-        />
+    return (
+      <Wrapper>
+        <BarContainer ref={containerRef}>
+          <BarBackground />
+          <CenterLine />
 
-        {/* 오른쪽 막대 */}
-        <Fill
-          as={motion.div}
-          animate={{ width: `${rightWidth}%` }}
-          transition={{ duration: 0 }}
-          style={{
-            left: '50%',
-            transformOrigin: 'left',
-          }}
-        />
-        <AnimatePresence>
-          {/* 왼쪽 라벨 */}
-          {left > 0 && progress === 1 && (
-            <>
-              <LabelWithTriangle
-                initial={{ opacity: 0, x: `-50%`, y: -5 }}
-                animate={{ opacity: 1, x: `-50%`, y: 0 }}
-                transition={{ duration: 1 }}
-                style={{ left: `calc(50% - ${leftWidth}%)` }}
-              >
-                <Triangle />
-                <LabelText>{leftLabel}</LabelText>
-              </LabelWithTriangle>
-              <PercentText
-                initial={{ opacity: 0, x: `-50%`, y: -5 }}
-                animate={{ opacity: 1, x: `-50%`, y: 0 }}
-                transition={{ duration: 1 }}
-                style={{ left: `calc(50% - ${leftWidth}%)` }}
-              >
-                {leftProgress}%
-              </PercentText>
-            </>
-          )}
+          {/* 왼쪽 막대 */}
+          <Fill
+            as={motion.div}
+            animate={{ width: `${leftWidthAnim}%` }}
+            transition={{ duration: 0 }}
+            style={{
+              right: '50%',
+              transformOrigin: 'right',
+            }}
+          />
 
-          {/* 오른쪽 라벨 */}
-          {right > 0 && progress === 1 && (
-            <>
-              <LabelWithTriangle
-                initial={{ opacity: 0, x: `-50%`, y: -5 }}
-                animate={{ opacity: 1, x: `-50%`, y: 0 }}
-                transition={{ duration: 1 }}
-                style={{ left: `calc(50% + ${rightWidth}%)` }}
-              >
-                <Triangle />
-                <LabelText>{rightLabel}</LabelText>
-              </LabelWithTriangle>
-              <PercentText
-                initial={{ opacity: 0, x: `-50%`, y: -5 }}
-                animate={{ opacity: 1, x: `-50%`, y: 0 }}
-                transition={{ duration: 1 }}
-                style={{ left: `calc(50% + ${rightWidth}%)` }}
-              >
-                {rightProgress}%
-              </PercentText>
-            </>
-          )}
-        </AnimatePresence>
-      </BarContainer>
-    </Wrapper>
-  );
-};
+          {/* 오른쪽 막대 */}
+          <Fill
+            as={motion.div}
+            animate={{ width: `${rightWidthAnim}%` }}
+            transition={{ duration: 0 }}
+            style={{
+              left: '50%',
+              transformOrigin: 'left',
+            }}
+          />
+
+          <AnimatePresence>
+            {/* 왼쪽 라벨 */}
+            {left > 0 && progress === 1 && (
+              <>
+                <LabelWithTriangle
+                  initial={{ opacity: 0, x: `-50%`, y: -5 }}
+                  animate={{ opacity: 1, x: `-50%`, y: 0 }}
+                  transition={{ duration: 1 }}
+                  style={{ left: `calc(50% - ${leftWidthAnim}%)` }}
+                >
+                  <Triangle />
+                  <LabelText>{leftLabel}</LabelText>
+                </LabelWithTriangle>
+                <PercentText
+                  initial={{ opacity: 0, x: `-50%`, y: -5 }}
+                  animate={{ opacity: 1, x: `-50%`, y: 0 }}
+                  transition={{ duration: 1 }}
+                  style={{ left: `calc(50% - ${leftWidthAnim}%)` }}
+                >
+                  {leftProgress}%
+                </PercentText>
+              </>
+            )}
+
+            {/* 오른쪽 라벨 */}
+            {right > 0 && progress === 1 && (
+              <>
+                <LabelWithTriangle
+                  initial={{ opacity: 0, x: `-50%`, y: -5 }}
+                  animate={{ opacity: 1, x: `-50%`, y: 0 }}
+                  transition={{ duration: 1 }}
+                  style={{ left: `calc(50% + ${rightWidthAnim}%)` }}
+                >
+                  <Triangle />
+                  <LabelText>{rightLabel}</LabelText>
+                </LabelWithTriangle>
+                <PercentText
+                  initial={{ opacity: 0, x: `-50%`, y: -5 }}
+                  animate={{ opacity: 1, x: `-50%`, y: 0 }}
+                  transition={{ duration: 1 }}
+                  style={{ left: `calc(50% + ${rightWidthAnim}%)` }}
+                >
+                  {rightProgress}%
+                </PercentText>
+              </>
+            )}
+          </AnimatePresence>
+        </BarContainer>
+      </Wrapper>
+    );
+  },
+);
 
 export default DualScoreBar;
 
+// -------- styled-components --------
 const Wrapper = styled.div`
   width: 100%;
+  margin-top: 40px;
   max-width: 320px;
   background-color: #97b6d3;
   padding: 40px 15px;

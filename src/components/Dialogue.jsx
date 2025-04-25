@@ -17,14 +17,12 @@ const Dialogue = ({ title, item, onClose }) => {
 
 export default Dialogue;
 
-// 스타일 정의
 const Overlay = styled.div`
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  // background-color: rgba(0, 0, 0, 0.2);
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -34,8 +32,7 @@ const Overlay = styled.div`
 const ModalContainer = styled.div`
   background: #efefef;
   width: 100vw;
-  // max-width: 400px;
-  min-width: 320px;
+  min-width: 330px;
   border-radius: 20px 20px 0 0;
 `;
 
@@ -43,6 +40,8 @@ const Card = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
+  // width: 100vw;
+  min-width: 330px;
   height: 400px;
   justify-content: flex-end;
 `;
@@ -58,7 +57,6 @@ const CardItem = styled.div`
   font-family: 'Freesentation';
   font-size: 20px;
   font-weight: 600;
-  // height: 299px;
   display: flex;
   flex-direction: column;
   align-items: center;

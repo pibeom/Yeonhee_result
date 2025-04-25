@@ -19,9 +19,8 @@ const Intro = () => {
   const [showLight, setShowLight] = useState(false);
 
   const handleTransition = () => {
-    setShowLight(true); // 하얀 빛 애니메이션 먼저 시작
+    setShowLight(true);
 
-    // 애니메이션 끝나고 navigate
     setTimeout(() => {
       navigate('/resultpage', { state: { name } });
     }, 6000);
@@ -59,10 +58,7 @@ const Intro = () => {
           />
         )}
         {step === 3 && (
-          <Dialogue
-            title={'성함을 입력해 주세요.'}
-            item={<NameInput onComplete={handleComplete} />}
-          />
+          <Dialogue item={<NameInput onComplete={handleComplete} />} />
         )}
 
         {step === 4 && (

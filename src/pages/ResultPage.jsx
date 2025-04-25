@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import styled from 'styled-components';
 import { useLocation } from 'react-router-dom';
 import FirstPage from '../container/FirstPage.jsx';
@@ -6,9 +6,7 @@ import SecondPage from '../container/SecondPage.jsx';
 import ThirdPage from '../container/ThirdPage.jsx';
 import OutroPage from '../container/OutroPage.jsx';
 import paper from '../assets/images/paper.png';
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 
 const ResultPage = () => {
   const { state } = useLocation();

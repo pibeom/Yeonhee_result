@@ -1,126 +1,128 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, forwardRef } from 'react';
 import { ResponsivePie } from '@nivo/pie';
 import styled from 'styled-components';
 import Slider from 'react-slick';
 import ConstellationSVG from './ConstellationSVG.jsx';
 
-// 별자리 컴포넌트 예시 (필요 시 별도 컴포넌트로 분리 가능)
-const ZodiacPage = () => (
-  <ZodiacWrapper>
+const ZodiacPage = forwardRef(({ inView }, ref) => (
+  <ZodiacWrapper ref={ref}>
     <ChartDesc>지금의 나를 만들어준 성장자원을 살펴 보세요.</ChartDesc>
-    <ConstellationSVG />
+    <ConstellationSVG inView={inView} />
   </ZodiacWrapper>
-);
+));
 
-const PipeGraph = ({ data: inputData, name = '사용자' }) => {
-  const [chartData, setChartData] = useState([]);
-  const [isFirstRender, setIsFirstRender] = useState(true);
+const PipeGraph = forwardRef(
+  ({ data: inputData, name = '사용자', inView }, ref) => {
+    const [chartData, setChartData] = useState([]);
+    const [isFirstRender, setIsFirstRender] = useState(true);
+    const [currentSlide, setCurrentSlide] = useState(0);
 
-  useEffect(() => {
-    setChartData([]);
-    setIsFirstRender(true);
+    useEffect(() => {
+      setChartData([]);
+      setIsFirstRender(true);
 
-    const timeout = setTimeout(() => {
-      const freshData = inputData.map((d) => ({
-        ...d,
-        color: 'rgba(255,255,255,0.1)',
-      }));
-      setChartData(freshData);
-      setIsFirstRender(false);
-    }, 200);
+      const timeout = setTimeout(() => {
+        const freshData = inputData.map((d) => ({
+          ...d,
+          color: 'rgba(255,255,255,0.1)',
+        }));
+        setChartData(freshData);
+        setIsFirstRender(false);
+      }, 200);
 
-    return () => clearTimeout(timeout);
-  }, [inputData]);
+      return () => clearTimeout(timeout);
+    }, [inputData]);
 
-  const sliderSettings = {
-    dots: true,
-    arrows: false,
-    infinite: false,
-    speed: 500,
-    swipeToSlide: true,
-  };
+    const sliderSettings = {
+      dots: true,
+      arrows: false,
+      infinite: false,
+      speed: 500,
+      swipeToSlide: true,
+      beforeChange: (_, next) => setCurrentSlide(next),
+    };
 
-  return (
-    <ChartWrapper>
-      <ChartTitle>성장자원</ChartTitle>
+    return (
+      <ChartWrapper ref={ref}>
+        <ChartTitle>성장자원</ChartTitle>
 
-      <Slider {...sliderSettings}>
-        {/* 슬라이드 1: 차트 */}
-        <div>
-          <ChartDesc>
-            {'지금의 나를 만들어 준 자원은 어떤 비율로\n구성되어 있을까요?'}
-          </ChartDesc>
+        <Slider {...sliderSettings}>
+          {/* 슬라이드 1: 차트 */}
+          <div>
+            <ChartDesc>
+              {'지금의 나를 만들어 준 자원은 어떤 비율로\n구성되어 있을까요?'}
+            </ChartDesc>
 
-          <ChartCanvas>
-            <OuterCircleGlow />
-            <ResponsiveWrapper>
-              <ResponsivePie
-                data={
-                  chartData.length > 0
-                    ? chartData
-                    : [{ id: '', value: 1, color: 'transparent' }]
-                }
-                startAngle={0}
-                endAngle={360}
-                innerRadius={0}
-                padAngle={0}
-                cornerRadius={2}
-                isAnimated={!isFirstRender}
-                motionConfig="molasses"
-                transitionMode="startAngle"
-                margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
-                activeOuterRadiusOffset={0}
-                colors={{ datum: 'data.color' }}
-                borderWidth={1}
-                borderColor="rgba(255, 255, 255, 0.5)"
-                enableArcLinkLabels={false}
-                arcLabel="id"
-                arcLabelsSkipAngle={10}
-                arcLabelsTextColor="#efefef"
-                isInteractive={false}
-                theme={{
-                  labels: {
-                    text: {
-                      fontSize: 17,
-                      fill: '#efefef',
-                      fontWeight: 500,
+            <ChartCanvas>
+              <OuterCircleGlow />
+              <ResponsiveWrapper>
+                <ResponsivePie
+                  data={
+                    chartData.length > 0
+                      ? chartData
+                      : [{ id: '', value: 1, color: 'transparent' }]
+                  }
+                  animate={currentSlide === 0}
+                  startAngle={0}
+                  endAngle={360}
+                  innerRadius={0}
+                  padAngle={0}
+                  cornerRadius={2}
+                  isAnimated={!isFirstRender && currentSlide === 0}
+                  motionConfig="molasses"
+                  transitionMode="startAngle"
+                  margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+                  activeOuterRadiusOffset={0}
+                  colors={{ datum: 'data.color' }}
+                  borderWidth={1}
+                  borderColor="rgba(255, 255, 255, 0.5)"
+                  enableArcLinkLabels={false}
+                  arcLabel="id"
+                  arcLabelsSkipAngle={10}
+                  arcLabelsTextColor="#efefef"
+                  isInteractive={false}
+                  theme={{
+                    labels: {
+                      text: {
+                        fontSize: 17,
+                        fill: '#efefef',
+                        fontWeight: 500,
+                      },
                     },
-                  },
-                }}
-                legends={[]}
-              />
-            </ResponsiveWrapper>
-          </ChartCanvas>
+                  }}
+                  legends={[]}
+                />
+              </ResponsiveWrapper>
+            </ChartCanvas>
 
-          <ChartDesc>{name} 님의 성장자원 비율</ChartDesc>
-          <ChartList>
-            <ItemA>
-              <strong>A</strong> 나를 사랑해주고 지켜준 대상들을 의미합니다.
-            </ItemA>
-            <ItemB>
-              <strong>B</strong> 사람들에게 받았던 다양한 심리적 지지경험을
-              의미합니다.
-            </ItemB>
-            <ItemC>
-              <strong>C</strong> 남들보다 높게 타고난 기질과 나의 강점을
-              의미합니다.
-            </ItemC>
-            <ItemD>
-              <strong>D</strong> 구체적인 기억으로 남아 쉽게 떠올릴 수 있는
-              감각경험을
-              <br /> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;의미합니다.
-            </ItemD>
-          </ChartList>
-        </div>
+            <ChartDesc>{name} 님의 성장자원 비율</ChartDesc>
+            <ChartList>
+              <ItemA>
+                <strong>A</strong> 나를 사랑해주고 지켜준 대상들을 의미합니다.
+              </ItemA>
+              <ItemB>
+                <strong>B</strong> 사람들에게 받았던 다양한 심리적 지지경험을
+                의미합니다.
+              </ItemB>
+              <ItemC>
+                <strong>C</strong> 남들보다 높게 타고난 기질과 나의 강점을
+                의미합니다.
+              </ItemC>
+              <ItemD>
+                <strong>D</strong> 구체적인 기억으로 남아 쉽게 떠올릴 수 있는
+                감각경험을
+                <br /> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;의미합니다.
+              </ItemD>
+            </ChartList>
+          </div>
 
-        {/* 슬라이드 2: 별자리 */}
-        <div>
-          <ZodiacPage />
-        </div>
-      </Slider>
-    </ChartWrapper>
-  );
-};
+          {/* 슬라이드 2: 별자리 */}
+          <div>{currentSlide === 1 && <ZodiacPage inView={true} />}</div>
+        </Slider>
+      </ChartWrapper>
+    );
+  },
+);
 
 export default PipeGraph;
 

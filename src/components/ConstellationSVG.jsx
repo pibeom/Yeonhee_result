@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 import { motion } from 'framer-motion';
 
 const positions = {
@@ -115,390 +115,392 @@ const generateTwinklingStars = (count = 50, width = 300, height = 800) => {
   });
 };
 
-const ConstellationSVG = ({ data = sortStarBoxByGroupCycle(starBox) }) => {
-  const backgroundStars = generateTwinklingStars(80);
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="300"
-      height="800"
-      fill="none"
-    >
-      {/* 반짝이는 배경 별 */}
-      <g>{backgroundStars}</g>
+const ConstellationSVG = forwardRef(
+  ({ data = sortStarBoxByGroupCycle(starBox), inView }, ref) => {
+    const backgroundStars = generateTwinklingStars(80);
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="300"
+        height="800"
+        fill="none"
+      >
+        {/* 반짝이는 배경 별 */}
+        <g>{backgroundStars}</g>
 
-      {data.map((item, index) => {
-        const id = index + 1;
-        const [x, y] = positions[id] ?? [0, 0];
-        const color = groupColors[item.group] || '#fff';
+        {data.map((item, index) => {
+          const id = index + 1;
+          const [x, y] = positions[id] ?? [0, 0];
+          const color = groupColors[item.group] || '#fff';
 
-        if (!item.text) return null;
+          if (!item.text) return null;
 
-        return (
-          <motion.g
-            key={`star-${id}`}
-            initial="hidden"
-            animate="visible"
-            variants={fadeInVariant}
-            transition={{ duration: 5, delay: index * 0.8 }}
-          >
-            {/* 별자리 starA */}
-            {id === 1 && (
-              <>
-                <path
-                  transform="translate(40, 20)"
-                  filter="url(#blurFilter)"
-                  stroke="#fff"
-                  d="M97.265 55.172 L54.225 31.2 L17 35.294 L90.286 92.004 L103.663 76.804 L97.265 55.172 Z"
-                />
-                <path
-                  transform="translate(40, 20)"
-                  filter="url(#blurFilter)"
-                  stroke="#fff"
-                  d="M97.265 55.172 L129.837 44.648"
-                />
-                <path
-                  transform="translate(40, 20)"
-                  filter="url(#blurFilter)"
-                  stroke="#fff"
-                  d="M129.837 44.648 L162.99 16"
-                />
-                <path
-                  transform="translate(40, 20)"
-                  filter="url(#blurFilter)"
-                  stroke="#fff"
-                  d="M129.837 44.648 L135.071 62.772"
-                />
-                {/*1위치*/}
-                <circle
-                  cx="162.5"
-                  cy="16.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*2위치*/}
-                <circle
-                  cx="135.5"
-                  cy="61.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*3위치*/}
-                <circle
-                  cx="16.5"
-                  cy="35.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                <circle
-                  cx="97.5"
-                  cy="54.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                <circle
-                  cx="130"
-                  cy="44.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*4위치*/}
-                <circle
-                  cx="90.5"
-                  cy="91.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-              </>
-            )}
-            {/* 별자리 starB */}
-            {id === 5 && (
-              <>
-                <path
-                  transform="translate(40, 20)"
-                  filter="url(#blurFilter)"
-                  stroke="#fff"
-                  d="M188 170.933 V214.782 L169.388 230.567"
-                />
-                {/*5위치*/}
-                <circle
-                  cx="188.5"
-                  cy="170.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*6위치*/}
-                <circle
-                  cx="188.5"
-                  cy="214.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*7위치*/}
-                <circle
-                  cx="170.5"
-                  cy="229.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-              </>
-            )}
-            {/* 별자리 starC */}
-            {id === 8 && (
-              <>
-                <path
-                  transform="translate(40, 20)"
-                  filter="url(#blurFilter)"
-                  stroke="#fff"
-                  d="M103.663 311.249 L37.357 330.543 L51.317 363.283 L114.133 339.312 L122.276 355.098"
-                />
-                {/*8위치*/}
-                <circle
-                  cx="103.5"
-                  cy="311.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*9위치*/}
-                <circle
-                  cx="37.5"
-                  cy="331.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*10위치*/}
-                <circle
-                  cx="51.5"
-                  cy="362.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                <circle
-                  cx="113.5"
-                  cy="339.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*11위치*/}
-                <circle
-                  cx="122.5"
-                  cy="355.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-              </>
-            )}
-
-            {/* 별자리 starD */}
-            {id === 12 && (
-              <>
-                <path
-                  transform="translate(40, 20)"
-                  filter="url(#blurFilter)"
-                  stroke="#fff"
-                  d="M83.306 563.685 L60.041 535.622 L63.531 494.111 L97.265 532.114 L144.959 551.992 L165.316 543.222"
-                />
-                {/*12위치*/}
-                <circle
-                  cx="165.5"
-                  cy="543.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*13위치*/}
-                <circle
-                  cx="145.5"
-                  cy="552.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*14위치*/}
-                <circle
-                  cx="63.5"
-                  cy="494.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*15위치*/}
-                <circle
-                  cx="83.5"
-                  cy="563.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-              </>
-            )}
-
-            {/* 별자리 starE */}
-            {id === 16 && (
-              <>
-                <path
-                  transform="translate(40, 20)"
-                  filter="url(#blurFilter)"
-                  stroke="#fff"
-                  d="M176.367 673.599 L168.224 697.57 L154.847 706.34"
-                />
-                <path
-                  transform="translate(40, 20)"
-                  filter="url(#blurFilter)"
-                  stroke="#fff"
-                  d="M154.847 706.34 L132.745 701.078"
-                />
-                <path
-                  transform="translate(40, 20)"
-                  filter="url(#blurFilter)"
-                  stroke="#fff"
-                  d="M154.847 706.34 L149.031 750.189 L118.786 730.895"
-                />
-                <path
-                  transform="translate(40, 20)"
-                  filter="url(#blurFilter)"
-                  stroke="#fff"
-                  d="M132.745 701.078 L111.806 684.708"
-                />
-                <path
-                  transform="translate(40, 20)"
-                  filter="url(#blurFilter)"
-                  stroke="#fff"
-                  d="M135.806 696.708 L115.847 735.525"
-                />
-                <path
-                  transform="translate(40, 20)"
-                  filter="url(#blurFilter)"
-                  stroke="#fff"
-                  d="M83.306 755 L118.786 731.029"
-                />
-
-                {/*16위치*/}
-                <circle
-                  cx="176.5"
-                  cy="673.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*17위치*/}
-                <circle
-                  cx="154.5"
-                  cy="706.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*18위치*/}
-                <circle
-                  cx="112.5"
-                  cy="685.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*19위치*/}
-                <circle
-                  cx="148.5"
-                  cy="749.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                {/*20위치*/}
-                <circle
-                  cx="83.5"
-                  cy="755.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                <circle
-                  cx="118.5"
-                  cy="731.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-                <circle
-                  cx="132.5"
-                  cy="700.5"
-                  r="3.5"
-                  fill="#fff"
-                  filter="url(#blurFilter)"
-                  transform="translate(40, 20)"
-                />
-              </>
-            )}
-
-            <text
-              x={x + 56}
-              y={y + 24}
-              fontSize="13"
-              fontWeight="200"
-              fill={color}
-              textAnchor="middle"
-              // textShadow="0px 0px 2px red"
+          return (
+            <motion.g
+              key={`star-${id}`}
+              initial="hidden"
+              animate={inView ? 'visible' : 'hidden'}
+              variants={fadeInVariant}
+              transition={{ duration: 5, delay: index * 0.8 }}
             >
-              {item.text}
-            </text>
-          </motion.g>
-        );
-      })}
+              {/* 별자리 starA */}
+              {id === 1 && (
+                <>
+                  <path
+                    transform="translate(40, 20)"
+                    filter="url(#blurFilter)"
+                    stroke="#fff"
+                    d="M97.265 55.172 L54.225 31.2 L17 35.294 L90.286 92.004 L103.663 76.804 L97.265 55.172 Z"
+                  />
+                  <path
+                    transform="translate(40, 20)"
+                    filter="url(#blurFilter)"
+                    stroke="#fff"
+                    d="M97.265 55.172 L129.837 44.648"
+                  />
+                  <path
+                    transform="translate(40, 20)"
+                    filter="url(#blurFilter)"
+                    stroke="#fff"
+                    d="M129.837 44.648 L162.99 16"
+                  />
+                  <path
+                    transform="translate(40, 20)"
+                    filter="url(#blurFilter)"
+                    stroke="#fff"
+                    d="M129.837 44.648 L135.071 62.772"
+                  />
+                  {/*1위치*/}
+                  <circle
+                    cx="162.5"
+                    cy="16.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*2위치*/}
+                  <circle
+                    cx="135.5"
+                    cy="61.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*3위치*/}
+                  <circle
+                    cx="16.5"
+                    cy="35.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  <circle
+                    cx="97.5"
+                    cy="54.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  <circle
+                    cx="130"
+                    cy="44.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*4위치*/}
+                  <circle
+                    cx="90.5"
+                    cy="91.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                </>
+              )}
+              {/* 별자리 starB */}
+              {id === 5 && (
+                <>
+                  <path
+                    transform="translate(40, 20)"
+                    filter="url(#blurFilter)"
+                    stroke="#fff"
+                    d="M188 170.933 V214.782 L169.388 230.567"
+                  />
+                  {/*5위치*/}
+                  <circle
+                    cx="188.5"
+                    cy="170.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*6위치*/}
+                  <circle
+                    cx="188.5"
+                    cy="214.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*7위치*/}
+                  <circle
+                    cx="170.5"
+                    cy="229.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                </>
+              )}
+              {/* 별자리 starC */}
+              {id === 8 && (
+                <>
+                  <path
+                    transform="translate(40, 20)"
+                    filter="url(#blurFilter)"
+                    stroke="#fff"
+                    d="M103.663 311.249 L37.357 330.543 L51.317 363.283 L114.133 339.312 L122.276 355.098"
+                  />
+                  {/*8위치*/}
+                  <circle
+                    cx="103.5"
+                    cy="311.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*9위치*/}
+                  <circle
+                    cx="37.5"
+                    cy="331.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*10위치*/}
+                  <circle
+                    cx="51.5"
+                    cy="362.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  <circle
+                    cx="113.5"
+                    cy="339.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*11위치*/}
+                  <circle
+                    cx="122.5"
+                    cy="355.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                </>
+              )}
 
-      <defs>
-        <filter id="blurFilter" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" />
-        </filter>
+              {/* 별자리 starD */}
+              {id === 12 && (
+                <>
+                  <path
+                    transform="translate(40, 20)"
+                    filter="url(#blurFilter)"
+                    stroke="#fff"
+                    d="M83.306 563.685 L60.041 535.622 L63.531 494.111 L97.265 532.114 L144.959 551.992 L165.316 543.222"
+                  />
+                  {/*12위치*/}
+                  <circle
+                    cx="165.5"
+                    cy="543.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*13위치*/}
+                  <circle
+                    cx="145.5"
+                    cy="552.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*14위치*/}
+                  <circle
+                    cx="63.5"
+                    cy="494.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*15위치*/}
+                  <circle
+                    cx="83.5"
+                    cy="563.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                </>
+              )}
 
-        <filter id="glowFilter" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="2.5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-    </svg>
-  );
-};
+              {/* 별자리 starE */}
+              {id === 16 && (
+                <>
+                  <path
+                    transform="translate(40, 20)"
+                    filter="url(#blurFilter)"
+                    stroke="#fff"
+                    d="M176.367 673.599 L168.224 697.57 L154.847 706.34"
+                  />
+                  <path
+                    transform="translate(40, 20)"
+                    filter="url(#blurFilter)"
+                    stroke="#fff"
+                    d="M154.847 706.34 L132.745 701.078"
+                  />
+                  <path
+                    transform="translate(40, 20)"
+                    filter="url(#blurFilter)"
+                    stroke="#fff"
+                    d="M154.847 706.34 L149.031 750.189 L118.786 730.895"
+                  />
+                  <path
+                    transform="translate(40, 20)"
+                    filter="url(#blurFilter)"
+                    stroke="#fff"
+                    d="M132.745 701.078 L111.806 684.708"
+                  />
+                  <path
+                    transform="translate(40, 20)"
+                    filter="url(#blurFilter)"
+                    stroke="#fff"
+                    d="M135.806 696.708 L115.847 735.525"
+                  />
+                  <path
+                    transform="translate(40, 20)"
+                    filter="url(#blurFilter)"
+                    stroke="#fff"
+                    d="M83.306 755 L118.786 731.029"
+                  />
+
+                  {/*16위치*/}
+                  <circle
+                    cx="176.5"
+                    cy="673.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*17위치*/}
+                  <circle
+                    cx="154.5"
+                    cy="706.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*18위치*/}
+                  <circle
+                    cx="112.5"
+                    cy="685.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*19위치*/}
+                  <circle
+                    cx="148.5"
+                    cy="749.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  {/*20위치*/}
+                  <circle
+                    cx="83.5"
+                    cy="755.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  <circle
+                    cx="118.5"
+                    cy="731.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                  <circle
+                    cx="132.5"
+                    cy="700.5"
+                    r="3.5"
+                    fill="#fff"
+                    filter="url(#blurFilter)"
+                    transform="translate(40, 20)"
+                  />
+                </>
+              )}
+
+              <text
+                x={x + 56}
+                y={y + 24}
+                fontSize="13"
+                fontWeight="200"
+                fill={color}
+                textAnchor="middle"
+                // textShadow="0px 0px 2px red"
+              >
+                {item.text}
+              </text>
+            </motion.g>
+          );
+        })}
+
+        <defs>
+          <filter id="blurFilter" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" />
+          </filter>
+
+          <filter id="glowFilter" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+      </svg>
+    );
+  },
+);
 
 export default ConstellationSVG;
