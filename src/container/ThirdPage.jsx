@@ -130,8 +130,8 @@ const ThirdPage = ({ name, raderGrapeScore, dualScore }) => {
 };
 
 const Container = styled.div`
-  width: 100vw;
-  min-height: 100vh;
+  width: 100%;
+  max-width: 390px;
   border-radius: 20px 20px 0px 0px;
   display: flex;
   flex-direction: column;
@@ -145,8 +145,8 @@ const Container = styled.div`
 `;
 
 const AdultTypeSection = styled.div`
-  width: 100vw;
-  min-height: 100vh;
+  width: 100%;
+  max-width: 390px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -218,7 +218,8 @@ const Footter = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 390px;
+  width: 100%;
+  max-width: 390px;
   height: 450px;
 `;
 

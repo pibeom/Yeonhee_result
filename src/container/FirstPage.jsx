@@ -123,8 +123,8 @@ const FirstPage = ({ name, strengthScore, trustScore, relianceScore }) => {
 export default FirstPage;
 
 const Container = styled.div`
-  width: 100vw;
-  // min-width: 100vw;
+  width: 100%;
+  min-width: 390px;
   border-radius: 20px 20px 0px 0px;
   display: flex;
   flex-direction: column;
@@ -139,8 +139,8 @@ const Container = styled.div`
 
 const StrengthSection = styled.div`
   margin-top: 80px;
-  width: 390px;
-  min-height: 100vh;
+  width: 100%;
+  max-width: 390px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -191,6 +191,7 @@ const Footter = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 390px;
+  width: 100%;
+  max-width: 390px;
   height: 450px;
 `;

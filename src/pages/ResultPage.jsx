@@ -18,7 +18,7 @@ const ResultPage = () => {
   const [relianceScore, setRelianceScore] = useState(0);
 
   const [budyScore, setbudyScore] = useState([]);
-  const [pipeGrapeScore, setpipeGrapeScore] = useState([]);
+  const [pipeGraphScore, setpipeGrapeScore] = useState([]);
 
   const [raderGrapeScore, setraderGrapeScore] = useState([]);
   const [dualScore, setdualScore] = useState([]);
@@ -48,8 +48,8 @@ const ResultPage = () => {
 
         const res5 = await fetch(`/WWW/CHECK12a.cfm?idx_user=${idx_user}`);
         const val5 = await res5.text();
-        const pipeGrapeScore = val5.split(',').map((num) => parseInt(num));
-        setpipeGrapeScore(pipeGrapeScore);
+        const pipeGraphScore = val5.split(',').map((num) => parseInt(num));
+        setpipeGrapeScore(pipeGraphScore);
 
         const res7 = await fetch(`/WWW/CHECK17a.cfm?idx_user=${idx_user}`);
         const val7 = await res7.text();
@@ -117,7 +117,7 @@ const ResultPage = () => {
       <SecondPage
         name={name}
         budyScore={budyScore}
-        pipeGrapeScore={pipeGrapeScore}
+        pipeGraphScore={pipeGraphScore}
       />
       <ThirdPageTitle
         ref={thirdTitleRef}
@@ -143,8 +143,9 @@ export default ResultPage;
 
 const Container = styled.div`
   overflow-x: hidden;
-  width: 100vh;
-  min-height: 100vh;
+  width: 100%;
+  max-width: 390px;
+  min-height: 100%;
   display: flex;
   justify-content: center;
   flex-direction: column;

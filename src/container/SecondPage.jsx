@@ -17,7 +17,7 @@ import card6 from '../assets/images/card-안전제일.png';
 import card7 from '../assets/images/card-지구평화.png';
 import card8 from '../assets/images/card-어른아이.png';
 
-const SecondPage = ({ name, budyScore, pipeGrapeScore }) => {
+const SecondPage = ({ name, budyScore, pipeGraphScore }) => {
   const checkIconRef1 = useRef(null);
   const PipeGraphRef = useRef(null);
   const checkIconRef2 = useRef(null);
@@ -74,10 +74,10 @@ const SecondPage = ({ name, budyScore, pipeGrapeScore }) => {
           animate={inView2 ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1, duration: 0.8 }}
           data={[
-            { id: 'A', label: 'A', value: pipeGrapeScore?.[0] ?? 0 },
-            { id: 'B', label: 'B', value: pipeGrapeScore?.[1] ?? 0 },
-            { id: 'C', label: 'C', value: pipeGrapeScore?.[2] ?? 0 },
-            { id: 'D', label: 'D', value: pipeGrapeScore?.[3] ?? 0 },
+            { id: 'A', label: 'A', value: pipeGraphScore?.[0] ?? 0 },
+            { id: 'B', label: 'B', value: pipeGraphScore?.[1] ?? 0 },
+            { id: 'C', label: 'C', value: pipeGraphScore?.[2] ?? 0 },
+            { id: 'D', label: 'D', value: pipeGraphScore?.[3] ?? 0 },
           ]}
           name={name}
         />
@@ -111,7 +111,8 @@ const SecondPage = ({ name, budyScore, pipeGrapeScore }) => {
 export default SecondPage;
 
 const Container = styled.div`
-  width: 100vw;
+  width: 100%;
+  max-width: 390px;
   overflow-x: hidden;
   border-radius: 20px 20px 0px 0px;
   display: flex;
@@ -124,8 +125,8 @@ const Container = styled.div`
 
 const CategorySection = styled.div`
   margin-top: 40px;
-  width: 100vw;
-  min-height: 100vh;
+  width: 100%;
+  max-width: 390px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -176,7 +177,8 @@ const Footter = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 100vw;
+  width: 100%;
+  max-width: 390px;
   height: 450px;
   background: linear-gradient(to bottom, transparent 0%, #f8f9fa 100%);
 `;

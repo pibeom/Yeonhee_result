@@ -67,8 +67,8 @@ const OutroPagenation = ({ name, step, onOpenModal, urPhoto }) => {
 export default OutroPagenation;
 
 const Container = styled.div`
-  width: 100vw;
-  // height: 100vh;
+  width: 100%;
+  height: 100%;
   top: 7px;
   border-radius: 20px 20px 0px 0px;
   display: flex;
@@ -79,7 +79,7 @@ const Container = styled.div`
 `;
 
 const PageWraper = styled.div`
-  width: 100vw;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -160,7 +160,7 @@ const PageContent = styled.div`
   margin-top: 100px;
   text-align: center;
   height: 100%;
-  width: 100vw;
+  width: 100%;
 `;
 
 const SubDescA = styled.h2`
@@ -200,16 +200,14 @@ const SubDescC = styled.h2`
 
 const Outrobackimg = styled.img`
   margin-top: 172px;
-  width: 100vw;
-  // max-width: 100%;
-  // max-height: 100%;
+  width: 100%;
+  height: 100%;
 `;
 
 const Intersectc = styled.img`
   margin-top: 247px;
-  width: 100vw;
-  // max-width: 100%;
-  // max-height: 100%;
+  width: 100%;
+  height: 100%;
 `;
 
 const Photolog = styled.img`
@@ -217,14 +215,13 @@ const Photolog = styled.img`
   transform: translate(-50% -50%);
   top: 70px;
   left: 50px;
-  width: 70vw;
-  // max-width: 100%;
-  // max-height: 100%;
+  max-width: 100%;
+  max-height: 100%;
 `;
 
 const Intersect = styled.img`
   margin-top: 267px;
-  width: 100vw;
+  width: 100%;
   // max-width: 100%;
   // max-height: 100%;
 `;

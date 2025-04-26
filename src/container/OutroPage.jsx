@@ -74,8 +74,9 @@ const OutroPage = ({ name, urPhoto }) => {
 export default OutroPage;
 
 const Container = styled.div`
-  width: 100vw;
-  min-height: 100vh;
+  width: 100vh;
+  max-width: 390px;
+  height: 100%;
   border-radius: 20px 20px 0px 0px;
   display: flex;
   flex-direction: column;
@@ -85,19 +86,20 @@ const Container = styled.div`
 const OutroSection = styled.div`
   display: flex;
   margin-top: 80px;
-  width: 100vw;
-  min-height: 100vh;
+  width: 100%;
+  max-width: 390px;
   flex-direction: column;
   align-items: center;
 `;
 
 const SliderWrapper = styled.div`
   width: 100%;
-  // height: 100%;
+  height: 100%;
 `;
 
 const Slide = styled.div`
   display: flex;
+  width: 100%;
   justify-content: center;
   align-items: center;
 `;

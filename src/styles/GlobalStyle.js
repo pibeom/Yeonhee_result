@@ -10,11 +10,12 @@ import Freesentation700 from '../assets/fonts/Freesentation/Freesentation-7Bold.
 import Freesentation800 from '../assets/fonts/Freesentation/Freesentation-8ExtraBold.ttf';
 
 const GlobalStyle = createGlobalStyle`
-  /* ✅ Reset CSS */
+  /* Reset CSS */
   *, *::before, *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    // overflow-x: hidden;
   }
 
   html, body {

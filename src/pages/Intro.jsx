@@ -68,7 +68,7 @@ const Intro = () => {
   return (
     <Container
       as={motion.div}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 0 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 2, ease: 'easeOut' }}
     >
@@ -112,7 +112,6 @@ const Intro = () => {
 
 export default Intro;
 
-// Styled Components
 const Container = styled.div`
   display: flex;
   flex-direction: column;
