@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 // BrowserRouter as Router,
 import Home from './pages/Home.jsx';
 import Intro from './pages/Intro.jsx';
@@ -24,14 +24,16 @@ function App() {
     }
   }, []);
   return (
-    <div className="app">
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/home" element={<Home />} />
-        <Route path="/intro" element={<Intro />} />
-        <Route path="/resultpage" element={<ResultPage />} />
-      </Routes>
-    </div>
+    <BrowserRouter>
+      <div className="app">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/intro" element={<Intro />} />
+          <Route path="/resultpage" element={<ResultPage />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
 

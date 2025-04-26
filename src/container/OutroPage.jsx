@@ -28,6 +28,8 @@ const OutroPage = ({ name, urPhoto }) => {
     afterChange: (index) => setStep(index + 1),
   };
 
+  console.log('urPhoto in OutroPage:', urPhoto);
+
   return (
     <Container>
       <OutroSection>
@@ -107,6 +109,7 @@ const MotionFooter = styled(motion.div)`
   justify-content: end;
   width: 100%;
 `;
+
 const Footer = styled.div`
   display: flex;
   height: 800px;
