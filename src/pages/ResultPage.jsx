@@ -22,7 +22,8 @@ const ResultPage = () => {
 
   const [raderGrapeScore, setraderGrapeScore] = useState([]);
   const [dualScore, setdualScore] = useState([]);
-  const [urPhoto, seturPhoto] = useState([]);
+  const [myPhoto, setmyPhoto] = useState([]);
+  const [photoUrls, seturPhoto] = useState([]);
 
   useEffect(() => {
     if (!idx_user) return;
@@ -61,10 +62,15 @@ const ResultPage = () => {
         const dualScore = val8.split(',').map((num) => parseInt(num));
         setdualScore(dualScore);
 
-        const res9 = await fetch(`/WWW/CHECKfile.cfm?idx_user=${idx_user}`);
-        const val9 = await res9.text();
-        const urPhoto = val9.split(','); // split만 하고 숫자 변환은 제거!
-        seturPhoto(urPhoto);
+        const myPhoto = `http://211.110.44.104:8500/jpg/${231}_12006D8A83_6A.jpg`;
+        setmyPhoto(myPhoto);
+        // const temp = await fetch(`/www/checkFile.cfm?idx_user=${idx_user}`);
+        const photoUrls = Array.from(
+          { length: 9 },
+          (_, i) =>
+            `http://211.110.44.104:8500/jpg/${193}_180040B13A_20A_${i + 1}.jpg`,
+        );
+        seturPhoto(photoUrls);
       } catch (error) {
         console.error('점수 요청 실패:', error);
       }
@@ -80,7 +86,7 @@ const ResultPage = () => {
   const inView1 = useInView(firstTitleRef, { once: true, amount: 1 });
   const inView2 = useInView(secondTitleRef, { once: true, amount: 1 });
   const inView3 = useInView(thirdTitleRef, { once: true, amount: 1 });
-
+  console.log('urPhoto in OutroPage:', photoUrls);
   return (
     <Container
       as={motion.div}
@@ -88,6 +94,7 @@ const ResultPage = () => {
       animate={{ opacity: 1 }}
       transition={{ duration: 2 }}
     >
+      <Spacer />
       <FirstPageTitle
         ref={firstTitleRef}
         as={motion.h2}
@@ -134,7 +141,7 @@ const ResultPage = () => {
         raderGrapeScore={raderGrapeScore}
         dualScore={dualScore}
       />
-      <OutroPage name={name} urPhoto={urPhoto} />
+      <OutroPage name={name} urPhoto={photoUrls} myPhoto={myPhoto} />
     </Container>
   );
 };
@@ -160,7 +167,7 @@ const FirstPageTitle = styled.h2`
   font-weight: 600;
   letter-spacing: 0%;
   color: #97b6d3;
-  margin: 840px 0px 15px 0px;
+  margin: 0px 0px 15px 0px;
 `;
 
 const SecondPageTitle = styled.h2`
@@ -179,4 +186,10 @@ const ThirdPageTitle = styled.h2`
   letter-spacing: 0%;
   color: #97b6d3;
   margin: 760px 0px 15px 0px;
+`;
+
+const Spacer = styled.div`
+  height: 840px;
+  width: 100%;
+  background: linear-gradient(to top, transparent 0%, #dfe0e0 100%);
 `;

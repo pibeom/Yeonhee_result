@@ -3,17 +3,38 @@ import styled from 'styled-components';
 import Slider from 'react-slick';
 
 import photoframe from '../assets/images/photoframe.png';
-import yourphoto from '../assets/images/yourphoto.png';
 import backicon from '../assets/images/backicon.svg';
+
+import dailyframe01 from '../assets/images/dailyframe01.png';
+import dailyframe02 from '../assets/images/dailyframe02.png';
+import dailyframe03 from '../assets/images/dailyframe03.png';
+import dailyframe04 from '../assets/images/dailyframe04.png';
+import dailyframe05 from '../assets/images/dailyframe05.png';
+import dailyframe06 from '../assets/images/dailyframe06.png';
+import dailyframe07 from '../assets/images/dailyframe07.png';
+import dailyframe08 from '../assets/images/dailyframe08.png';
+import dailyframe09 from '../assets/images/dailyframe09.png';
 
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
-const Modal = ({ step, onClose, idx_user }) => {
+const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
   const canvasRef = useRef(null);
   const [mergedImage, setMergedImage] = useState(null);
-  const [urPhoto, seturPhoto] = useState([]);
+  const [mergedImages, setMergedImages] = useState([]);
   const [currentPage, setCurrentPage] = useState(0);
+
+  const photoFrames = [
+    dailyframe01,
+    dailyframe02,
+    dailyframe03,
+    dailyframe04,
+    dailyframe05,
+    dailyframe06,
+    dailyframe07,
+    dailyframe08,
+    dailyframe09,
+  ];
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
@@ -27,9 +48,26 @@ const Modal = ({ step, onClose, idx_user }) => {
   const loadImage = (src) =>
     new Promise((resolve) => {
       const img = new Image();
+      img.crossOrigin = 'anonymous';
       img.onload = () => resolve(img);
       img.src = src;
     });
+
+  const mergeImagesReturn = async (photoSrc, frameSrc) => {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+
+    const photoImg = await loadImage(photoSrc);
+    const frameImg = await loadImage(frameSrc);
+
+    canvas.width = frameImg.width;
+    canvas.height = frameImg.height;
+
+    ctx.drawImage(photoImg, 0, 0, frameImg.width, frameImg.height);
+    ctx.drawImage(frameImg, 0, 0, frameImg.width, frameImg.height);
+
+    return canvas.toDataURL('image/png');
+  };
 
   const mergeImages = async (photoSrc, frameSrc) => {
     const canvas = canvasRef.current;
@@ -52,21 +90,22 @@ const Modal = ({ step, onClose, idx_user }) => {
   };
 
   useEffect(() => {
-    if (step === 2) {
-      mergeImages(yourphoto, photoframe);
-    } else if (step === 3 && idx_user) {
-      const fetchImages = async () => {
-        const res = await fetch(`/WWW/CHECKfile.cfm?idx_user=${idx_user}`);
-        const text = await res.text();
-        const photoUrls = text.split(',').map((url) => url.trim());
-        seturPhoto(photoUrls);
+    if (step === 2 && myPhoto) {
+      mergeImages(myPhoto, photoframe);
+    } else if (step === 3 && urPhoto?.length > 0) {
+      const prepare = async () => {
+        const list = await Promise.all(
+          urPhoto.map((photo, i) => mergeImagesReturn(photo, photoFrames[i])),
+        );
+        setMergedImages(list);
       };
-      fetchImages();
+      prepare();
     }
-  }, [step, idx_user]);
+  }, [step, myPhoto, urPhoto]);
 
   const handleDownload = () => {
-    const imageToDownload = step === 2 ? mergedImage : urPhoto[currentPage];
+    const imageToDownload =
+      step === 2 ? mergedImage : mergedImages[currentPage];
     if (!imageToDownload) return;
     const link = document.createElement('a');
     link.href = imageToDownload;
@@ -97,11 +136,12 @@ const Modal = ({ step, onClose, idx_user }) => {
       }
 
       const visibleDots = dots.slice(start, start + maxVisible);
+
       return <DotWrapper>{visibleDots}</DotWrapper>;
     },
     customPaging: (i) => <Dot isActive={i === currentPage} />,
   };
-
+  console.log('myPhoto in modal:', myPhoto);
   return (
     <Overlay>
       <ModalBox>
@@ -114,16 +154,15 @@ const Modal = ({ step, onClose, idx_user }) => {
 
         <Content>
           <canvas ref={canvasRef} style={{ display: 'none' }} />
-
           {step === 2 && mergedImage && (
             <MergedImage src={mergedImage} alt="합쳐진 이미지" />
           )}
 
-          {step === 3 && urPhoto.length > 0 && (
+          {step === 3 && mergedImages.length > 0 && (
             <StyledSlider {...sliderSettings}>
-              {urPhoto.map((url, i) => (
+              {mergedImages.map((img, i) => (
                 <Slide key={i}>
-                  <MergedImage src={url} alt={`일상 ${i + 1}`} />
+                  <MergedImage src={img} alt={`슬라이드 ${i}`} />
                 </Slide>
               ))}
             </StyledSlider>

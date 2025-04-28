@@ -9,7 +9,7 @@ import { motion, useInView } from 'framer-motion';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
-const OutroPage = ({ name, urPhoto }) => {
+const OutroPage = ({ name, urPhoto, myPhoto }) => {
   const [step, setStep] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -29,7 +29,7 @@ const OutroPage = ({ name, urPhoto }) => {
   };
 
   console.log('urPhoto in OutroPage:', urPhoto);
-
+  console.log('myPhoto in OutroPage:', myPhoto);
   return (
     <Container>
       <OutroSection>
@@ -42,14 +42,20 @@ const OutroPage = ({ name, urPhoto }) => {
               <OutroPagenation name={name} step={2} onOpenModal={openModal} />
             </Slide>
             <Slide>
-              <OutroPagenation name={name} step={3} onOpenModal={openModal} />
+              <OutroPagenation
+                name={name}
+                step={3}
+                onOpenModal={openModal}
+                urPhoto={urPhoto}
+                myphoto={myPhoto}
+              />
             </Slide>
           </Slider>
         </SliderWrapper>
         <Footer>
           <MotionFooter
             ref={footerRef}
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 0 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 5 }}
           >
@@ -65,7 +71,12 @@ const OutroPage = ({ name, urPhoto }) => {
       </OutroSection>
 
       {isModalOpen && (
-        <Modal step={step} onClose={closeModal} urPhoto={urPhoto} />
+        <Modal
+          step={step}
+          onClose={closeModal}
+          urPhoto={urPhoto}
+          myPhoto={myPhoto}
+        />
       )}
     </Container>
   );
@@ -138,28 +149,28 @@ const FooterDesc = styled.p`
   white-space: pre-line;
   text-align: center;
 
-  animation: fadein 15s ;
+  // animation: fadein 5s ;
 
-  @keyframes fadein {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-  }
+  // @keyframes fadein {
+  //   from {
+  //     opacity: 0;
+  //   }
+  //   to {
+  //     opacity: 1;
+  // }
 `;
 
 const HomeImage = styled.img`
   max-width: 100%;
   max-height: 100%;
 
-  animation: fadein 15s ;
+  // animation: fadein 5s ;
 
-  @keyframes fadein {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-  }
+  // @keyframes fadein {
+  //   from {
+  //     opacity: 0;
+  //   }
+  //   to {
+  //     opacity: 1;
+  // }
 `;

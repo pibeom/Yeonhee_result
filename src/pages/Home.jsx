@@ -47,7 +47,7 @@ const HomeImage = styled.img`
   max-height: 100%;
   cursor: pointer;
 
-  animation: fadein 10s ;
+  animation: fadein 5s ;
 
   @keyframes fadein {
     from {
