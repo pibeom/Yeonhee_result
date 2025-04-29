@@ -62,14 +62,18 @@ const ResultPage = () => {
         const dualScore = val8.split(',').map((num) => parseInt(num));
         setdualScore(dualScore);
 
-        const myPhoto = `http://211.110.44.104:8500/jpg/${231}_12006D8A83_6A.jpg`;
+        const myPhoto = `http://211.110.44.104:8500/jpg/${231}_${temp}_6A.jpg`;
         setmyPhoto(myPhoto);
-        // const temp = await fetch(`/www/checkFile.cfm?idx_user=${idx_user}`);
+        const response = await fetch(`/www/checkFile.cfm?idx_user=${366}`);
+        const tempRaw = await response.text();
+        const temp = tempRaw.trim();
+        console.log('✅temp:', temp);
         const photoUrls = Array.from(
           { length: 9 },
           (_, i) =>
-            `http://211.110.44.104:8500/jpg/${366}_5500A0788C_20A_${i + 1}.jpg`,
+            `http://211.110.44.104:8500/jpg/${366}_${temp}_20A_${i + 1}.jpg`,
         );
+        console.log('✅ 생성된 이미지 URL들:', photoUrls);
         seturPhoto(photoUrls);
       } catch (error) {
         console.error('점수 요청 실패:', error);
@@ -86,7 +90,7 @@ const ResultPage = () => {
   const inView1 = useInView(firstTitleRef, { once: true, amount: 1 });
   const inView2 = useInView(secondTitleRef, { once: true, amount: 1 });
   const inView3 = useInView(thirdTitleRef, { once: true, amount: 1 });
-  console.log('urPhoto in OutroPage:', photoUrls);
+
   return (
     <Container
       as={motion.div}

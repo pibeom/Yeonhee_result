@@ -118,10 +118,10 @@ const Container = styled.div`
   justify-content: center;
   align-items: center;
   background-color: #f8f9fa;
-  width: 100%;
-  max-width: 390px;
+  width: 390px;
   min-width: 320px;
-  height: 50%;
+  height: 100vh;
+  overflow: hidden;
   position: relative;
 `;
 
@@ -148,7 +148,7 @@ const Logo = styled.img`
   width: 100px;
   height: auto;
   padding-top: 150px;
-  margin: 0px 0px 130px 55px;
+  margin: 0px 0px 15vh 55px;
 `;
 
 const FinalContainer = styled.div`

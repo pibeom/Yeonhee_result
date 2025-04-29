@@ -72,7 +72,7 @@ const OutroPagenation = ({ name, step, onOpenModal, urPhoto, myPhoto }) => {
       {/* 모달 버튼: 2번째와 3번째 페이지에만 표시 */}
       {(step === 1 || step === 2 || step === 3) && (
         <ModalButton onClick={onOpenModal} urPhoto={urPhoto} myPhoto={myPhoto}>
-          나의 모습 확인하기
+          {step === 2 ? '일기 내용 확인하기' : '나의 모습 확인하기'}
         </ModalButton>
       )}
     </Container>
