@@ -119,6 +119,8 @@ const Container = styled.div`
   align-items: center;
   background-color: #f8f9fa;
   width: 100%;
+  max-width: 390px;
+  min-width: 320px;
   height: 50%;
   position: relative;
 `;
@@ -127,6 +129,8 @@ const ProgressBarWrapper = styled.div`
   position: absolute;
   top: 10px;
   width: 100%;
+  // max-width: 380px;
+  // min-width: 320px;
   display: flex;
   justify-content: center;
   z-index: 10;

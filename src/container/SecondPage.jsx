@@ -113,6 +113,7 @@ export default SecondPage;
 const Container = styled.div`
   width: 100%;
   max-width: 390px;
+  min-width: 320px;
   overflow-x: hidden;
   border-radius: 20px 20px 0px 0px;
   display: flex;
@@ -127,6 +128,7 @@ const CategorySection = styled.div`
   margin-top: 40px;
   width: 100%;
   max-width: 390px;
+  min-width: 320px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -179,6 +181,7 @@ const Footter = styled.div`
   justify-content: center;
   width: 100%;
   max-width: 390px;
+  min-width: 320px;
   height: 450px;
   background: linear-gradient(to bottom, transparent 0%, #f8f9fa 100%);
 `;

@@ -83,7 +83,7 @@ const CardWrapper = styled.div`
   width: 100%;
   max-width: 390px;
   height: 350px;
-  top: 60px;
+  top: -70px;
   left: 0px;
   display: flex;
   justify-content: center;

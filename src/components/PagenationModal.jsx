@@ -13,6 +13,7 @@ const PaginationModal = ({ isOpen, onClose, cards = [] }) => {
   const settings = {
     infinite: false,
     slidesToShow: 1.15,
+    dots: true,
     centerMode: true,
     centerPadding: '0px',
     arrows: false,
@@ -76,6 +77,10 @@ const StyledSlider = styled(Slider)`
   .slick-track {
     display: flex !important;
     align-items: center;
+  }
+
+  .slick-dots {
+    bottom: -46px;
   }
 `;
 

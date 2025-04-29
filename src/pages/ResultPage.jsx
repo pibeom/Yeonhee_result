@@ -68,7 +68,7 @@ const ResultPage = () => {
         const photoUrls = Array.from(
           { length: 9 },
           (_, i) =>
-            `http://211.110.44.104:8500/jpg/${193}_180040B13A_20A_${i + 1}.jpg`,
+            `http://211.110.44.104:8500/jpg/${366}_5500A0788C_20A_${i + 1}.jpg`,
         );
         seturPhoto(photoUrls);
       } catch (error) {
@@ -150,9 +150,10 @@ export default ResultPage;
 
 const Container = styled.div`
   overflow-x: hidden;
-  width: 100%;
+  width: 100vw;
   max-width: 390px;
-  min-height: 100%;
+  min-width: 320px;
+  // min-height: 100%;
   display: flex;
   justify-content: center;
   flex-direction: column;
@@ -189,7 +190,9 @@ const ThirdPageTitle = styled.h2`
 `;
 
 const Spacer = styled.div`
-  height: 840px;
+  height: 700px;
   width: 100%;
+  max-width: 390px;
+  min-width: 320px;
   background: linear-gradient(to top, transparent 0%, #dfe0e0 100%);
 `;

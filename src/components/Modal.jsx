@@ -35,7 +35,89 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
     dailyframe08,
     dailyframe09,
   ];
-
+  const photoConfigs = [
+    {
+      x: 35,
+      y: 70,
+      width: 304,
+      height: 412,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    }, // 1번 사진 위치
+    {
+      x: -10,
+      y: 40,
+      width: 314,
+      height: 422,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    }, // 2번 사진 위치
+    {
+      x: -1,
+      y: 100,
+      width: 231,
+      height: 331,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    }, // 3번 사진 위치
+    {
+      x: 70,
+      y: 70,
+      width: 174,
+      height: 282,
+      rotate: 0,
+      flipH: true,
+      flipV: false,
+    }, // 4번 사진 위치
+    {
+      x: 35,
+      y: 82,
+      width: 230,
+      height: 330,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    }, // 5번 사진 위치
+    {
+      x: 30,
+      y: 145,
+      width: 244,
+      height: 352,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    }, // 6번 사진 위치
+    {
+      x: 3,
+      y: 155,
+      width: 244,
+      height: 352,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    }, // 7번 사진 위치
+    {
+      x: 70,
+      y: 105,
+      width: 154,
+      height: 262,
+      rotate: 90,
+      flipH: false,
+      flipV: false,
+    }, // 8번 사진 위치
+    {
+      x: 45,
+      y: 150,
+      width: 184,
+      height: 272,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    }, // 9번 사진 위치
+  ];
   useEffect(() => {
     document.body.style.overflow = 'hidden';
     document.body.style.touchAction = 'none';
@@ -53,7 +135,7 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
       img.src = src;
     });
 
-  const mergeImagesReturn = async (photoSrc, frameSrc) => {
+  const mergeImagesReturn = async (photoSrc, frameSrc, config) => {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
 
@@ -63,7 +145,24 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
     canvas.width = frameImg.width;
     canvas.height = frameImg.height;
 
-    ctx.drawImage(photoImg, 0, 0, frameImg.width, frameImg.height);
+    const { x, y, width, height, rotate, flipH, flipV } = config;
+
+    ctx.save(); // 현재 상태 저장
+
+    // 캔버스 중심 기준으로 회전/반전 조정
+    ctx.translate(x + width / 2, y + height / 2); // 중심 이동
+
+    const angleInRad = (rotate * Math.PI) / 180;
+    ctx.rotate(angleInRad); // 회전
+
+    ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1); // 좌우/상하 반전
+
+    // 이미지 그리기 (이제 중심 기준)
+    ctx.drawImage(photoImg, -width / 2, -height / 2, width, height);
+
+    ctx.restore(); // 이전 상태로 되돌리기
+
+    // 프레임은 항상 원래 위치에
     ctx.drawImage(frameImg, 0, 0, frameImg.width, frameImg.height);
 
     return canvas.toDataURL('image/png');
@@ -92,13 +191,16 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
   useEffect(() => {
     if (step === 2 && myPhoto) {
       mergeImages(myPhoto, photoframe);
-    } else if (step === 3 && urPhoto?.length > 0) {
+    } else if (step === 4 && urPhoto?.length > 0) {
       const prepare = async () => {
         const list = await Promise.all(
-          urPhoto.map((photo, i) => mergeImagesReturn(photo, photoFrames[i])),
+          urPhoto.map((photo, i) =>
+            mergeImagesReturn(photo, photoFrames[i], photoConfigs[i]),
+          ),
         );
         setMergedImages(list);
       };
+
       prepare();
     }
   }, [step, myPhoto, urPhoto]);
@@ -122,9 +224,9 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
     slidesToScroll: 1,
     afterChange: (index) => setCurrentPage(index),
     appendDots: (dots) => {
-      const maxVisible = 5;
-      const firstLimit = 3;
-      const lastLimit = dots.length - 3;
+      const maxVisible = 10;
+      const firstLimit = 10;
+      const lastLimit = dots.length;
 
       let start = 0;
       if (currentPage <= firstLimit) {
@@ -132,7 +234,7 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
       } else if (currentPage >= lastLimit) {
         start = dots.length - maxVisible;
       } else {
-        start = currentPage - Math.floor(maxVisible / 2);
+        start = currentPage - Math.floor(maxVisible);
       }
 
       const visibleDots = dots.slice(start, start + maxVisible);
@@ -149,7 +251,15 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
           <CloseButton onClick={onClose}>
             <BackIcon src={backicon} alt="뒤로가기" />
           </CloseButton>
-          <Title>{step === 2 ? '그때의 모습' : '나의 일상'}</Title>
+          <Title>
+            {step === 2
+              ? '그때의 모습'
+              : step === 3
+                ? '안녕, i'
+                : step === 4
+                  ? '나의 일상'
+                  : ''}
+          </Title>
         </ModalHeader>
 
         <Content>
@@ -157,8 +267,9 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
           {step === 2 && mergedImage && (
             <MergedImage src={mergedImage} alt="합쳐진 이미지" />
           )}
+          {step === 3 && <p>나의일기 페이지</p>}
 
-          {step === 3 && mergedImages.length > 0 && (
+          {step === 4 && mergedImages.length > 0 && (
             <StyledSlider {...sliderSettings}>
               {mergedImages.map((img, i) => (
                 <Slide key={i}>
@@ -196,6 +307,7 @@ const ModalBox = styled.div`
   background: white;
   width: 90%;
   height: 95%;
+  max-height: 680px;
   border-radius: 20px;
   text-align: center;
   animation: fadeIn 0.4s ease;
@@ -276,6 +388,7 @@ const StyledSlider = styled(Slider)`
     justify-content: center;
     gap: 0px;
     padding-bottom: 10px;
+    bottom: 0px;
   }
   .slick-dots li button:before {
     font-size: 8px;
@@ -301,8 +414,8 @@ const DotWrapper = styled.ul`
   list-style: none;
   padding: 10px 0;
   overflow: hidden;
-  width: 80vw;
-  max-width: 120px;
+  width: 200px;
+  max-width: 200px;
   margin: 0 auto;
   transition: transform 0.3s ease;
 `;

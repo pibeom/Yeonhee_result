@@ -20,7 +20,7 @@ const OutroPage = ({ name, urPhoto, myPhoto }) => {
   const isInView = useInView(footerRef, { once: true, amount: 0.7 });
 
   const settings = {
-    dots: true,
+    dots: false,
     infinite: false,
     speed: 500,
     slidesToShow: 1,
@@ -36,7 +36,10 @@ const OutroPage = ({ name, urPhoto, myPhoto }) => {
         <SliderWrapper>
           <Slider {...settings}>
             <Slide>
-              <OutroPagenation name={name} step={1} />
+              <OutroPagenation name={name} />
+            </Slide>
+            <Slide>
+              <OutroPagenation name={name} step={1} onOpenModal={openModal} />
             </Slide>
             <Slide>
               <OutroPagenation name={name} step={2} onOpenModal={openModal} />
@@ -85,9 +88,9 @@ const OutroPage = ({ name, urPhoto, myPhoto }) => {
 export default OutroPage;
 
 const Container = styled.div`
-  width: 100vh;
+  width: 100%;
   max-width: 390px;
-  height: 100%;
+  min-width: 320px;
   border-radius: 20px 20px 0px 0px;
   display: flex;
   flex-direction: column;
