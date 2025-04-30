@@ -32,46 +32,46 @@ const groupColors = {
 };
 
 const starBox = [
-  { text: '엄마 아빠', group: 'A', key: 1 },
-  { text: '할머니 할아버지', group: 'A', key: 2 },
-  { text: '형제자매', group: 'A', key: 3 },
-  { text: '친구', group: 'A', key: 4 },
-  { text: '좋은 이웃', group: 'A', key: 5 },
-  // { text: '선생님', group: 'A', key: 6 },
-  // { text: '롤모델', group: 'A', key: 7 },
-  // { text: '만화캐릭터', group: 'A', key: 8 },
-  // { text: '반려동물', group: 'A', key: 9 },
-  // { text: '애착장난감', group: 'A', key: 10 },
-  { text: '사랑', group: 'B', key: 11 },
-  { text: '배려', group: 'B', key: 12 },
-  { text: '인정', group: 'B', key: 13 },
-  { text: '기다림', group: 'B', key: 14 },
-  { text: '용서', group: 'B', key: 15 },
-  // { text: '신뢰', group: 'B', key: 16 },
-  // { text: '희생', group: 'B', key: 17 },
-  // { text: '위로', group: 'B', key: 18 },
-  // { text: '지혜', group: 'B', key: 19 },
-  // { text: '돌봄', group: 'B', key: 20 },
-  { text: '체력', group: 'C', key: 21 },
-  { text: '매력', group: 'C', key: 22 },
-  { text: '자신감', group: 'C', key: 23 },
-  { text: '용기', group: 'C', key: 24 },
-  { text: '목표의식', group: 'C', key: 25 },
-  // { text: '낙천성', group: 'C', key:26  },
-  // { text: '열정', group: 'C', key:27  },
-  // { text: '끈기', group: 'C', key:28  },
-  // { text: '감사', group: 'C', key:29  },
-  // { text: '회복력', group: 'C', key:30  },
-  { text: '따뜻한 이불', group: 'D', key: 31 },
-  { text: '맛있는 밥 냄새', group: 'D', key: 32 },
-  { text: '깨끗한 우리집', group: 'D', key: 33 },
-  { text: '아늑한 품속', group: 'D', key: 34 },
-  { text: '눈부신 미소', group: 'D', key: 35 },
-  // { text: '사랑의 손편지', group: 'D', key:36  },
-  // { text: '포근한 위로', group: 'D', key:37  },
-  // { text: '변함없는 응원', group: 'D', key:38  },
-  // { text: '신나는 여행', group: 'D', key:39  },
-  // { text: '우연한 행운', group: 'D', key:40  },
+  { text: '엄마 아빠', group: 'A', starkey: 1 },
+  { text: '할머니 할아버지', group: 'A', starkey: 2 },
+  { text: '형제자매', group: 'A', starkey: 3 },
+  { text: '친구', group: 'A', starkey: 4 },
+  { text: '좋은 이웃', group: 'A', starkey: 5 },
+  { text: '선생님', group: 'A', starkey: 6 },
+  { text: '롤모델', group: 'A', starkey: 7 },
+  { text: '만화캐릭터', group: 'A', key: 8 },
+  { text: '반려동물', group: 'A', key: 9 },
+  { text: '애착장난감', group: 'A', key: 10 },
+  { text: '사랑', group: 'B', starkey: 11 },
+  { text: '배려', group: 'B', starkey: 12 },
+  { text: '인정', group: 'B', starkey: 13 },
+  { text: '기다림', group: 'B', starkey: 14 },
+  { text: '용서', group: 'B', starkey: 15 },
+  { text: '신뢰', group: 'B', starkey: 16 },
+  { text: '희생', group: 'B', starkey: 17 },
+  { text: '위로', group: 'B', starkey: 18 },
+  { text: '지혜', group: 'B', starkey: 19 },
+  { text: '돌봄', group: 'B', starkey: 20 },
+  { text: '체력', group: 'C', starkey: 21 },
+  { text: '매력', group: 'C', starkey: 22 },
+  { text: '자신감', group: 'C', starkey: 23 },
+  { text: '용기', group: 'C', starkey: 24 },
+  { text: '목표의식', group: 'C', starkey: 25 },
+  { text: '낙천성', group: 'C', starkey: 26 },
+  { text: '열정', group: 'C', starkey: 27 },
+  { text: '끈기', group: 'C', starkey: 28 },
+  { text: '감사', group: 'C', starkey: 29 },
+  { text: '회복력', group: 'C', starkey: 30 },
+  { text: '따뜻한 이불', group: 'D', starkey: 31 },
+  { text: '맛있는 밥 냄새', group: 'D', starkey: 32 },
+  { text: '깨끗한 우리집', group: 'D', starkey: 33 },
+  { text: '아늑한 품속', group: 'D', starkey: 34 },
+  { text: '눈부신 미소', group: 'D', starkey: 35 },
+  { text: '사랑의 손편지', group: 'D', starkey: 36 },
+  { text: '포근한 위로', group: 'D', starkey: 37 },
+  { text: '변함없는 응원', group: 'D', starkey: 38 },
+  { text: '신나는 여행', group: 'D', starkey: 39 },
+  { text: '우연한 행운', group: 'D', starkey: 40 },
 ];
 
 // 그룹 순환 정렬 반복되지 않도록
@@ -136,8 +136,14 @@ const generateTwinklingStars = (count = 50, width = 300, height = 800) => {
 };
 
 const ConstellationSVG = forwardRef(
-  ({ data = sortStarBoxByGroupCycle(starBox), inView }, ref) => {
+  (
+    { data = sortStarBoxByGroupCycle(starBox), inView, validStarKeys = [] },
+    ref,
+  ) => {
     const backgroundStars = generateTwinklingStars(80);
+    const filteredData = data.filter((item) =>
+      validStarKeys.includes(item.starkey),
+    );
     return (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -148,7 +154,7 @@ const ConstellationSVG = forwardRef(
         {/* 반짝이는 배경 별 */}
         <g>{backgroundStars}</g>
 
-        {data.map((item, index) => {
+        {filteredData.map((item, index) => {
           const id = index + 1;
           const [x, y] = positions[id] ?? [0, 0];
           const color = groupColors[item.group] || '#fff';

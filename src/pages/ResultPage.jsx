@@ -52,7 +52,7 @@ const ResultPage = () => {
         const pipeGraphScore = val5.split(',').map((num) => parseInt(num));
         setpipeGrapeScore(pipeGraphScore);
 
-        const res7 = await fetch(`/WWW/CHECK17a.cfm?idx_user=${idx_user}`);
+        const res7 = await fetch(`/WWW/CHECK17a.cfm?idx_user=${218}`);
         const val7 = await res7.text();
         const raderGrapeScore = val7.split(',').map((num) => parseInt(num));
         setraderGrapeScore(raderGrapeScore);
@@ -62,11 +62,12 @@ const ResultPage = () => {
         const dualScore = val8.split(',').map((num) => parseInt(num));
         setdualScore(dualScore);
 
-        const myPhoto = `http://211.110.44.104:8500/jpg/${231}_${temp}_6A.jpg`;
-        setmyPhoto(myPhoto);
         const response = await fetch(`/www/checkFile.cfm?idx_user=${366}`);
         const tempRaw = await response.text();
         const temp = tempRaw.trim();
+
+        const myPhoto = `http://211.110.44.104:8500/jpg/${231}_${temp}_6A.jpg`;
+        setmyPhoto(myPhoto);
         console.log('✅temp:', temp);
         const photoUrls = Array.from(
           { length: 9 },

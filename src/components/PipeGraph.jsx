@@ -7,7 +7,13 @@ import ConstellationSVG from './ConstellationSVG.jsx';
 const ZodiacPage = forwardRef(({ inView }, ref) => (
   <ZodiacWrapper ref={ref}>
     <ChartDesc>지금의 나를 만들어준 성장자원을 살펴 보세요.</ChartDesc>
-    <ConstellationSVG inView={inView} />
+    <ConstellationSVG
+      inView={inView}
+      validStarKeys={[
+        1, 3, 4, 5, 7, 11, 12, 15, 17, 19, 21, 24, 27, 29, 30, 34, 35, 36, 37,
+        39,
+      ]}
+    />
   </ZodiacWrapper>
 ));
 
