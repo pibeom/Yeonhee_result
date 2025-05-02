@@ -10,6 +10,7 @@ import budyroom from '../assets/images/budyroom.png';
 import highlight from '../assets/images/highlight.png';
 import highlightb from '../assets/images/highlightb.png';
 import budydiary from '../assets/images/budydiary.png';
+import ArrowSvg from '../components/ArrowSvg.jsx';
 
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
@@ -38,6 +39,9 @@ const OutroPagenation = ({ name, step, onOpenModal, urPhoto, myPhoto }) => {
             <Photolog src={photolog} alt="서류보는 여자사진" />
             <SubDescA>{`이제 화면을 오른쪽으로 넘겨 ${name} 님의 
             사진 기록을 확인해 볼까요?`}</SubDescA>
+            <ArrowWraper>
+              <ArrowSvg />
+            </ArrowWraper>
           </PageWraper>
         )}
         {step === 1 && (
@@ -315,4 +319,27 @@ const Highlightb = styled.img`
       opacity: 1;
     }
   }
+`;
+
+const ArrowWraper = styled.div`
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  svg {
+    width: 40px;
+    height: 40px;
+    opacity: 0.6;
+  }
+
+  // @keyframes slideArrow {
+  //   0%,
+  //   100% {
+  //     transform: translateX(0);
+  //   }
+  //   50% {
+  //     transform: translateX(8px);
+  //   }
+  // }
 `;
