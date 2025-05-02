@@ -4,9 +4,7 @@ import styled from 'styled-components';
 import { motion } from 'framer-motion';
 
 const RadarGraph = forwardRef(({ data, inView }, ref) => {
-  // 처음엔 모든 값이 0인 데이터
   const initialData = data.map((d) => ({ ...d, 나: 0 }));
-
   const [animatedData, setAnimatedData] = useState(initialData);
   const [showLabels, setShowLabels] = useState(false);
   const [hasAnimated, setHasAnimated] = useState(false);
@@ -14,30 +12,25 @@ const RadarGraph = forwardRef(({ data, inView }, ref) => {
   useEffect(() => {
     if (inView && !hasAnimated) {
       setAnimatedData(data);
-
-      // 텍스트는 1800ms 뒤에 등장
       setTimeout(() => setShowLabels(true), 1800);
-
-      setHasAnimated(true); // 딱 한 번만 실행
+      setHasAnimated(true);
     }
   }, [inView, data, hasAnimated]);
 
-  // 상위 2개 항목 강조
   const top2 = [...animatedData]
     .sort((a, b) => b.나 - a.나)
     .slice(0, 2)
     .map((d) => d.항목);
 
-  // 텍스트 위치
   const labelPositions = {
-    완벽주의자: { x: 195, y: 61 },
-    부캐부자: { x: 315, y: 101 },
-    카멜레온: { x: 355, y: 200 },
-    리액션천재: { x: 320, y: 299 },
-    실용주의자: { x: 195, y: 340 },
-    은둔시인: { x: 75, y: 299 },
-    명품조력자: { x: 29, y: 200 },
-    프로헌신러: { x: 70, y: 100 },
+    완벽주의자: { x: 195, y: 63, anchor: 'middle', baseline: 'auto' },
+    부캐부자: { x: 295, y: 94, anchor: 'start', baseline: 'hanging' },
+    카멜레온: { x: 335, y: 200, anchor: 'start', baseline: 'middle' },
+    리액션천재: { x: 294, y: 305, anchor: 'start', baseline: 'baseline' },
+    실용주의자: { x: 195, y: 345, anchor: 'middle', baseline: 'baseline' },
+    은둔시인: { x: 95, y: 304, anchor: 'end', baseline: 'baseline' },
+    명품조력자: { x: 55, y: 200, anchor: 'end', baseline: 'middle' },
+    프로헌신러: { x: 96, y: 94, anchor: 'end', baseline: 'hanging' },
   };
 
   return (
@@ -50,7 +43,6 @@ const RadarGraph = forwardRef(({ data, inView }, ref) => {
       </Desc>
       <ChartContainer>
         <svg width="100%" height="100%" viewBox="0 0 390 400">
-          {/* 배경 그리드 영역 (수동 원으로 채우기) */}
           <circle cx="195" cy="200" r="115" fill="#96B4D0" />
           <circle cx="195" cy="200" r="86" fill="#93B0CB" />
           <circle cx="195" cy="200" r="58" fill="#90ACC7" />
@@ -70,15 +62,10 @@ const RadarGraph = forwardRef(({ data, inView }, ref) => {
               gridShape="circular"
               gridLabelOffset={25}
               enableDots={false}
-              dotSize={7}
-              dotColor="#c4dce3"
-              dotBorderWidth={0}
-              dotBorderColor={{ from: 'color' }}
               colors="#efefef"
               fillOpacity={0.4}
-              blendMode="normal"
-              motionConfig="molasses"
               isInteractive={false}
+              motionConfig="molasses"
               theme={{
                 textColor: '#efefef',
                 fontSize: 12,
@@ -101,7 +88,6 @@ const RadarGraph = forwardRef(({ data, inView }, ref) => {
             />
           </foreignObject>
 
-          {/* 상위 2개 텍스트 강조 */}
           {showLabels &&
             top2.map((item, index) => {
               const pos = labelPositions[item];
@@ -111,15 +97,15 @@ const RadarGraph = forwardRef(({ data, inView }, ref) => {
                   key={index}
                   x={pos.x}
                   y={pos.y}
-                  initial={{ opacity: 0, y: 0 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0 /*delay: index * 0.2 */ }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.5 }}
                   fill="#efefef"
                   fontSize="14"
                   fontWeight="600"
                   fontFamily="Freesentation"
-                  textAnchor="middle"
-                  dominantBaseline="middle"
+                  textAnchor={pos.anchor}
+                  dominantBaseline={pos.baseline}
                   style={{ textShadow: '0 0 6px rgba(134, 134, 134, 0.2)' }}
                 >
                   {item}
@@ -135,10 +121,8 @@ const RadarGraph = forwardRef(({ data, inView }, ref) => {
 const RadarWrapper = styled.div`
   width: 100%;
   max-width: 390px;
-  // height: 400px;
+  padding: 20px 0;
   margin: 0 auto;
-  // background-color: #97b6d3;
-  padding: 20px 0px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -146,16 +130,15 @@ const RadarWrapper = styled.div`
 `;
 
 const ChartContainer = styled.div`
-  width: 351px;
-  height: 360px;
+  width: 90%;
+  height: 90%;
   font-family: 'Freesentation';
 `;
 
 const Desc = styled.p`
-  font-family: Freesentation;
+  font-family: 'Freesentation';
   font-size: 18px;
   font-weight: 400;
-  letter-spacing: 0%;
   line-height: 28px;
   color: #efefef;
   margin: 20px 0px 90px 0px;
