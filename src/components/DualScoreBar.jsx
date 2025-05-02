@@ -173,7 +173,7 @@ const CenterLine = styled.div`
 
 const LabelWithTriangle = styled(motion.div)`
   position: absolute;
-  top: -35px;
+  top: -33px;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column-reverse;
@@ -184,6 +184,7 @@ const LabelWithTriangle = styled(motion.div)`
 const LabelText = styled.span`
   color: #efefef;
   font-size: 14px;
+  white-space: nowrap;
   font-weight: 500;
   font-family: 'Freesentation';
   text-shadow: 0px 0px 1px rgb(0 0 0 / 25%);
