@@ -127,7 +127,7 @@ const RadarGraph = forwardRef(({ data, inView }, ref) => {
 });
 
 const RadarWrapper = styled.div`
-  width: 100%;
+  width: 95%;
   max-width: 390px;
   margin: 0 auto;
   padding: 20px 0px;
@@ -137,8 +137,8 @@ const RadarWrapper = styled.div`
 `;
 
 const ChartContainer = styled.div`
-  width: 95%;
-  height: 300px;
+  width: 100%;
+  height: 299px;
   font-family: 'Freesentation';
   position: relative;
 `;
