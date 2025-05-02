@@ -3,6 +3,19 @@ import { ResponsivePie } from '@nivo/pie';
 import styled from 'styled-components';
 import Slider from 'react-slick';
 import ConstellationSVG from './ConstellationSVG.jsx';
+import ArrowSvg from '../components/ArrowSvg.jsx';
+
+const PrevArrow = ({ onClick, currentSlide }) => (
+  <ArrowWrapperLeft>
+    <ArrowSvg onClick={onClick} disabled={currentSlide === 0} reverse />
+  </ArrowWrapperLeft>
+);
+
+const NextArrow = ({ onClick, slideCount, currentSlide }) => (
+  <ArrowWrapperRight>
+    <ArrowSvg onClick={onClick} disabled={currentSlide === slideCount - 1} />
+  </ArrowWrapperRight>
+);
 
 const ZodiacPage = forwardRef(({ inView }, ref) => (
   <ZodiacWrapper ref={ref}>
@@ -40,12 +53,14 @@ const PipeGraph = forwardRef(
     }, [inputData]);
 
     const sliderSettings = {
-      dots: true,
-      arrows: false,
+      dots: false,
+      arrows: true,
       infinite: false,
       speed: 500,
       swipeToSlide: true,
       beforeChange: (_, next) => setCurrentSlide(next),
+      prevArrow: <PrevArrow />,
+      nextArrow: <NextArrow />,
     };
 
     return (
@@ -138,6 +153,7 @@ const ChartWrapper = styled.div`
   width: 100%;
   max-width: 390px;
   padding: 20px 0px;
+  position: relative;
 `;
 
 const ChartTitle = styled.h2`
@@ -232,4 +248,20 @@ const ZodiacWrapper = styled.div`
   color: #efefef;
   text-align: center;
   margin: 0px 0px 80px 0px;
+`;
+
+const ArrowWrapperLeft = styled.div`
+  position: absolute;
+  top: -48px;
+  left: 20px;
+  transform: translateY(-50%);
+  z-index: 2;
+`;
+
+const ArrowWrapperRight = styled.div`
+  position: absolute;
+  top: -48px;
+  right: 20px;
+  transform: translateY(-50%);
+  z-index: 2;
 `;
