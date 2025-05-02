@@ -143,8 +143,8 @@ const ResultPage = () => {
       </ThirdPageTitle>
       <ThirdPage
         name={name}
-        raderGrapeScore={raderGrapeScore}
         dualScore={dualScore}
+        raderGrapeScore={raderGrapeScore}
       />
       <OutroPage name={name} urPhoto={photoUrls} myPhoto={myPhoto} />
     </Container>

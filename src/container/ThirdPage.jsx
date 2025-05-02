@@ -4,6 +4,7 @@ import AdultTypeProgressBar from '../components/AdultTypeProgressBar.jsx';
 import CheckIcon from '../components/CheckIcon.jsx';
 import ButtonWithModal from '../components/ButtonWithModal.jsx';
 import RadarGraph from '../components/RaderGraph.jsx';
+import clickfinger from '../assets/images/clickfinger.png';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 
@@ -80,7 +81,7 @@ const ThirdPage = ({ name, raderGrapeScore, dualScore }) => {
           buttonText="다른 성인아이 유형이 궁금하다면!"
           cards={[card1, card2, card3, card4, card5, card6, card7, card8]}
         />
-        <ClickText>click!</ClickText>
+        <Clickfinger src={clickfinger} alt="집이미지" />
         <Spacer />
         <Title> 신념 </Title>
         <SubDesc>
@@ -152,6 +153,7 @@ const AdultTypeSection = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
 `;
 
 const MainDesc = styled.p`
@@ -207,14 +209,6 @@ const Spacer = styled.div`
   height: 300px; /* 원하는 만큼 조절 가능 */
 `;
 
-const ClickText = styled.span`
-  font-family: Freesentation;
-  margin: 13px 0px;
-  color: #efefef;
-  font-size: 18px;
-  font-weight: 300;
-`;
-
 const Footter = styled.div`
   display: flex;
   flex-direction: column;
@@ -224,6 +218,15 @@ const Footter = styled.div`
   max-width: 390px;
   min-width: 320px;
   height: 450px;
+`;
+
+const Clickfinger = styled.img`
+  position: absolute; /* 💡 절대 위치 */
+  top: 1655px; /* 버튼 아래로 얼마나 겹칠지 조정 */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42.04px; /* 크기 조절 가능 */
+  z-index: 0; /* 버튼보다 위로 오게 */
 `;
 
 export default ThirdPage;
