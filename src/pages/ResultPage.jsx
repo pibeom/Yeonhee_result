@@ -52,7 +52,7 @@ const ResultPage = () => {
         const pipeGraphScore = val5.split(',').map((num) => parseInt(num));
         setpipeGrapeScore(pipeGraphScore);
 
-        const res7 = await fetch(`/WWW/CHECK17a.cfm?idx_user=${218}`);
+        const res7 = await fetch(`/WWW/CHECK17a.cfm?idx_user=${idx_user}`);
         const val7 = await res7.text();
         const raderGrapeScore = val7.split(',').map((num) => parseInt(num));
         setraderGrapeScore(raderGrapeScore);
@@ -62,17 +62,17 @@ const ResultPage = () => {
         const dualScore = val8.split(',').map((num) => parseInt(num));
         setdualScore(dualScore);
 
-        const response = await fetch(`/www/checkFile.cfm?idx_user=${366}`);
+        const response = await fetch(`/www/checkFile.cfm?idx_user=${idx_user}`);
         const tempRaw = await response.text();
         const temp = tempRaw.trim();
 
-        const myPhoto = `http://211.110.44.104:8500/jpg/${231}_${temp}_6A.jpg`;
+        const myPhoto = `http://211.110.44.104:8500/jpg/${idx_user}_${temp}_6A.jpg`;
         setmyPhoto(myPhoto);
         console.log('✅temp:', temp);
         const photoUrls = Array.from(
           { length: 9 },
           (_, i) =>
-            `http://211.110.44.104:8500/jpg/${366}_${temp}_20A_${i + 1}.jpg`,
+            `http://211.110.44.104:8500/jpg/${idx_user}_${temp}_20A_${i + 1}.jpg`,
         );
         console.log('✅ 생성된 이미지 URL들:', photoUrls);
         seturPhoto(photoUrls);
@@ -195,9 +195,9 @@ const ThirdPageTitle = styled.h2`
 `;
 
 const Spacer = styled.div`
-  height: 700px;
+  height: 50px;
   width: 100%;
   max-width: 390px;
   min-width: 320px;
-  background: linear-gradient(to top, transparent 0%, #dfe0e0 100%);
+  // background: linear-gradient(to top, transparent 0%, #dfe0e0 100%);
 `;

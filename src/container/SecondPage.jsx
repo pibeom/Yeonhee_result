@@ -19,12 +19,14 @@ import card8 from '../assets/images/card-어른아이.png';
 
 const SecondPage = ({ name, budyScore, pipeGraphScore }) => {
   const checkIconRef1 = useRef(null);
+  const ButtonRef = useRef(null);
   const PipeGraphRef = useRef(null);
   const checkIconRef2 = useRef(null);
 
   const inView1 = useInView(checkIconRef1, { once: true, amount: 1 });
-  const inView2 = useInView(PipeGraphRef, { once: true, amount: 0.3 });
-  const inView3 = useInView(checkIconRef2, { once: true, amount: 1 });
+  const inView2 = useInView(ButtonRef, { once: true, amount: 1 });
+  const inView3 = useInView(PipeGraphRef, { once: true, amount: 0.3 });
+  const inView4 = useInView(checkIconRef2, { once: true, amount: 1 });
 
   return (
     <Container>
@@ -59,19 +61,32 @@ const SecondPage = ({ name, budyScore, pipeGraphScore }) => {
             보면 그 답을 찾는 데 도움이 될 거예요.`.trim()}
         </SubDesc>
         <Spacer />
-        <ButtonWithModal
-          buttonText="다른 버디 유형이 궁금하다면!"
-          cards={[card1, card2, card3, card4, card5, card6, card7, card8]}
-        />
+
+        <motion.div
+          ref={ButtonRef}
+          initial={{ opacity: 0 }}
+          animate={inView2 ? { opacity: [0, 1, 0, 1] } : {}}
+          transition={{
+            duration: 3, // 전체 길이 늘림
+            times: [0, 0.3, 0.6, 1], // 각 keyframe 타이밍
+            ease: 'easeInOut',
+          }}
+        >
+          <ButtonWithModal
+            buttonText="다른 버디 유형이 궁금하다면!"
+            cards={[card1, card2, card3, card4, card5, card6, card7, card8]}
+          />
+        </motion.div>
+
         <ClickText>click!</ClickText>
         <Spacer />
         <Spacer />
         <PipeGraph
-          inView={inView2}
+          inView={inView3}
           ref={PipeGraphRef}
           as={motion.div}
           initial={{ opacity: 0, y: 20 }}
-          animate={inView2 ? { opacity: 1, y: 0 } : {}}
+          animate={inView3 ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1, duration: 0.8 }}
           data={[
             { id: 'A', label: 'A', value: pipeGraphScore?.[0] ?? 0 },
@@ -86,11 +101,11 @@ const SecondPage = ({ name, budyScore, pipeGraphScore }) => {
         <Spacer />
         <Footter>
           <CheckIcon
-            inView={inView3}
+            inView={inView4}
             ref={checkIconRef2}
             as={motion.div}
             initial={{ opacity: 0, y: 20 }}
-            animate={inView3 ? { opacity: 1, y: 0 } : {}}
+            animate={inView4 ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 1, duration: 0.8 }}
             circleColor="#4B6394"
             strokeColor="#efefef"
@@ -166,6 +181,7 @@ const FooterDesc = styled.p`
   line-height: 28px;
   color: #4b6394;
   margin: 20px 0px 90px 0px;
+  text-shadow: 0px 0px 1px rgb(0 0 0 / 25%);
   white-space: pre-line;
   text-align: center;
 `;

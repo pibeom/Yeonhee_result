@@ -111,7 +111,7 @@ const FirstPage = ({ name, strengthScore, trustScore, relianceScore }) => {
           />
           <FooterDesc
             dangerouslySetInnerHTML={createMarkup(
-              '조금 더 단단해지고 싶다면, 작은 관점의 변화부터 시\n도해 보세요. 어느새 단단해진 나의 마음을 발견할 수\n 있을 거예요.',
+              '조금 더 단단해지고 싶다면, 작은 관점의 변화부터\n 시도해 보세요. 어느새 단단해진 나의 마음을 발견할\n 수 있을 거예요.',
             )}
           />
         </Footter>
@@ -178,6 +178,7 @@ const FooterDesc = styled.p`
   font-weight: 400;
   letter-spacing: 0%;
   line-height: 28px;
+  text-shadow: 0px 0px 1px rgb(0 0 0 / 25%);
   color: #858784;
   margin: 10px 0px 90px 0px;
   white-space: pre-line;

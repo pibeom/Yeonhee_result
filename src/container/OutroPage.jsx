@@ -147,7 +147,7 @@ const FooterDesc = styled.p`
   font-weight: 400;
   letter-spacing: 0%;
   line-height: 28px;
-  color: #858784;
+  color: #5b5b5b;
   margin: 10px 0px 50px 0px;
   white-space: pre-line;
   text-align: center;
