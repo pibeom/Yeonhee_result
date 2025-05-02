@@ -23,14 +23,14 @@ const RadarGraph = forwardRef(({ data, inView }, ref) => {
     .map((d) => d.항목);
 
   const labelPositions = {
-    완벽주의자: { x: 195, y: 20, anchor: 'middle', baseline: 'auto' },
-    부캐부자: { x: 290, y: 47, anchor: 'start', baseline: 'hanging' },
-    카멜레온: { x: 329, y: 148, anchor: 'start', baseline: 'middle' },
-    리액션천재: { x: 291, y: 246, anchor: 'start', baseline: 'baseline' },
-    실용주의자: { x: 195, y: 285, anchor: 'middle', baseline: 'baseline' },
-    은둔시인: { x: 100, y: 245, anchor: 'end', baseline: 'baseline' },
-    명품조력자: { x: 61, y: 148, anchor: 'end', baseline: 'middle' },
-    프로헌신러: { x: 100, y: 46, anchor: 'end', baseline: 'hanging' },
+    완벽주의자: { x: 195, y: 68 },
+    부캐부자: { x: 313, y: 106 },
+    카멜레온: { x: 354, y: 200 },
+    리액션천재: { x: 319, y: 296 },
+    실용주의자: { x: 195, y: 336 },
+    은둔시인: { x: 76, y: 296 },
+    명품조력자: { x: 32, y: 200 },
+    프로헌신러: { x: 71, y: 107 },
   };
 
   return (
@@ -41,14 +41,13 @@ const RadarGraph = forwardRef(({ data, inView }, ref) => {
           와 스트레스 상황에서 마주하게 되는 함정, 그리고
           성장 전략을 살펴보세요.`.trim()}
       </Desc>
-
       <ChartContainer>
-        {/* 배경 원 */}
+        {/* 배경 원은 별도 SVG로 표현 */}
         <svg
-          width="100%"
-          height="400"
+          width="93%"
+          height="93%"
           viewBox="0 0 390 400"
-          style={{ position: 'absolute', top: -50, left: 0 }}
+          style={{ position: 'absolute', top: 12, left: 12, zIndex: 0 }}
         >
           <circle cx="195" cy="200" r="115" fill="#96B4D0" />
           <circle cx="195" cy="200" r="86" fill="#93B0CB" />
@@ -56,45 +55,58 @@ const RadarGraph = forwardRef(({ data, inView }, ref) => {
           <circle cx="195" cy="200" r="29" fill="#8BA6C0" />
         </svg>
 
-        {/* Radar */}
-        <ResponsiveRadar
-          data={animatedData}
-          keys={['나']}
-          indexBy="항목"
-          maxValue="auto"
-          margin={{ top: 40, right: 40, bottom: 40, left: 40 }}
-          curve="linearClosed"
-          borderWidth={0}
-          gridLevels={4}
-          gridShape="circular"
-          enableDots={false}
-          colors="#efefef"
-          fillOpacity={0.4}
-          isInteractive={false}
-          motionConfig="molasses"
-          theme={{
-            textColor: '#efefef',
-            fontSize: 12,
-            grid: { line: { stroke: 'rgba(149, 168, 207, 0.47)' } },
-            axis: {
-              ticks: {
-                text: {
-                  fill: '#85A0B9',
-                  fontSize: 14,
-                  fontWeight: 600,
-                  fontFamily: 'Freesentation',
+        {/* Radar Chart */}
+        <RadarChartWrapper>
+          <ResponsiveRadar
+            data={animatedData}
+            keys={['나']}
+            indexBy="항목"
+            maxValue="auto"
+            margin={{ top: 40, right: 80, bottom: 40, left: 80 }}
+            curve="linearClosed"
+            borderWidth={0}
+            borderColor={{ from: 'color' }}
+            gridLevels={4}
+            gridShape="circular"
+            gridLabelOffset={25}
+            enableDots={false}
+            dotSize={7}
+            dotColor="#c4dce3"
+            dotBorderWidth={0}
+            dotBorderColor={{ from: 'color' }}
+            colors="#efefef"
+            fillOpacity={0.4}
+            blendMode="normal"
+            motionConfig="molasses"
+            isInteractive={false}
+            theme={{
+              textColor: '#efefef',
+              fontSize: 12,
+              grid: {
+                line: {
+                  stroke: 'rgba(149, 168, 207, 0.47)',
                 },
               },
-            },
-          }}
-        />
+              axis: {
+                ticks: {
+                  text: {
+                    fill: '#85A0B9',
+                    fontSize: 14,
+                    fontWeight: 600,
+                    fontFamily: 'Freesentation',
+                  },
+                },
+              },
+            }}
+          />
+        </RadarChartWrapper>
 
-        {/* 텍스트 라벨 */}
+        {/* 라벨 강조 */}
         <svg
           width="100%"
-          height="400"
+          height="100%"
           viewBox="0 0 390 400"
-          style={{ position: 'absolute', top: 0, left: 0 }}
+          style={{ position: 'absolute', top: 0, left: 0, zIndex: 2 }}
         >
           {showLabels &&
             top2.map((item, index) => {
@@ -107,13 +119,13 @@ const RadarGraph = forwardRef(({ data, inView }, ref) => {
                   y={pos.y}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5 }}
+                  transition={{ duration: 0.6 }}
                   fill="#efefef"
-                  fontSize="14"
+                  fontSize="15"
                   fontWeight="600"
                   fontFamily="Freesentation"
-                  textAnchor={pos.anchor}
-                  dominantBaseline={pos.baseline}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
                   style={{ textShadow: '0 0 6px rgba(134, 134, 134, 0.2)' }}
                 >
                   {item}
@@ -127,29 +139,38 @@ const RadarGraph = forwardRef(({ data, inView }, ref) => {
 });
 
 const RadarWrapper = styled.div`
-  width: 95%;
+  width: 100%;
   max-width: 390px;
   margin: 0 auto;
   padding: 20px 0px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 `;
 
 const ChartContainer = styled.div`
-  width: 100%;
-  height: 299px;
-  font-family: 'Freesentation';
   position: relative;
+  width: 351px;
+  height: 360px;
+  font-family: 'Freesentation';
+`;
+
+const RadarChartWrapper = styled.div`
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
 `;
 
 const Desc = styled.p`
-  font-family: 'Freesentation';
+  font-family: Freesentation;
   font-size: 18px;
   font-weight: 400;
+  letter-spacing: 0%;
   line-height: 28px;
   color: #efefef;
-  margin: 20px 0 90px;
+  margin: 20px 0px 90px 0px;
   white-space: pre-line;
   text-align: center;
 `;
