@@ -146,7 +146,7 @@ const RadarWrapper = styled.div`
 `;
 
 const ChartContainer = styled.div`
-  width: 90%;
+  width: 351px;
   height: 360px;
   font-family: 'Freesentation';
 `;
