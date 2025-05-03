@@ -1,39 +1,39 @@
-import React, { useState, useRef } from 'react';
+import React, { useRef } from 'react';
 import styled from 'styled-components';
-import Slider from 'react-slick';
+// import Slider from 'react-slick';
 import image from '../assets/images/home.png';
-import OutroPagenation from '../components/OutroPagenation';
-import Modal from '../components/Modal.jsx';
+// import OutroPagenation from '../components/OutroPagenation';
+// import Modal from '../components/Modal.jsx';
 import { motion, useInView } from 'framer-motion';
 
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
 const OutroPage = ({ name, urPhoto, myPhoto }) => {
-  const [step, setStep] = useState(1);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  // const [step, setStep] = useState(1);
+  // const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
+  // const openModal = () => setIsModalOpen(true);
+  // const closeModal = () => setIsModalOpen(false);
 
   const footerRef = useRef(null);
   const isInView = useInView(footerRef, { once: true, amount: 0.7 });
 
-  const settings = {
-    dots: false,
-    infinite: false,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    afterChange: (index) => setStep(index + 1),
-  };
+  // const settings = {
+  //   dots: false,
+  //   infinite: false,
+  //   speed: 500,
+  //   slidesToShow: 1,
+  //   slidesToScroll: 1,
+  //   afterChange: (index) => setStep(index + 1),
+  // };
 
   console.log('urPhoto in OutroPage:', urPhoto);
   console.log('myPhoto in OutroPage:', myPhoto);
   return (
     <Container>
       <OutroSection>
-        <SliderWrapper>
+        {/* <SliderWrapper>
           <Slider {...settings}>
             <Slide>
               <OutroPagenation name={name} />
@@ -54,7 +54,7 @@ const OutroPage = ({ name, urPhoto, myPhoto }) => {
               />
             </Slide>
           </Slider>
-        </SliderWrapper>
+        </SliderWrapper> */}
         <Footer>
           <MotionFooter
             ref={footerRef}
@@ -73,14 +73,14 @@ const OutroPage = ({ name, urPhoto, myPhoto }) => {
         </Footer>
       </OutroSection>
 
-      {isModalOpen && (
+      {/* {isModalOpen && (
         <Modal
           step={step}
           onClose={closeModal}
           urPhoto={urPhoto}
           myPhoto={myPhoto}
         />
-      )}
+      )} */}
     </Container>
   );
 };
@@ -106,17 +106,17 @@ const OutroSection = styled.div`
   align-items: center;
 `;
 
-const SliderWrapper = styled.div`
-  width: 100%;
-  height: 100%;
-`;
+// const SliderWrapper = styled.div`
+//   width: 100%;
+//   height: 100%;
+// `;
 
-const Slide = styled.div`
-  display: flex;
-  width: 100%;
-  justify-content: center;
-  align-items: center;
-`;
+// const Slide = styled.div`
+//   display: flex;
+//   width: 100%;
+//   justify-content: center;
+//   align-items: center;
+// `;
 
 const MotionFooter = styled(motion.div)`
   display: flex;
@@ -133,12 +133,12 @@ const Footer = styled.div`
   align-items: center;
   justify-content: end;
   width: 100%;
-  background: linear-gradient(
-    to bottom,
-    #98b7d4 0%,
-    #f7f9fb 50%,
-    transparent 100%
-  );
+  // background: linear-gradient(
+  //   to bottom,
+  //   #98b7d4 0%,
+  //   #f7f9fb 50%,
+  //   transparent 100%
+  // );
 `;
 
 const FooterDesc = styled.p`
