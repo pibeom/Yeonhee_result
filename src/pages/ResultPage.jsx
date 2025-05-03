@@ -19,6 +19,7 @@ const ResultPage = () => {
 
   const [budyScore, setbudyScore] = useState([]);
   const [pipeGraphScore, setpipeGrapeScore] = useState([]);
+  const [starScore, setStarScore] = useState([]);
 
   const [raderGrapeScore, setraderGrapeScore] = useState([]);
   const [dualScore, setdualScore] = useState([]);
@@ -52,6 +53,11 @@ const ResultPage = () => {
         const pipeGraphScore = val5.split(',').map((num) => parseInt(num));
         setpipeGrapeScore(pipeGraphScore);
 
+        const res6 = await fetch(`/WWW/getData12.cfm?idx_user=${42}`);
+        const val6 = await res6.text();
+        const starScore = val6.split(',').map((num) => parseInt(num));
+        setStarScore(starScore);
+        
         const res7 = await fetch(`/WWW/CHECK17a.cfm?idx_user=${idx_user}`);
         const val7 = await res7.text();
         const raderGrapeScore = val7.split(',').map((num) => parseInt(num));
@@ -62,11 +68,11 @@ const ResultPage = () => {
         const dualScore = val8.split(',').map((num) => parseInt(num));
         setdualScore(dualScore);
 
-        const response = await fetch(`/www/checkFile.cfm?idx_user=${499}`);
+        const response = await fetch(`/www/checkFile.cfm?idx_user=${449}`);
         const tempRaw = await response.text();
         const temp = tempRaw.trim();
 
-        const myPhoto = `http://iichapter2.com/jpg/${499}_${temp}_6A.jpg`;
+        const myPhoto = `http://iichapter2.com/jpg/${449}_12006E1354_6A.jpg`;
         setmyPhoto(myPhoto);
         console.log('✅temp:', temp);
         const photoUrls = Array.from(
@@ -75,6 +81,7 @@ const ResultPage = () => {
             `http://211.110.44.104:8500/jpg/${idx_user}_${temp}_20A_${i + 1}.jpg`,
         );
         console.log('✅ 생성된 이미지 URL들:', photoUrls);
+        console.log('✅✅✅ 생성된 별:', starScore);
         seturPhoto(photoUrls);
       } catch (error) {
         console.error('점수 요청 실패:', error);
@@ -130,6 +137,7 @@ const ResultPage = () => {
         name={name}
         budyScore={budyScore}
         pipeGraphScore={pipeGraphScore}
+        starScore={starScore}
       />
       <ThirdPageTitle
         ref={thirdTitleRef}

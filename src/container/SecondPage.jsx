@@ -17,7 +17,7 @@ import card6 from '../assets/images/card-안전제일.png';
 import card7 from '../assets/images/card-지구평화.png';
 import card8 from '../assets/images/card-어른아이.png';
 
-const SecondPage = ({ name, budyScore, pipeGraphScore }) => {
+const SecondPage = ({ name, budyScore, pipeGraphScore, starScore }) => {
   const checkIconRef1 = useRef(null);
   const ButtonRef = useRef(null);
   const PipeGraphRef = useRef(null);
@@ -95,6 +95,7 @@ const SecondPage = ({ name, budyScore, pipeGraphScore }) => {
             { id: 'D', label: 'D', value: pipeGraphScore?.[3] ?? 0 },
           ]}
           name={name}
+          starScore={starScore}
         />
         <Spacer />
         <Spacer />
