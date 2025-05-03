@@ -3,11 +3,24 @@ import { ResponsiveRadar } from '@nivo/radar';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 
+const categoryData = [
+  { label: '완벽주의자', priority: 8 },
+  { label: '부캐부자', priority: 1 },
+  { label: '카멜레온', priority: 2 },
+  { label: '리액션천재', priority: 4 },
+  { label: '실용주의자', priority: 7 },
+  { label: '은둔시인', priority: 0 },
+  { label: '명품조력자', priority: 6 },
+  { label: '프로헌신러', priority: 3 },
+];
+
 const RadarGraph = forwardRef(({ data, inView }, ref) => {
   const initialData = data.map((d) => ({ ...d, 나: 0 }));
   const [animatedData, setAnimatedData] = useState(initialData);
   const [showLabels, setShowLabels] = useState(false);
   const [hasAnimated, setHasAnimated] = useState(false);
+
+  
 
   useEffect(() => {
     if (inView && !hasAnimated) {
@@ -17,10 +30,18 @@ const RadarGraph = forwardRef(({ data, inView }, ref) => {
     }
   }, [inView, data, hasAnimated]);
 
+  
   const top2 = [...animatedData]
-    .sort((a, b) => b.나 - a.나)
-    .slice(0, 2)
-    .map((d) => d.항목);
+  .map((d) => ({
+    ...d,
+    priority: categoryData.find((cat) => cat.label === d.항목)?.priority ?? 99,
+  }))
+  .sort((a, b) => {
+    if (b.나 !== a.나) return b.나 - a.나;
+    return a.priority - b.priority;
+  })
+  .slice(0, 2)
+  .map((d) => d.항목);
 
   const labelPositions = {
     완벽주의자: { x: 195, y: 68 },
