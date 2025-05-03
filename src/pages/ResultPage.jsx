@@ -53,7 +53,7 @@ const ResultPage = () => {
         const pipeGraphScore = val5.split(',').map((num) => parseInt(num));
         setpipeGrapeScore(pipeGraphScore);
 
-        const res6 = await fetch(`/WWW/getData12.cfm?idx_user=${42}`);
+        const res6 = await fetch(`/WWW/getData12.cfm?idx_user=${idx_user}`);
         const val6 = await res6.text();
         const starScore = val6.split(',').map((num) => parseInt(num));
         setStarScore(starScore);
