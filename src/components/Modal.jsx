@@ -1,3 +1,4 @@
+// Modal.jsx or Modal.tsx
 import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import Slider from 'react-slick';
@@ -36,88 +37,17 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
     dailyframe09,
   ];
   const photoConfigs = [
-    {
-      x: 35,
-      y: 70,
-      width: 304,
-      height: 412,
-      rotate: 0,
-      flipH: false,
-      flipV: false,
-    }, // 1번 사진 위치
-    {
-      x: -10,
-      y: 40,
-      width: 314,
-      height: 422,
-      rotate: 0,
-      flipH: false,
-      flipV: false,
-    }, // 2번 사진 위치
-    {
-      x: -1,
-      y: 100,
-      width: 231,
-      height: 331,
-      rotate: 0,
-      flipH: false,
-      flipV: false,
-    }, // 3번 사진 위치
-    {
-      x: 70,
-      y: 70,
-      width: 174,
-      height: 282,
-      rotate: 0,
-      flipH: true,
-      flipV: false,
-    }, // 4번 사진 위치
-    {
-      x: 35,
-      y: 82,
-      width: 230,
-      height: 330,
-      rotate: 0,
-      flipH: false,
-      flipV: false,
-    }, // 5번 사진 위치
-    {
-      x: 30,
-      y: 145,
-      width: 244,
-      height: 352,
-      rotate: 0,
-      flipH: false,
-      flipV: false,
-    }, // 6번 사진 위치
-    {
-      x: 3,
-      y: 155,
-      width: 244,
-      height: 352,
-      rotate: 0,
-      flipH: false,
-      flipV: false,
-    }, // 7번 사진 위치
-    {
-      x: 70,
-      y: 105,
-      width: 154,
-      height: 262,
-      rotate: 90,
-      flipH: false,
-      flipV: false,
-    }, // 8번 사진 위치
-    {
-      x: 45,
-      y: 150,
-      width: 184,
-      height: 272,
-      rotate: 0,
-      flipH: false,
-      flipV: false,
-    }, // 9번 사진 위치
+    { x: 35, y: 70, width: 304, height: 412, rotate: 0, flipH: false, flipV: false },
+    { x: -10, y: 40, width: 314, height: 422, rotate: 0, flipH: false, flipV: false },
+    { x: -1, y: 100, width: 231, height: 331, rotate: 0, flipH: false, flipV: false },
+    { x: 70, y: 70, width: 174, height: 282, rotate: 0, flipH: true, flipV: false },
+    { x: 35, y: 82, width: 230, height: 330, rotate: 0, flipH: false, flipV: false },
+    { x: 30, y: 145, width: 244, height: 352, rotate: 0, flipH: false, flipV: false },
+    { x: 3, y: 155, width: 244, height: 352, rotate: 0, flipH: false, flipV: false },
+    { x: 70, y: 105, width: 154, height: 262, rotate: 90, flipH: false, flipV: false },
+    { x: 45, y: 150, width: 184, height: 272, rotate: 0, flipH: false, flipV: false },
   ];
+
   useEffect(() => {
     document.body.style.overflow = 'hidden';
     document.body.style.touchAction = 'none';
@@ -147,22 +77,13 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
 
     const { x, y, width, height, rotate, flipH, flipV } = config;
 
-    ctx.save(); // 현재 상태 저장
-
-    // 캔버스 중심 기준으로 회전/반전 조정
-    ctx.translate(x + width / 2, y + height / 2); // 중심 이동
-
-    const angleInRad = (rotate * Math.PI) / 180;
-    ctx.rotate(angleInRad); // 회전
-
-    ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1); // 좌우/상하 반전
-
-    // 이미지 그리기 (이제 중심 기준)
+    ctx.save();
+    ctx.translate(x + width / 2, y + height / 2);
+    ctx.rotate((rotate * Math.PI) / 180);
+    ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
     ctx.drawImage(photoImg, -width / 2, -height / 2, width, height);
+    ctx.restore();
 
-    ctx.restore(); // 이전 상태로 되돌리기
-
-    // 프레임은 항상 원래 위치에
     ctx.drawImage(frameImg, 0, 0, frameImg.width, frameImg.height);
 
     return canvas.toDataURL('image/png');
@@ -175,14 +96,12 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
     const photoImg = await loadImage(photoSrc);
     const frameImg = await loadImage(frameSrc);
 
-    const width = frameImg.width;
-    const height = frameImg.height;
-    canvas.width = width;
-    canvas.height = height;
+    canvas.width = frameImg.width;
+    canvas.height = frameImg.height;
 
-    ctx.clearRect(0, 0, width, height);
-    ctx.drawImage(photoImg, 0, 0, width, height);
-    ctx.drawImage(frameImg, 0, 0, width, height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(photoImg, 0, 0, frameImg.width, frameImg.height);
+    ctx.drawImage(frameImg, 0, 0, frameImg.width, frameImg.height);
 
     const dataURL = canvas.toDataURL('image/png');
     setMergedImage(dataURL);
@@ -200,14 +119,12 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
         );
         setMergedImages(list);
       };
-
       prepare();
     }
   }, [step, myPhoto, urPhoto]);
 
   const handleDownload = () => {
-    const imageToDownload =
-      step === 2 ? mergedImage : mergedImages[currentPage];
+    const imageToDownload = step === 2 ? mergedImage : mergedImages[currentPage];
     if (!imageToDownload) return;
     const link = document.createElement('a');
     link.href = imageToDownload;
@@ -223,27 +140,10 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
     slidesToShow: 1,
     slidesToScroll: 1,
     afterChange: (index) => setCurrentPage(index),
-    appendDots: (dots) => {
-      const maxVisible = 10;
-      const firstLimit = 10;
-      const lastLimit = dots.length;
-
-      let start = 0;
-      if (currentPage <= firstLimit) {
-        start = 0;
-      } else if (currentPage >= lastLimit) {
-        start = dots.length - maxVisible;
-      } else {
-        start = currentPage - Math.floor(maxVisible);
-      }
-
-      const visibleDots = dots.slice(start, start + maxVisible);
-
-      return <DotWrapper>{visibleDots}</DotWrapper>;
-    },
+    appendDots: (dots) => <DotWrapper>{dots}</DotWrapper>,
     customPaging: (i) => <Dot isActive={i === currentPage} />,
   };
-  console.log('myPhoto in modal:', myPhoto);
+
   return (
     <Overlay>
       <ModalBox>
@@ -255,20 +155,16 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
             {step === 2
               ? '그때의 모습'
               : step === 3
-                ? '안녕, i'
-                : step === 4
-                  ? '나의 일상'
-                  : ''}
+              ? '안녕, i'
+              : step === 4
+              ? '나의 일상'
+              : ''}
           </Title>
         </ModalHeader>
 
         <Content>
           <canvas ref={canvasRef} style={{ display: 'none' }} />
-          {step === 2 && mergedImage && (
-            <MergedImage src={mergedImage} alt="합쳐진 이미지" />
-          )}
           {step === 3 && <p>나의일기 페이지</p>}
-
           {step === 4 && mergedImages.length > 0 && (
             <StyledSlider {...sliderSettings}>
               {mergedImages.map((img, i) => (
@@ -278,9 +174,20 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
               ))}
             </StyledSlider>
           )}
+          {step === 2 && mergedImage && (
+            <MergedImage src={mergedImage} alt="합쳐진 이미지" />
+          )}
         </Content>
 
-        <DownloadButton onClick={handleDownload}>다운로드 받기</DownloadButton>
+        <ButtonWrapper>
+          {step === 2 ? (
+            <StyledLink href={myPhoto} target="_blank" rel="noopener noreferrer">
+              다운로드 받기
+            </StyledLink>
+          ) : (
+            <DownloadButton onClick={handleDownload}>다운로드 받기</DownloadButton>
+          )}
+        </ButtonWrapper>
       </ModalBox>
     </Overlay>
   );
@@ -302,6 +209,7 @@ const Overlay = styled.div`
 `;
 
 const ModalBox = styled.div`
+  position: relative;
   display: flex;
   flex-direction: column;
   background: white;
@@ -354,8 +262,16 @@ const Content = styled.div`
   align-items: center;
 `;
 
+const ButtonWrapper = styled.div`
+  position: relative;
+  width: 100%;
+  height: 100%; // 전체 높이 채우기
+  display: flex;
+  justify-content: center;
+  align-items: center; // 중앙 정렬 핵심
+`;
+
 const DownloadButton = styled.button`
-  margin-bottom: 20px;
   background-color: #efefef;
   color: #858784;
   border: none;
@@ -368,6 +284,23 @@ const DownloadButton = styled.button`
   font-weight: 600;
   box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.25);
 `;
+
+const StyledLink = styled.a`
+  background-color: #efefef;
+  color: #858784;
+  text-decoration: none;
+  font-family: Freesentation;
+  font-size: 20px;
+  font-weight: 600;
+  width: 80vw;
+  height: 5.9vh;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.25);
+`;
+
 
 const MergedImage = styled.img`
   max-width: 100%;
@@ -386,9 +319,7 @@ const StyledSlider = styled(Slider)`
     position: relative;
     display: flex !important;
     justify-content: center;
-    gap: 0px;
     padding-bottom: 10px;
-    bottom: 0px;
   }
   .slick-dots li button:before {
     font-size: 8px;
@@ -401,7 +332,6 @@ const StyledSlider = styled(Slider)`
 `;
 
 const Slide = styled.div`
-  width: 100vw;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -413,11 +343,6 @@ const DotWrapper = styled.ul`
   gap: 6px;
   list-style: none;
   padding: 10px 0;
-  overflow: hidden;
-  width: 200px;
-  max-width: 200px;
-  margin: 0 auto;
-  transition: transform 0.3s ease;
 `;
 
 const Dot = styled.div`

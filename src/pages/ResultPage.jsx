@@ -72,7 +72,7 @@ const ResultPage = () => {
         const tempRaw = await response.text();
         const temp = tempRaw.trim();
 
-        const myPhoto = `http://iichapter2.com/jpg/${449}_12006E1354_6A.jpg`;
+        const myPhoto = `http://211.110.44.104:8500/jpg/${449}_${temp}_6A.jpg`;
         setmyPhoto(myPhoto);
         console.log('✅temp:', temp);
         const photoUrls = Array.from(
