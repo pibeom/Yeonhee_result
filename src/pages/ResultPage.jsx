@@ -73,15 +73,18 @@ const ResultPage = () => {
         const temp = tempRaw.trim();
 
         const myPhoto = `/jpg/${idx_user}_${temp}_6A.jpg`;
-setmyPhoto(myPhoto);
+        setmyPhoto(myPhoto);
         console.log('✅temp:', temp);
         const photoUrls = Array.from(
           { length: 9 },
           (_, i) =>
             `http://211.110.44.104:8500/jpg/${idx_user}_${temp}_20A_${i + 1}.jpg`,
         );
-        console.log('✅ 생성된 이미지 URL들:', photoUrls);
-        console.log('✅✅✅ 생성된 별:', starScore);
+        // console.log('✅ 생성된 이미지 URL들:', photoUrls);
+        // console.log('✅✅✅ 생성된 별:', starScore);
+        // console.log('✅✅✅ 버디유형점수:', scores);
+        console.log('✅✅✅ 손바두 idx:', idx_user);
+
         seturPhoto(photoUrls);
       } catch (error) {
         console.error('점수 요청 실패:', error);
