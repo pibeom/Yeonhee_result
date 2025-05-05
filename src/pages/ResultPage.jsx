@@ -68,11 +68,11 @@ const ResultPage = () => {
         const dualScore = val8.split(',').map((num) => parseInt(num));
         setdualScore(dualScore);
 
-        const response = await fetch(`/www/checkFile.cfm?idx_user=${449}`);
+        const response = await fetch(`/www/checkFile.cfm?idx_user=${idx_user}`);
         const tempRaw = await response.text();
         const temp = tempRaw.trim();
 
-        const myPhoto = `http://211.110.44.104:8500/jpg/${449}_${temp}_6A.jpg`;
+        const myPhoto = `http://211.110.44.104:8500/jpg/${idx_user}_${temp}_6A.jpg`;
         setmyPhoto(myPhoto);
         console.log('✅temp:', temp);
         const photoUrls = Array.from(
