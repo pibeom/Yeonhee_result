@@ -143,7 +143,7 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
     appendDots: (dots) => <DotWrapper>{dots}</DotWrapper>,
     customPaging: (i) => <Dot isActive={i === currentPage} />,
   };
-
+  console.log('myPhoto:', myPhoto);
   return (
     <Overlay>
       <ModalBox>
