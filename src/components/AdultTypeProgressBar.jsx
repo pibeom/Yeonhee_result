@@ -308,6 +308,7 @@ const StepWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 60px; 
   z-index: 1;
 `;
 
@@ -319,12 +320,13 @@ const Square = styled.div`
 `;
 
 const Label = styled.span`
-  margin-top: 20px;
-  font-size: 18px;
+  margin-top: 8px;
+  font-size: 18px; 
   font-weight: 700;
   color: ${({ active }) => (active ? '#EFEFEF' : '#8FAAC5')};
-  transition: color 0.3s ease;
-  font-family: Freesentation;
+  text-align: center;
+  word-break: keep-all;
+  line-height: 1.3;
 `;
 
 const Pagination = styled.div`
