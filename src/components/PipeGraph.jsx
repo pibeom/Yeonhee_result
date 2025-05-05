@@ -2,7 +2,7 @@ import React, { useEffect, useState, forwardRef } from 'react';
 import { ResponsivePie } from '@nivo/pie';
 import styled from 'styled-components';
 import Slider from 'react-slick';
-import ConstellationSVG from './ConstellationSVG.jsx';
+// import ConstellationSVG from './ConstellationSVG.jsx';
 import ArrowSvg from '../components/ArrowSvg.jsx';
 
 const PrevArrow = ({ onClick, currentSlide }) => (
@@ -17,18 +17,18 @@ const NextArrow = ({ onClick, slideCount, currentSlide }) => (
   </ArrowWrapperRight>
 );
 
-const ZodiacPage = forwardRef(({ inView,starScore }, ref) => {
-  console.log('ZodiacPage starScore:', starScore); // <- 이걸로 해당 위치까지 값 전달되는지 확인
-  return (
-  <ZodiacWrapper ref={ref}>
-    <ChartDesc>지금의 나를 만들어준 성장자원을 살펴 보세요.</ChartDesc>
-    <ConstellationSVG
-      inView={inView}
-      validStarKeys={starScore}
-    />
-  </ZodiacWrapper>
-  );
-});
+// const ZodiacPage = forwardRef(({ inView,starScore }, ref) => {
+//   console.log('ZodiacPage starScore:', starScore); // <- 이걸로 해당 위치까지 값 전달되는지 확인
+//   return (
+//   <ZodiacWrapper ref={ref}>
+//     <ChartDesc>지금의 나를 만들어준 성장자원을 살펴 보세요.</ChartDesc>
+//     <ConstellationSVG
+//       inView={inView}
+//       validStarKeys={starScore}
+//     />
+//   </ZodiacWrapper>
+//   );
+// });
 
 const PipeGraph = forwardRef(
   ({ data: inputData, name = '사용자', inView, starScore }, ref) => {
@@ -138,7 +138,7 @@ const PipeGraph = forwardRef(
           </div>
 
           {/* 슬라이드 2: 별자리 */}
-          <div>{currentSlide === 1 && <ZodiacPage inView={true} starScore={starScore} />}</div>
+          {/* <div>{currentSlide === 1 && <ZodiacPage inView={true} starScore={starScore} />}</div> */}
         </Slider>
       </ChartWrapper>
     );
@@ -244,11 +244,11 @@ const OuterCircleGlow = styled.div`
   z-index: 1;
 `;
 
-const ZodiacWrapper = styled.div`
-  color: #efefef;
-  text-align: center;
-  margin: 0px 0px 80px 0px;
-`;
+// const ZodiacWrapper = styled.div`
+//   color: #efefef;
+//   text-align: center;
+//   margin: 0px 0px 80px 0px;
+// `;
 
 const ArrowWrapperLeft = styled.div`
   position: absolute;
