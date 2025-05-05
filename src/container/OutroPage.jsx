@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
 import Slider from 'react-slick';
 import image from '../assets/images/home.png';
-import OutroPagenation from '../components/OutroPagenation';
+// import OutroPagenation from '../components/OutroPagenation';
 import Modal from '../components/Modal.jsx';
 import { motion, useInView } from 'framer-motion';
 
@@ -13,7 +13,7 @@ const OutroPage = ({ name, urPhoto, myPhoto }) => {
   const [step, setStep] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const openModal = () => setIsModalOpen(true);
+  // const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
   const footerRef = useRef(null);
@@ -35,12 +35,12 @@ const OutroPage = ({ name, urPhoto, myPhoto }) => {
       <OutroSection>
         <SliderWrapper>
           <Slider {...settings}>
-            <Slide>
+            {/* <Slide>
               <OutroPagenation name={name} />
             </Slide>
             <Slide>
               <OutroPagenation name={name} step={1} onOpenModal={openModal} />
-            </Slide>
+            </Slide> */}
             {/* <Slide>
               <OutroPagenation name={name} step={2} onOpenModal={openModal} />
             </Slide>
@@ -111,12 +111,12 @@ const SliderWrapper = styled.div`
   height: 100%;
 `;
 
-const Slide = styled.div`
-  display: flex;
-  width: 100%;
-  justify-content: center;
-  align-items: center;
-`;
+// const Slide = styled.div`
+//   display: flex;
+//   width: 100%;
+//   justify-content: center;
+//   align-items: center;
+// `;
 
 const MotionFooter = styled(motion.div)`
   display: flex;
@@ -133,12 +133,12 @@ const Footer = styled.div`
   align-items: center;
   justify-content: end;
   width: 100%;
-  background: linear-gradient(
-    to bottom,
-    #98b7d4 0%,
-    #f7f9fb 50%,
-    transparent 100%
-  );
+  // background: linear-gradient(
+  //   to bottom,
+  //   #98b7d4 0%,
+  //   #f7f9fb 50%,
+  //   transparent 100%
+  // );
 `;
 
 const FooterDesc = styled.p`
