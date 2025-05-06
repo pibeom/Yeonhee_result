@@ -83,6 +83,8 @@ const ResultPage = () => {
         // console.log('✅ 생성된 이미지 URL들:', photoUrls);
         // console.log('✅✅✅ 생성된 별:', starScore);
         // console.log('✅✅✅ 버디유형점수:', scores);
+        console.log("✅ tempRaw:", tempRaw);
+console.log("✅ 최종 myPhoto:", myPhoto);
         console.log('✅✅✅ 손바두 idx:', idx_user);
 
         seturPhoto(photoUrls);
