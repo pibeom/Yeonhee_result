@@ -288,7 +288,7 @@ const ModalBox = styled.div`
   flex-direction: column;
   background: white;
   width: 90%;
-  height: 83%;
+  height: 85%;
   border-radius: 20px;
   text-align: center;
   animation: fadeIn 0.4s ease;
@@ -353,7 +353,7 @@ const DownloadButton = styled.button`
 
 const MergedImage = styled.img`
   margin: 10px auto;
-  max-width: 81%;
+  max-width: 70%;
   // height: auto;
 `;
 
