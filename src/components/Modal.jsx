@@ -37,15 +37,87 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
     dailyframe09,
   ];
   const photoConfigs = [
-    { x: 35, y: 70, width: 304, height: 412, rotate: 0, flipH: false, flipV: false },
-    { x: -10, y: 40, width: 314, height: 422, rotate: 0, flipH: false, flipV: false },
-    { x: -1, y: 100, width: 231, height: 331, rotate: 0, flipH: false, flipV: false },
-    { x: 70, y: 70, width: 174, height: 282, rotate: 0, flipH: true, flipV: false },
-    { x: 35, y: 82, width: 230, height: 330, rotate: 0, flipH: false, flipV: false },
-    { x: 30, y: 145, width: 244, height: 352, rotate: 0, flipH: false, flipV: false },
-    { x: 3, y: 155, width: 244, height: 352, rotate: 0, flipH: false, flipV: false },
-    { x: 70, y: 105, width: 154, height: 262, rotate: 90, flipH: false, flipV: false },
-    { x: 45, y: 150, width: 184, height: 272, rotate: 0, flipH: false, flipV: false },
+    {
+      x: 35,
+      y: 70,
+      width: 304,
+      height: 412,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    },
+    {
+      x: -10,
+      y: 40,
+      width: 314,
+      height: 422,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    },
+    {
+      x: -1,
+      y: 100,
+      width: 231,
+      height: 331,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    },
+    {
+      x: 70,
+      y: 70,
+      width: 174,
+      height: 282,
+      rotate: 0,
+      flipH: true,
+      flipV: false,
+    },
+    {
+      x: 35,
+      y: 82,
+      width: 230,
+      height: 330,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    },
+    {
+      x: 30,
+      y: 145,
+      width: 244,
+      height: 352,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    },
+    {
+      x: 3,
+      y: 155,
+      width: 244,
+      height: 352,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    },
+    {
+      x: 70,
+      y: 105,
+      width: 154,
+      height: 262,
+      rotate: 90,
+      flipH: false,
+      flipV: false,
+    },
+    {
+      x: 45,
+      y: 150,
+      width: 184,
+      height: 272,
+      rotate: 0,
+      flipH: false,
+      flipV: false,
+    },
   ];
 
   useEffect(() => {
@@ -124,7 +196,8 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
   }, [step, myPhoto, urPhoto]);
 
   const handleDownload = () => {
-    const imageToDownload = step === 2 ? mergedImage : mergedImages[currentPage];
+    const imageToDownload =
+      step === 2 ? mergedImage : mergedImages[currentPage];
     if (!imageToDownload) return;
     const link = document.createElement('a');
     link.href = imageToDownload;
@@ -155,10 +228,10 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
             {step === 2
               ? '그때의 모습'
               : step === 3
-              ? '안녕, i'
-              : step === 4
-              ? '나의 일상'
-              : ''}
+                ? '안녕, i'
+                : step === 4
+                  ? '나의 일상'
+                  : ''}
           </Title>
         </ModalHeader>
 
@@ -179,15 +252,7 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
           )}
         </Content>
 
-        <ButtonWrapper>
-          {step === 2 ? (
-            <StyledLink href={myPhoto} target="_blank" rel="noopener noreferrer">
-              다운로드 받기
-            </StyledLink>
-          ) : (
-            <DownloadButton onClick={handleDownload}>다운로드 받기</DownloadButton>
-          )}
-        </ButtonWrapper>
+        <DownloadButton onClick={handleDownload}>다운로드 받기</DownloadButton>
       </ModalBox>
     </Overlay>
   );
@@ -199,8 +264,8 @@ const Overlay = styled.div`
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   background: rgba(0, 0, 0, 0.5);
   z-index: 1000;
   display: flex;
@@ -209,13 +274,11 @@ const Overlay = styled.div`
 `;
 
 const ModalBox = styled.div`
-  position: relative;
   display: flex;
   flex-direction: column;
   background: white;
   width: 90%;
   height: 95%;
-  max-height: 680px;
   border-radius: 20px;
   text-align: center;
   animation: fadeIn 0.4s ease;
@@ -262,21 +325,14 @@ const Content = styled.div`
   align-items: center;
 `;
 
-const ButtonWrapper = styled.div`
-  position: relative;
-  width: 100%;
-  height: 100%; // 전체 높이 채우기
-  display: flex;
-  justify-content: center;
-  align-items: center; // 중앙 정렬 핵심
-`;
-
 const DownloadButton = styled.button`
+  margin-bottom: 20px;
   background-color: #efefef;
   color: #858784;
   border: none;
   width: 80vw;
   height: 5.9vh;
+  // padding: 15px 90px;
   border-radius: 10px;
   cursor: pointer;
   font-family: Freesentation;
@@ -285,25 +341,9 @@ const DownloadButton = styled.button`
   box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.25);
 `;
 
-const StyledLink = styled.a`
-  background-color: #efefef;
-  color: #858784;
-  text-decoration: none;
-  font-family: Freesentation;
-  font-size: 20px;
-  font-weight: 600;
-  width: 80vw;
-  height: 5.9vh;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.25);
-`;
-
-
 const MergedImage = styled.img`
   max-width: 100%;
+  // height: auto;
 `;
 
 const StyledSlider = styled(Slider)`
@@ -317,21 +357,24 @@ const StyledSlider = styled(Slider)`
   }
   .slick-dots {
     position: relative;
+    // margin-top: 20px; /* 슬라이드와의 간격 추가 */
     display: flex !important;
     justify-content: center;
+    gap: 0px; /* dot 간격 조절 */
     padding-bottom: 10px;
   }
   .slick-dots li button:before {
     font-size: 8px;
-    color: #c4c4c4;
+    color: #c4c4c4; /* dot 색상 */
     opacity: 1;
   }
   .slick-dots li.slick-active button:before {
-    color: #858784;
+    color: #858784; /* 활성화된 dot 색상 */
   }
 `;
 
 const Slide = styled.div`
+  width: 100vw;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -343,6 +386,11 @@ const DotWrapper = styled.ul`
   gap: 6px;
   list-style: none;
   padding: 10px 0;
+  overflow: hidden;
+  width: 80vw;
+  max-width: 120px; /* 최대 5개 도트 기준 */
+  margin: 0 auto;
+  transition: transform 0.3s ease;
 `;
 
 const Dot = styled.div`
