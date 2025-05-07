@@ -1,4 +1,3 @@
-// Modal.jsx or Modal.tsx
 import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import Slider from 'react-slick';
@@ -182,7 +181,7 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
   useEffect(() => {
     if (step === 2 && myPhoto) {
       mergeImages(myPhoto, photoframe);
-    } else if (step === 4 && urPhoto?.length > 0) {
+    } else if (step === 3 && urPhoto?.length > 0) {
       const prepare = async () => {
         const list = await Promise.all(
           urPhoto.map((photo, i) =>
@@ -227,9 +226,9 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
           <Title>
             {step === 2
               ? '그때의 모습'
-              : step === 3
+              : step === 4
                 ? '안녕, i'
-                : step === 4
+                : step === 3
                   ? '나의 일상'
                   : ''}
           </Title>
@@ -237,8 +236,8 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
 
         <Content>
           <canvas ref={canvasRef} style={{ display: 'none' }} />
-          {step === 3 && <p>나의일기 페이지</p>}
-          {step === 4 && mergedImages.length > 0 && (
+          {step === 4 && <p>나의일기 페이지</p>}
+          {step === 3 && mergedImages.length > 0 && (
             <StyledSlider {...sliderSettings}>
               {mergedImages.map((img, i) => (
                 <Slide key={i}>
@@ -385,11 +384,11 @@ const DotWrapper = styled.ul`
   justify-content: center;
   gap: 6px;
   list-style: none;
-  padding: 10px 0;
+  padding: 0px 0;
   overflow: hidden;
   width: 80vw;
-  max-width: 120px; /* 최대 5개 도트 기준 */
-  margin: 0 auto;
+  max-width: 160px; /* 최대 5개 도트 기준 */
+  margin: auto;
   transition: transform 0.3s ease;
 `;
 

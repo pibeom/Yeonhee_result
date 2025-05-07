@@ -36,14 +36,14 @@ const OutroPage = ({ name, urPhoto, myPhoto }) => {
         <SliderWrapper>
           <Slider {...settings}>
             <Slide>
-              <OutroPagenation name={name} />
+              <OutroPagenation name={name} step={1} />
             </Slide>
             <Slide>
-              <OutroPagenation name={name} step={1} onOpenModal={openModal} />
+              <OutroPagenation name={name} step={2} onOpenModal={openModal} />
             </Slide>
             {/* <Slide>
               <OutroPagenation name={name} step={2} onOpenModal={openModal} />
-            </Slide>
+            </Slide> */}
             <Slide>
               <OutroPagenation
                 name={name}
@@ -52,7 +52,7 @@ const OutroPage = ({ name, urPhoto, myPhoto }) => {
                 urPhoto={urPhoto}
                 myphoto={myPhoto}
               />
-            </Slide> */}
+            </Slide>
           </Slider>
         </SliderWrapper>
         <Footer>

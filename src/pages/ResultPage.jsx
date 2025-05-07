@@ -77,10 +77,9 @@ const ResultPage = () => {
         console.log('✅temp:', temp);
         const photoUrls = Array.from(
           { length: 9 },
-          (_, i) =>
-            `http://211.110.44.104:8500/jpg/${idx_user}_${temp}_20A_${i + 1}.jpg`,
+          (_, i) => `/jpg/${idx_user}_${temp}_20A_${i + 1}.jpg`,
         );
-        // console.log('✅ 생성된 이미지 URL들:', photoUrls);
+        console.log('✅ 생성된 이미지 URL들:', photoUrls);
         // console.log('✅✅✅ 생성된 별:', starScore);
         // console.log('✅✅✅ 버디유형점수:', scores);
         console.log('✅ tempRaw:', tempRaw);
