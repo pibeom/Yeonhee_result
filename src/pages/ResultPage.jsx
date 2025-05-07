@@ -57,7 +57,7 @@ const ResultPage = () => {
         const val6 = await res6.text();
         const starScore = val6.split(',').map((num) => parseInt(num));
         setStarScore(starScore);
-        
+
         const res7 = await fetch(`/WWW/CHECK17a.cfm?idx_user=${idx_user}`);
         const val7 = await res7.text();
         const raderGrapeScore = val7.split(',').map((num) => parseInt(num));
@@ -68,7 +68,7 @@ const ResultPage = () => {
         const dualScore = val8.split(',').map((num) => parseInt(num));
         setdualScore(dualScore);
 
-        const response = await fetch(`/www/checkFile.cfm?idx_user=${idx_user}`);
+        const response = await fetch(`/WWW/checkFile.cfm?idx_user=${idx_user}`);
         const tempRaw = await response.text();
         const temp = tempRaw.trim();
 
@@ -83,8 +83,8 @@ const ResultPage = () => {
         // console.log('✅ 생성된 이미지 URL들:', photoUrls);
         // console.log('✅✅✅ 생성된 별:', starScore);
         // console.log('✅✅✅ 버디유형점수:', scores);
-        console.log("✅ tempRaw:", tempRaw);
-console.log("✅ 최종 myPhoto:", myPhoto);
+        console.log('✅ tempRaw:', tempRaw);
+        console.log('✅ 최종 myPhoto:', myPhoto);
         console.log('✅✅✅ 손바두 idx:', idx_user);
 
         seturPhoto(photoUrls);
