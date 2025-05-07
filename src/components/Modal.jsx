@@ -198,10 +198,21 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
     const imageToDownload =
       step === 2 ? mergedImage : mergedImages[currentPage];
     if (!imageToDownload) return;
-    const link = document.createElement('a');
-    link.href = imageToDownload;
-    link.download = `photo-${currentPage + 1}.png`;
-    link.click();
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+    if (isIOS) {
+      alert('이미지를 길게 눌러 저장하세요 📱');
+      const newWindow = window.open();
+      newWindow.document.write(
+        `<img src="${imageToDownload}" style="width:100%;" />`,
+      );
+    } else {
+      const link = document.createElement('a');
+      link.href = imageToDownload;
+      link.download = `photo-${currentPage + 1}.png`;
+      link.click();
+    }
   };
 
   const sliderSettings = {
@@ -277,7 +288,7 @@ const ModalBox = styled.div`
   flex-direction: column;
   background: white;
   width: 90%;
-  height: 95%;
+  height: 80%;
   border-radius: 20px;
   text-align: center;
   animation: fadeIn 0.4s ease;
@@ -356,7 +367,7 @@ const StyledSlider = styled(Slider)`
   }
   .slick-dots {
     position: relative;
-    // margin-top: 20px; /* 슬라이드와의 간격 추가 */
+    margin-top: -25px; /* 슬라이드와의 간격 추가 */
     display: flex !important;
     justify-content: center;
     gap: 0px; /* dot 간격 조절 */
