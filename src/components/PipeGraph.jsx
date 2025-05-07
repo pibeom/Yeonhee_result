@@ -238,7 +238,7 @@ const OuterCircleGlow = styled.div`
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  outline: 3px solid rgba(255, 255, 255, 0.8);
+  border: 3px solid rgba(255, 255, 255, 0.8);
   box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
   pointer-events: none;
   z-index: 1;
