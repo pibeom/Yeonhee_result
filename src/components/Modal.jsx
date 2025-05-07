@@ -288,7 +288,7 @@ const ModalBox = styled.div`
   flex-direction: column;
   background: white;
   width: 90%;
-  height: 80%;
+  height: 83%;
   border-radius: 20px;
   text-align: center;
   animation: fadeIn 0.4s ease;
@@ -336,7 +336,7 @@ const Content = styled.div`
 `;
 
 const DownloadButton = styled.button`
-  margin-bottom: 20px;
+  margin: 20px 0px;
   background-color: #efefef;
   color: #858784;
   border: none;
@@ -352,13 +352,15 @@ const DownloadButton = styled.button`
 `;
 
 const MergedImage = styled.img`
-  max-width: 100%;
+  margin: 10px auto;
+  max-width: 81%;
   // height: auto;
 `;
 
 const StyledSlider = styled(Slider)`
   width: 100vw;
-  height: 470px;
+  height: 100%;
+
   .slick-slide {
     width: 90vw;
     display: flex;
