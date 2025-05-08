@@ -68,7 +68,7 @@ const ResultPage = () => {
         const dualScore = val8.split(',').map((num) => parseInt(num));
         setdualScore(dualScore);
 
-        const response = await fetch(`/WWW/checkFile.cfm?idx_user=${idx_user}`);
+        const response = await fetch(`/WWW/checkFile.cfm?idx_user=${564}`);
         const tempRaw = await response.text();
         const temp = tempRaw.trim();
 
@@ -77,7 +77,7 @@ const ResultPage = () => {
         console.log('✅temp:', temp);
         const photoUrls = Array.from(
           { length: 9 },
-          (_, i) => `/jpg/${idx_user}_${temp}_20A_${i + 1}.jpg`,
+          (_, i) => `/jpg/${564}_${temp}_20A_${i + 1}.jpg`,
         );
         console.log('✅ 생성된 이미지 URL들:', photoUrls);
         // console.log('✅✅✅ 생성된 별:', starScore);

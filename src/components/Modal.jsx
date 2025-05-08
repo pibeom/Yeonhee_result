@@ -288,7 +288,7 @@ const ModalBox = styled.div`
   flex-direction: column;
   background: white;
   width: 90%;
-  height: 85%;
+  height: 84vh;
   border-radius: 20px;
   text-align: center;
   animation: fadeIn 0.4s ease;
@@ -341,7 +341,7 @@ const DownloadButton = styled.button`
   color: #858784;
   border: none;
   width: 80vw;
-  height: 5.9vh;
+  height: 48px;
   // padding: 15px 90px;
   border-radius: 10px;
   cursor: pointer;
