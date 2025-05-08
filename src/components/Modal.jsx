@@ -289,6 +289,7 @@ const ModalBox = styled.div`
   background: white;
   width: 90%;
   height: 84vh;
+  max-height: 560px;
   border-radius: 20px;
   text-align: center;
   animation: fadeIn 0.4s ease;
