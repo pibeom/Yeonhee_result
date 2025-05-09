@@ -20,12 +20,14 @@ import ScorePager from '../components/ScorePager.jsx';
 
 const ThirdPage = ({ name, raderGrapeScore, dualScore }) => {
   const RadarGraphRef = useRef(null);
+  const ClickfingerRef = useRef(null);
   const ScorePagerRef = useRef(null);
   const checkIconRef = useRef(null);
 
   const inView1 = useInView(RadarGraphRef, { once: true, amount: 0.7 });
-  const inView2 = useInView(ScorePagerRef, { once: true, amount: 1 });
-  const inView3 = useInView(checkIconRef, { once: true, amount: 1 });
+  const inView2 = useInView(ClickfingerRef, { once: true, amount: 1 });
+  const inView3 = useInView(ScorePagerRef, { once: true, amount: 1 });
+  const inView4 = useInView(checkIconRef, { once: true, amount: 1 });
 
   const scoreList = [
     {
@@ -81,7 +83,18 @@ const ThirdPage = ({ name, raderGrapeScore, dualScore }) => {
           buttonText="다른 성인아이 유형이 궁금하다면!"
           cards={[card1, card2, card3, card4, card5, card6, card7, card8]}
         />
-        <Clickfinger src={clickfinger} alt="집이미지" />
+        <motion.div
+          ref={ClickfingerRef}
+          initial={{ opacity: 0 }}
+          animate={inView2 ? { opacity: [0, 1, 0, 1] } : {}}
+          transition={{
+            duration: 3, // 전체 길이 늘림
+            times: [0, 0.3, 0.6, 1], // 각 keyframe 타이밍
+            ease: 'easeInOut',
+          }}
+        >
+          <Clickfinger src={clickfinger} alt="집이미지" />
+        </motion.div>
         <Spacer />
         <Title> 신념 </Title>
         <SubDesc>
@@ -95,22 +108,22 @@ const ThirdPage = ({ name, raderGrapeScore, dualScore }) => {
         </SubDesc>
         <Spacer />
         <ScorePager
-          inView={inView2}
+          inView={inView3}
           ref={ScorePagerRef}
           as={motion.div}
           initial={{ opacity: 0, y: 0 }}
-          animate={inView2 ? { opacity: 1, y: 0 } : {}}
+          animate={inView3 ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
           scores={scoreList}
         />
         <Spacer />
         <Footter>
           <CheckIcon
-            inView={inView3}
+            inView={inView4}
             ref={checkIconRef}
             as={motion.div}
             initial={{ opacity: 0, y: 20 }}
-            animate={inView3 ? { opacity: 1, y: 0 } : {}}
+            animate={inView4 ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 1, duration: 0.8 }}
             circleColor="none"
             strokeColor="#97B6D3"
