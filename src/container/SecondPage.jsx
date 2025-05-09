@@ -8,7 +8,7 @@ import backgroundImage from '../assets/images/background.png';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 
-import card1 from '../assets/images/card-세상만끽.png';
+import card1 from '../assets/images/card-세상만끽.svg';
 import card2 from '../assets/images/card-천방지축.png';
 import card3 from '../assets/images/card-사랑듬뿍.png';
 import card4 from '../assets/images/card-탐험대장.png';
