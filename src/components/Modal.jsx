@@ -288,7 +288,7 @@ const ModalBox = styled.div`
   flex-direction: column;
   background: white;
   width: 90%;
-  height: 84vh;
+  height: 510px;
   max-height: 560px;
   border-radius: 20px;
   text-align: center;
