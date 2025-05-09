@@ -8,14 +8,14 @@ import clickfinger from '../assets/images/clickfinger.png';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 
-import card1 from '../assets/images/card-완벽주의자.png';
-import card2 from '../assets/images/card-부캐부자.png';
-import card3 from '../assets/images/card-카멜레온.png';
-import card4 from '../assets/images/card-리액션천재.png';
-import card5 from '../assets/images/card-실용주의자.png';
-import card6 from '../assets/images/card-은둔시인.png';
-import card7 from '../assets/images/card-명품조력자.png';
-import card8 from '../assets/images/card-프로헌신러.png';
+import card1 from '../assets/images/card-완벽주의자.svg';
+import card2 from '../assets/images/card-부캐부자.svg';
+import card3 from '../assets/images/card-카멜레온.svg';
+import card4 from '../assets/images/card-리액션천재.svg';
+import card5 from '../assets/images/card-실용주의자.svg';
+import card6 from '../assets/images/card-은둔시인.svg';
+import card7 from '../assets/images/card-명품조력자.svg';
+import card8 from '../assets/images/card-프로헌신러.svg';
 import ScorePager from '../components/ScorePager.jsx';
 
 const ThirdPage = ({ name, raderGrapeScore, dualScore }) => {
