@@ -9,13 +9,13 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 
 import card1 from '../assets/images/card-세상만끽.svg';
-import card2 from '../assets/images/card-천방지축.png';
-import card3 from '../assets/images/card-사랑듬뿍.png';
-import card4 from '../assets/images/card-탐험대장.png';
-import card5 from '../assets/images/card-감정만땅.png';
-import card6 from '../assets/images/card-안전제일.png';
-import card7 from '../assets/images/card-지구평화.png';
-import card8 from '../assets/images/card-어른아이.png';
+import card2 from '../assets/images/card-천방지축.svg';
+import card3 from '../assets/images/card-사랑듬뿍.svg';
+import card4 from '../assets/images/card-탐험대장.svg';
+import card5 from '../assets/images/card-감정만땅.svg';
+import card6 from '../assets/images/card-안전제일.svg';
+import card7 from '../assets/images/card-지구평화.svg';
+import card8 from '../assets/images/card-어른아이.svg';
 
 const SecondPage = ({ name, budyScore, pipeGraphScore, starScore }) => {
   const checkIconRef1 = useRef(null);
