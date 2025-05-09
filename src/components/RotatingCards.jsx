@@ -2,15 +2,15 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 
-import pcard01 from '../assets/images/pcard01.png';
-import pcard02 from '../assets/images/pcard02.png';
-import pcard03 from '../assets/images/pcard03.png';
-import pcard04 from '../assets/images/pcard04.png';
-import pcard05 from '../assets/images/pcard05.png';
-import pcard06 from '../assets/images/pcard06.png';
-import pcard07 from '../assets/images/pcard07.png';
-import pcard08 from '../assets/images/pcard08.png';
-import pcard09 from '../assets/images/pcard09.png';
+import pcard01 from '../assets/images/pcard01.svg';
+import pcard02 from '../assets/images/pcard02.svg';
+import pcard03 from '../assets/images/pcard03.svg';
+import pcard04 from '../assets/images/pcard04.svg';
+import pcard05 from '../assets/images/pcard05.svg';
+import pcard06 from '../assets/images/pcard06.svg';
+import pcard07 from '../assets/images/pcard07.svg';
+import pcard08 from '../assets/images/pcard08.svg';
+import pcard09 from '../assets/images/pcard09.svg';
 
 const CARD_COUNT = 9;
 const CARD_WIDTH = 149.18;
