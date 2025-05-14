@@ -128,8 +128,7 @@ const PipeGraph = forwardRef(
               </ItemC>
               <ItemD>
                 <strong>D</strong> 구체적인 기억으로 남아 쉽게 떠올릴 수 있는
-                감각경험을
-                <br /> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;의미합니다.
+                감각경험을 의미합니다.
               </ItemD>
             </ChartList>
           </div>
@@ -187,7 +186,8 @@ const ChartList = styled.div`
 `;
 
 const ItemA = styled.div`
-  font-size: 16px;
+  font-size: 17px;
+  font-weight: 200;
   color: #fffb83;
   margin-bottom: 12px;
   line-height: 1.6;
