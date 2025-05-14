@@ -295,12 +295,13 @@ const Square = styled.div`
 
 const Label = styled.span`
   margin-top: 8px;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   color: ${({ active }) => (active ? '#efefef' : '#4B6394')};
   transition: color 0.3s ease;
   text-align: center;
-  word-break: keep-all; /* ✅ 단어 단위 줄바꿈 */
+  white-space: nowrap;
+  // word-break: keep-all; /* ✅ 단어 단위 줄바꿈 */
   line-height: 1.3;
 `;
 
