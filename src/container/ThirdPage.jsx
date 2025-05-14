@@ -88,7 +88,7 @@ const ThirdPage = ({ name, raderGrapeScore, dualScore }) => {
           initial={{ opacity: 0 }}
           animate={inView2 ? { opacity: [0, 1, 0, 1] } : {}}
           transition={{
-            duration: 3, // 전체 길이 늘림
+            duration: 3,
             times: [0, 0.3, 0.6, 1], // 각 keyframe 타이밍
             ease: 'easeInOut',
           }}
@@ -219,7 +219,7 @@ const Title = styled.h2`
 `;
 
 const Spacer = styled.div`
-  height: 300px; /* 원하는 만큼 조절 가능 */
+  height: 300px;
 `;
 
 const Footter = styled.div`
@@ -234,12 +234,12 @@ const Footter = styled.div`
 `;
 
 const Clickfinger = styled.img`
-  position: absolute; /* 💡 절대 위치 */
-  top: 1655px; /* 버튼 아래로 얼마나 겹칠지 조정 */
+  position: absolute;
+  top: 1655px;
   left: 50%;
   transform: translateX(-50%);
-  width: 42.04px; /* 크기 조절 가능 */
-  z-index: 0; /* 버튼보다 위로 오게 */
+  width: 42.04px;
+  z-index: 0;
 `;
 
 export default ThirdPage;

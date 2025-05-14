@@ -24,6 +24,7 @@ const ResultPage = () => {
   const [raderGrapeScore, setraderGrapeScore] = useState([]);
   const [dualScore, setdualScore] = useState([]);
   const [myPhoto, setmyPhoto] = useState([]);
+  const [hiIPhoto, sethiIPhoto] = useState([]);
   const [photoUrls, seturPhoto] = useState([]);
 
   useEffect(() => {
@@ -74,6 +75,8 @@ const ResultPage = () => {
 
         const myPhoto = `/jpg/${idx_user}_${temp}_6A.jpg`;
         setmyPhoto(myPhoto);
+        const hiIPhoto = `/jpg/${idx_user}_${temp}_28B_1.jpg`;
+        sethiIPhoto(hiIPhoto);
         console.log('✅temp:', temp);
         const photoUrls = Array.from(
           { length: 9 },
@@ -84,6 +87,7 @@ const ResultPage = () => {
         // console.log('✅✅✅ 버디유형점수:', scores);
         console.log('✅ tempRaw:', tempRaw);
         console.log('✅ 최종 myPhoto:', myPhoto);
+        console.log('✅ hiIPhoto:', hiIPhoto);
         console.log('✅✅✅ 유저 idx:', idx_user);
 
         seturPhoto(photoUrls);
@@ -158,7 +162,12 @@ const ResultPage = () => {
         dualScore={dualScore}
         raderGrapeScore={raderGrapeScore}
       />
-      <OutroPage name={name} urPhoto={photoUrls} myPhoto={myPhoto} />
+      <OutroPage
+        name={name}
+        urPhoto={photoUrls}
+        myPhoto={myPhoto}
+        hiIPhoto={hiIPhoto}
+      />
     </Container>
   );
 };

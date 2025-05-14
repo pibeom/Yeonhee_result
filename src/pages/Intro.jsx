@@ -31,7 +31,7 @@ const Intro = () => {
         typeof date === 'string' ? date : date.toISOString().split('T')[0]; // YYYY-MM-DD 포맷
 
       const response = await fetch(
-        `/WWW/checkAddress.cfm?address=${address}&name=${name}&dates=${formattedDate}`,
+        `/WWW/checkAddress.cfm?address=${encodeURIComponent(address)}&name=${encodeURIComponent(name)}&dates=${encodeURIComponent(formattedDate)}`,
       );
 
       if (!response.ok) {

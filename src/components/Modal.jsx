@@ -18,7 +18,7 @@ import dailyframe09 from '../assets/images/dailyframe09.png';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
-const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
+const Modal = ({ step, onClose, myPhoto, urPhoto, hiIPhoto }) => {
   const canvasRef = useRef(null);
   const [mergedImage, setMergedImage] = useState(null);
   const [mergedImages, setMergedImages] = useState([]);
@@ -181,7 +181,7 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
   useEffect(() => {
     if (step === 2 && myPhoto) {
       mergeImages(myPhoto, photoframe);
-    } else if (step === 3 && urPhoto?.length > 0) {
+    } else if (step === 4 && urPhoto?.length > 0) {
       const prepare = async () => {
         const list = await Promise.all(
           urPhoto.map((photo, i) =>
@@ -194,9 +194,14 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
     }
   }, [step, myPhoto, urPhoto]);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const imageToDownload =
-      step === 2 ? mergedImage : mergedImages[currentPage];
+      step === 2
+        ? mergedImage
+        : step === 3
+          ? `http://211.110.44.104:8500${hiIPhoto}`
+          : mergedImages[currentPage];
+
     if (!imageToDownload) return;
 
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -210,7 +215,8 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
     } else {
       const link = document.createElement('a');
       link.href = imageToDownload;
-      link.download = `photo-${currentPage + 1}.png`;
+      link.download =
+        step === 3 ? 'hiIPhoto.png' : `photo-${currentPage + 1}.png`;
       link.click();
     }
   };
@@ -227,6 +233,7 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
     customPaging: (i) => <Dot isActive={i === currentPage} />,
   };
   console.log('myPhoto:', myPhoto);
+  // const BASE_URL = 'http://211.110.44.104:8500';
   return (
     <Overlay>
       <ModalBox>
@@ -237,9 +244,9 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
           <Title>
             {step === 2
               ? '그때의 모습'
-              : step === 4
+              : step === 3
                 ? '안녕, i'
-                : step === 3
+                : step === 4
                   ? '나의 일상'
                   : ''}
           </Title>
@@ -247,8 +254,14 @@ const Modal = ({ step, onClose, myPhoto, urPhoto }) => {
 
         <Content>
           <canvas ref={canvasRef} style={{ display: 'none' }} />
-          {step === 4 && <p>나의일기 페이지</p>}
-          {step === 3 && mergedImages.length > 0 && (
+          {step === 3 && hiIPhoto && (
+            <img
+              src={`http://211.110.44.104:8500${hiIPhoto}`}
+              alt="나의일기 이미지"
+              style={{ width: '100%', maxWidth: 600 }}
+            />
+          )}
+          {step === 4 && mergedImages.length > 0 && (
             <StyledSlider {...sliderSettings}>
               {mergedImages.map((img, i) => (
                 <Slide key={i}>

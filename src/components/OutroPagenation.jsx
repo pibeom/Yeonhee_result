@@ -4,18 +4,25 @@ import RotatingCards from '../components/RotatingCards';
 import outrobackimg from '../assets/images/outrobackimg.png';
 import intersect from '../assets/images/intersect.png';
 import intersectc from '../assets/images/intersectc.png';
-// import intersectd from '../assets/images/intersectd.png';
+import intersectd from '../assets/images/intersectd.png';
 import photolog from '../assets/images/photolog.png';
 import budyroom from '../assets/images/budyroom.png';
 import highlight from '../assets/images/highlight.png';
-// import highlightb from '../assets/images/highlightb.png';
-// import budydiary from '../assets/images/budydiary.png';
+import highlightb from '../assets/images/highlightb.png';
+import budydiary from '../assets/images/budydiary.png';
 import ArrowSvg from '../components/ArrowSvg.jsx';
 
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
-const OutroPagenation = ({ name, step, onOpenModal, urPhoto, myPhoto }) => {
+const OutroPagenation = ({
+  name,
+  step,
+  onOpenModal,
+  urPhoto,
+  myPhoto,
+  hiIPhoto,
+}) => {
   console.log('urPhoto in pagenation:', urPhoto);
   console.log('myPhoto in pagenation:', myPhoto);
   return (
@@ -32,7 +39,7 @@ const OutroPagenation = ({ name, step, onOpenModal, urPhoto, myPhoto }) => {
 
       {/* 페이지별 내용 */}
       <PageContent>
-        {step === 1 && (
+        {step === undefined && (
           <PageWraper>
             <MainDesc>{name} 님이 답변한 기록을 모두 확인 했어요!</MainDesc>
             <Outrobackimg src={outrobackimg} alt="물결배경1" />
@@ -44,7 +51,7 @@ const OutroPagenation = ({ name, step, onOpenModal, urPhoto, myPhoto }) => {
             </ArrowWraper>
           </PageWraper>
         )}
-        {step === 2 && (
+        {step === 1 && (
           <PageWraper>
             <Intersect src={intersect} alt="물결배경2" />
             <Highlight src={highlight} alt="강조표시 이미지" />
@@ -54,18 +61,18 @@ const OutroPagenation = ({ name, step, onOpenModal, urPhoto, myPhoto }) => {
 혹시 발견하셨나요? `}</SubDescB>
           </PageWraper>
         )}
-        {/* {step === 2 && (
+        {step === 2 && (
           <PageWraper>
-            <Intersectc src={intersectd} alt="물결배경3" />
+            <Intersectc src={intersectc} alt="물결배경3" />
             <Highlightb src={highlightb} alt="강조표시 이미지" />
             <Budydiary src={budydiary} alt="버디일기장 그래픽" />
             <SubDescC>{`이번에는 버디와 나눈 교환일기 
                         내용을 확인해 볼까요?`}</SubDescC>
           </PageWraper>
-        )} */}
+        )}
         {step === 3 && (
           <PageWraper>
-            <Intersectd src={intersectc} alt="물결배경4" />
+            <Intersectd src={intersectd} alt="물결배경4" />
             <RotatingCards />
             <SubDescD>{`쳇바퀴를 돌듯 지겨운 일상에 
 억지로 몸을 맞추어 살아가고 있지는 않나요?`}</SubDescD>
@@ -73,10 +80,14 @@ const OutroPagenation = ({ name, step, onOpenModal, urPhoto, myPhoto }) => {
         )}
       </PageContent>
 
-      {/* 모달 버튼: 2번째와 3번째 페이지에만 표시 */}
-      {(step === 2 || step === 3) && (
-        <ModalButton onClick={onOpenModal} urPhoto={urPhoto} myPhoto={myPhoto}>
-          나의 모습 확인하기{' '}
+      {(step === 1 || step === 2 || step === 3) && (
+        <ModalButton
+          onClick={onOpenModal}
+          urPhoto={urPhoto}
+          myPhoto={myPhoto}
+          hiIPhoto={hiIPhoto}
+        >
+          {step === 2 ? '일기 내용 확인하기' : '나의 모습 확인하기'}
         </ModalButton>
       )}
     </Container>
@@ -207,17 +218,17 @@ const SubDescB = styled.h2`
   line-height: 1.6;
 `;
 
-// const SubDescC = styled.h2`
-//   position: absolute;
-//   top: 320px;
-//   font-family: Freesentation;
-//   font-weight: 400;
-//   font-size: 19px;
-//   color: #efefef;
-//   margin-bottom: 10px;
-//   white-space: pre-line;
-//   line-height: 1.6;
-// `;
+const SubDescC = styled.h2`
+  position: absolute;
+  top: 320px;
+  font-family: Freesentation;
+  font-weight: 400;
+  font-size: 19px;
+  color: #efefef;
+  margin-bottom: 10px;
+  white-space: pre-line;
+  line-height: 1.6;
+`;
 
 const SubDescD = styled.h2`
   position: absolute;
@@ -241,11 +252,11 @@ const Intersect = styled.img`
   width: 390px;
   height: 500px;
 `;
-// const Intersectc = styled.img`
-//   margin-top: 0px;
-//   width: 390px;
-//   height: 500px;
-// `;
+const Intersectc = styled.img`
+  margin-top: 0px;
+  width: 390px;
+  height: 500px;
+`;
 
 const Intersectd = styled.img`
   margin-top: 0px;
@@ -269,13 +280,13 @@ const Budyroom = styled.img`
   width: 288px;
   height: 312px;
 `;
-// const Budydiary = styled.img`
-//   position: absolute;
-//   top: 68px;
-//   left: 105px;
-//   width: 186px;
-//   height: 123px;
-// `;
+const Budydiary = styled.img`
+  position: absolute;
+  top: 68px;
+  left: 105px;
+  width: 186px;
+  height: 123px;
+`;
 
 const Highlight = styled.img`
   position: absolute;
@@ -299,27 +310,27 @@ const Highlight = styled.img`
   }
 `;
 
-// const Highlightb = styled.img`
-//   position: absolute;
-//   top: 25px;
-//   left: 160px;
-//   max-width: 100%;
-//   max-height: 100%;
+const Highlightb = styled.img`
+  position: absolute;
+  top: 25px;
+  left: 160px;
+  max-width: 100%;
+  max-height: 100%;
 
-//   animation: blinking 1.5s infinite;
+  animation: blinking 1.5s infinite;
 
-//   @keyframes blinking {
-//     0% {
-//       opacity: 1;
-//     }
-//     50% {
-//       opacity: 0;
-//     }
-//     100% {
-//       opacity: 1;
-//     }
-//   }
-// `;
+  @keyframes blinking {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+`;
 
 const ArrowWraper = styled.div`
   position: absolute;

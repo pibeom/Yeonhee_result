@@ -9,7 +9,7 @@ import { motion, useInView } from 'framer-motion';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
-const OutroPage = ({ name, urPhoto, myPhoto }) => {
+const OutroPage = ({ name, urPhoto, myPhoto, hiIPhoto }) => {
   const [step, setStep] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -30,20 +30,21 @@ const OutroPage = ({ name, urPhoto, myPhoto }) => {
 
   console.log('urPhoto in OutroPage:', urPhoto);
   console.log('myPhoto in OutroPage:', myPhoto);
+  console.log('hiIPhoto in OutroPage:', hiIPhoto);
   return (
     <Container>
       <OutroSection>
         <SliderWrapper>
           <Slider {...settings}>
             <Slide>
-              <OutroPagenation name={name} step={1} />
+              <OutroPagenation name={name} />
+            </Slide>
+            <Slide>
+              <OutroPagenation name={name} step={1} onOpenModal={openModal} />
             </Slide>
             <Slide>
               <OutroPagenation name={name} step={2} onOpenModal={openModal} />
             </Slide>
-            {/* <Slide>
-              <OutroPagenation name={name} step={2} onOpenModal={openModal} />
-            </Slide> */}
             <Slide>
               <OutroPagenation
                 name={name}
@@ -51,6 +52,7 @@ const OutroPage = ({ name, urPhoto, myPhoto }) => {
                 onOpenModal={openModal}
                 urPhoto={urPhoto}
                 myphoto={myPhoto}
+                hiIPhoto={hiIPhoto}
               />
             </Slide>
           </Slider>
@@ -79,6 +81,7 @@ const OutroPage = ({ name, urPhoto, myPhoto }) => {
           onClose={closeModal}
           urPhoto={urPhoto}
           myPhoto={myPhoto}
+          hiIPhoto={hiIPhoto}
         />
       )}
     </Container>
