@@ -81,7 +81,7 @@ const Description = styled.p`
   line-height: 1.4;
   color: #efefef;
   margin: 50px 0 20px 0;
-  padding: 0 5px;
+  padding: 0 10px;
   line-height: 27px;
 `;
 
@@ -98,6 +98,6 @@ const Interpretation = styled.p`
   font-weight: 400;
   line-height: 1.4;
   color: #efefef;
-  padding: 0 5px;
+  padding: 0 10px;
   line-height: 27px;
 `;
