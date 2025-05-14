@@ -282,6 +282,7 @@ const MotionDescription = styled(motion.p)`
   left: 0%;
   padding: 0 5px;
   transform: translateX(-50%);
+  word-break: keep-all;
 `;
 
 export default CategoryProgressBar;

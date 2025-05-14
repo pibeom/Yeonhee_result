@@ -83,6 +83,7 @@ const Description = styled.p`
   margin: 50px 0 20px 0;
   padding: 0 10px;
   line-height: 27px;
+  word-break: keep-all;
 `;
 
 const ChartWrapper = styled.div`
@@ -100,4 +101,5 @@ const Interpretation = styled.p`
   color: #efefef;
   padding: 0 10px;
   line-height: 27px;
+  word-break: keep-all;
 `;

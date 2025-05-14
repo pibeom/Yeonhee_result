@@ -194,7 +194,8 @@ const ItemA = styled.div`
   text-align: left;
   max-width: 348px;
   margin: 0 auto 12px;
-  white-space: pre-line;
+  word-break: keep-all;
+  // white-space: pre-line;
   strong {
     display: inline-block;
     width: 15px;
