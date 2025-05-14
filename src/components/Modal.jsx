@@ -199,7 +199,7 @@ const Modal = ({ step, onClose, myPhoto, urPhoto, hiIPhoto }) => {
       step === 2
         ? mergedImage
         : step === 3
-          ? `http://211.110.44.104:8500${hiIPhoto}`
+          ? `${hiIPhoto}`
           : mergedImages[currentPage];
 
     if (!imageToDownload) return;
