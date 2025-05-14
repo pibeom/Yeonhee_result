@@ -91,9 +91,9 @@ const CardWrapper = styled.div`
 `;
 
 const CardImage = styled.img`
-  width: 100%;
-  max-width: 300px;
-  height: auto;
+  width: 300xp;
+  // max-width: 300px;
+  height: 480px;
   image-rendering: auto;
   backface-visibility: hidden;
   -webkit-transform: translateZ(0);
