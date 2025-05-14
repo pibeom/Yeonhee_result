@@ -86,12 +86,17 @@ const StyledSlider = styled(Slider)`
 
 const CardWrapper = styled.div`
   position: relative;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
 `;
 
 const CardImage = styled.img`
-  width: 300px;
-  transition: all 0.3s ease;
-  opacity: 1;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  image-rendering: auto;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
 `;
 
 const CloseButton = styled.button`
