@@ -60,7 +60,7 @@ const Card = styled.div`
   width: 95vw;
   max-width: 356px;
   color: #efefef;
-  height: 540px;
+  min-height: 550px;
   background-color: #8fadca;
   text-align: center;
 `;
