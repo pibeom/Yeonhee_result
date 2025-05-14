@@ -233,7 +233,7 @@ const Modal = ({ step, onClose, myPhoto, urPhoto, hiIPhoto }) => {
     customPaging: (i) => <Dot isActive={i === currentPage} />,
   };
   console.log('myPhoto:', myPhoto);
-  // const BASE_URL = 'http://211.110.44.104:8500';
+  const BASE_URL = 'http://211.110.44.104:8500';
   return (
     <Overlay>
       <ModalBox>
@@ -256,7 +256,7 @@ const Modal = ({ step, onClose, myPhoto, urPhoto, hiIPhoto }) => {
           <canvas ref={canvasRef} style={{ display: 'none' }} />
           {step === 3 && hiIPhoto && (
             <img
-              src={`http://211.110.44.104:8500${hiIPhoto}`}
+              src={`${BASE_URL}${hiIPhoto}`}
               alt="나의일기 이미지"
               style={{ width: '100%', maxWidth: 600 }}
             />
