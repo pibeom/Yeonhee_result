@@ -278,7 +278,7 @@ const MotionDescription = styled(motion.p)`
   line-height: 1.6;
   text-align: center;
   font-family: Freesentation;
-  white-space: pre-line;
+  // white-space: pre-line;
   position: absolute;
   left: 0%;
   padding: 0 10px;
