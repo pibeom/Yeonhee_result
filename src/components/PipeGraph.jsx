@@ -105,20 +105,20 @@ const PipeGraph = forwardRef(
                         fontSize: 17,
                         fill: '#efefef',
                         fontWeight: 500,
-                        filter: 'url(#shadow)',
+                        // filter: 'url(#shadow)',
                       },
                     },
                   }}
-                  defs={[
-                    {
-                      id: 'shadow',
-                      type: 'dropShadow',
-                      blur: 2,
-                      dx: 1,
-                      dy: 1,
-                      color: 'rgba(0,0,0,0.5)',
-                    },
-                  ]}
+                  // defs={[
+                  //   {
+                  //     id: 'shadow',
+                  //     type: 'dropShadow',
+                  //     blur: 2,
+                  //     dx: 1,
+                  //     dy: 1,
+                  //     color: 'rgba(0,0,0,0.5)',
+                  //   },
+                  // ]}
                   legends={[]}
                 />
               </ResponsiveWrapper>
