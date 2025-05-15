@@ -104,8 +104,8 @@ const CardImage = styled.img`
 
 const CloseButton = styled.button`
   position: absolute;
-  top: 40px;
-  right: 30px;
+  top: 25px;
+  right: 25px;
   border: none;
   cursor: pointer;
   background: transparent;
