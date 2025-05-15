@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Slider from 'react-slick';
 import styled from 'styled-components';
-// import CloseButton from '../assets/images/closebutton.png';
+import closeButtonImg from '../assets/images/closebutton.png';
 
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
@@ -28,10 +28,12 @@ const PaginationModal = ({ isOpen, onClose, cards = [] }) => {
   return (
     <ModalBackdrop>
       <SliderWrap>
+        <CloseButton onClick={onClose}>
+          <CloseButtonImg src={closeButtonImg} alt="클로즈이미지" />
+        </CloseButton>
         <StyledSlider {...settings}>
           {cards.map((img, idx) => (
             <CardWrapper key={idx}>
-              <CloseButton onClick={onClose}>✕</CloseButton>
               <CardImage
                 src={img}
                 alt={`card-${idx}`}
@@ -102,12 +104,14 @@ const CardImage = styled.img`
 
 const CloseButton = styled.button`
   position: absolute;
-  top: 13px;
-  right: 16px;
+  top: 40px;
+  right: 30px;
   border: none;
-  font-size: 20px;
   cursor: pointer;
   background: transparent;
-  color: transparent;
   z-index: 10;
+`;
+
+const CloseButtonImg = styled.img`
+  width: 26px;
 `;

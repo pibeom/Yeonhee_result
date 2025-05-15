@@ -10,7 +10,7 @@ import budyroom from '../assets/images/budyroom.png';
 import highlight from '../assets/images/highlight.png';
 import highlightb from '../assets/images/highlightb.png';
 import budydiary from '../assets/images/budydiary.png';
-import ArrowSvg from '../components/ArrowSvg.jsx';
+// import ArrowSvg from '../components/ArrowSvg.jsx';
 
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
@@ -46,9 +46,9 @@ const OutroPagenation = ({
             <Photolog src={photolog} alt="서류보는 여자사진" />
             <SubDescA>{`이제 화면을 오른쪽으로 넘겨 ${name} 님의 
             사진 기록을 확인해 볼까요?`}</SubDescA>
-            <ArrowWraper>
+            {/* <ArrowWraper>
               <ArrowSvg />
-            </ArrowWraper>
+            </ArrowWraper> */}
           </PageWraper>
         )}
         {step === 1 && (
@@ -197,7 +197,7 @@ const PageContent = styled.div`
 
 const SubDescA = styled.h2`
   position: absolute;
-  margin-top: 350px;
+  margin-top: 300px;
   font-family: Freesentation;
   font-weight: 400;
   font-size: 19px;
@@ -208,7 +208,7 @@ const SubDescA = styled.h2`
 
 const SubDescB = styled.h2`
   position: absolute;
-  top: 310px;
+  top: 269px;
   font-family: Freesentation;
   font-weight: 400;
   font-size: 19px;
@@ -220,7 +220,7 @@ const SubDescB = styled.h2`
 
 const SubDescC = styled.h2`
   position: absolute;
-  top: 320px;
+  top: 261px;
   font-family: Freesentation;
   font-weight: 400;
   font-size: 19px;
@@ -232,7 +232,7 @@ const SubDescC = styled.h2`
 
 const SubDescD = styled.h2`
   position: absolute;
-  top: 320px;
+  top: 266px;
   font-family: Freesentation;
   font-weight: 400;
   font-size: 19px;
@@ -332,25 +332,25 @@ const Highlightb = styled.img`
   }
 `;
 
-const ArrowWraper = styled.div`
-  position: absolute;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
+// const ArrowWraper = styled.div`
+//   position: absolute;
+//   bottom: 40px;
+//   left: 50%;
+//   transform: translateX(-50%);
 
-  svg {
-    width: 40px;
-    height: 40px;
-    opacity: 0.6;
-  }
+//   svg {
+//     width: 40px;
+//     height: 40px;
+//     opacity: 0.6;
+//   }
 
-  // @keyframes slideArrow {
-  //   0%,
-  //   100% {
-  //     transform: translateX(0);
-  //   }
-  //   50% {
-  //     transform: translateX(8px);
-  //   }
-  // }
-`;
+//   // @keyframes slideArrow {
+//   //   0%,
+//   //   100% {
+//   //     transform: translateX(0);
+//   //   }
+//   //   50% {
+//   //     transform: translateX(8px);
+//   //   }
+//   // }
+// `;

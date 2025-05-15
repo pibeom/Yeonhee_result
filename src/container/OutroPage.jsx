@@ -5,6 +5,7 @@ import image from '../assets/images/home.png';
 import OutroPagenation from '../components/OutroPagenation';
 import Modal from '../components/Modal.jsx';
 import { motion, useInView } from 'framer-motion';
+import ArrowIcon from '../components/ArrowIcon.jsx';
 
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
@@ -19,13 +20,41 @@ const OutroPage = ({ name, urPhoto, myPhoto, hiIPhoto }) => {
   const footerRef = useRef(null);
   const isInView = useInView(footerRef, { once: true, amount: 0.7 });
 
+  const NextArrow = ({ onClick, isDisabled }) => (
+    <ArrowRight
+      onClick={!isDisabled ? onClick : undefined}
+      disabled={isDisabled}
+    >
+      <ArrowIcon direction="right" disabled={isDisabled} reverse />
+    </ArrowRight>
+  );
+
+  const PrevArrow = ({ onClick, isDisabled }) => (
+    <ArrowLeft
+      onClick={!isDisabled ? onClick : undefined}
+      disabled={isDisabled}
+    >
+      <ArrowIcon direction="left" disabled={isDisabled} />
+    </ArrowLeft>
+  );
+  const [currentSlide, setCurrentSlide] = useState(0);
+
   const settings = {
     dots: false,
     infinite: false,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
-    afterChange: (index) => setStep(index + 1),
+    afterChange: (index) => {
+      setStep(index + 1);
+      setCurrentSlide(index);
+    },
+    nextArrow: (
+      <NextArrow
+        isDisabled={currentSlide === 3} // 마지막 슬라이드 인덱스 (총 4개면 인덱스는 0~3)
+      />
+    ),
+    prevArrow: <PrevArrow isDisabled={currentSlide === 0} />,
   };
 
   console.log('urPhoto in OutroPage:', urPhoto);
@@ -112,6 +141,7 @@ const OutroSection = styled.div`
 const SliderWrapper = styled.div`
   width: 100%;
   height: 100%;
+  position: relative;
 `;
 
 const Slide = styled.div`
@@ -179,4 +209,22 @@ const HomeImage = styled.img`
   //   to {
   //     opacity: 1;
   // }
+`;
+
+const ArrowLeft = styled.div`
+  position: absolute;
+  left: 140px;
+  top: 88%;
+  z-index: 10;
+  transform: translateY(-50%);
+  cursor: pointer;
+`;
+
+const ArrowRight = styled.div`
+  position: absolute;
+  right: 140px;
+  top: 88%;
+  z-index: 10;
+  transform: translateY(-50%);
+  cursor: pointer;
 `;
