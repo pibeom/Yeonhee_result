@@ -42,7 +42,7 @@ const ButtonWrapper = styled.div`
   position: relative;
   width: 330px;
   height: 50px;
-  background: ${({ loading }) => (loading ? '#efefef' : '#AFCDEB')};
+  background: ${({ loading }) => (loading ? '#efefef' : '#6EB0F1')};
   border-radius: 10px;
   box-shadow: 0px 0px 2px 0px rgb(0 0 0 / 25%);
   overflow: hidden;
@@ -57,7 +57,7 @@ const ButtonWrapper = styled.div`
   pointer-events: ${({ loading }) => (loading ? 'none' : 'auto')};
 
   &:hover {
-    background: ${({ loading }) => (!loading ? '#AFCDEB' : '')};
+    background: ${({ loading }) => (!loading ? '#6EB0F1' : '')};
   }
 `;
 

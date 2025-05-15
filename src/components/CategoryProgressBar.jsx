@@ -141,12 +141,18 @@ const CategoryProgressBar = ({ scores }) => {
   return (
     <Container>
       <Bar>
+        <BarLabel active={currentPage === 0} position="left">
+          1순위
+        </BarLabel>
         {topTwo.map((item, index) => (
           <StepWrapper key={item.label}>
             <Square active={index === currentPage} />
             <Label active={index === currentPage}>{item.label}</Label>
           </StepWrapper>
         ))}
+        <BarLabel active={currentPage === 1} position="right">
+          2순위
+        </BarLabel>
       </Bar>
 
       <Pagination>
@@ -284,6 +290,19 @@ const MotionDescription = styled(motion.p)`
   padding: 0 10px;
   word-break: keep-all;
   transform: translateX(-50%);
+`;
+
+const BarLabel = styled.span`
+  position: absolute;
+  top: -25px;
+  ${({ position }) =>
+    position === 'left'
+      ? 'left: 0; transform: translateX(30%);'
+      : 'right: 0; transform: translateX(-40%);'}
+  font-size: 16px;
+  font-weight: 700;
+  color: ${({ active }) => (active ? '#efefef' : '#4B6394')};
+  transition: all 0.3s ease;
 `;
 
 export default CategoryProgressBar;

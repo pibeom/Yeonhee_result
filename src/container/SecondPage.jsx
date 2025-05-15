@@ -89,10 +89,30 @@ const SecondPage = ({ name, budyScore, pipeGraphScore, starScore }) => {
           animate={inView3 ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1, duration: 0.8 }}
           data={[
-            { id: 'A', label: 'A', value: pipeGraphScore?.[0] ?? 0 },
-            { id: 'B', label: 'B', value: pipeGraphScore?.[1] ?? 0 },
-            { id: 'C', label: 'C', value: pipeGraphScore?.[2] ?? 0 },
-            { id: 'D', label: 'D', value: pipeGraphScore?.[3] ?? 0 },
+            {
+              id: 'A',
+              label: 'A',
+              value: pipeGraphScore?.[0] ?? 0,
+              color: '#EBF992',
+            },
+            {
+              id: 'B',
+              label: 'B',
+              value: pipeGraphScore?.[1] ?? 0,
+              color: '#9EEF9E',
+            },
+            {
+              id: 'C',
+              label: 'C',
+              value: pipeGraphScore?.[2] ?? 0,
+              color: '#E3B7E3',
+            },
+            {
+              id: 'D',
+              label: 'D',
+              value: pipeGraphScore?.[3] ?? 0,
+              color: '#7DCDDE',
+            },
           ]}
           name={name}
           starScore={starScore}

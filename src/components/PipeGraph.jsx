@@ -40,7 +40,7 @@ const PipeGraph = forwardRef(
       const timeout = setTimeout(() => {
         const freshData = inputData.map((d) => ({
           ...d,
-          color: 'rgba(255,255,255,0.1)',
+          color: d.color ?? 'rgba(255,255,255,0.1)',
         }));
         setChartData(freshData);
         setIsFirstRender(false);
@@ -93,7 +93,7 @@ const PipeGraph = forwardRef(
                   activeOuterRadiusOffset={0}
                   colors={{ datum: 'data.color' }}
                   borderWidth={1}
-                  borderColor="rgba(255, 255, 255, 0.5)"
+                  borderColor="#adadad"
                   enableArcLinkLabels={false}
                   arcLabel="id"
                   arcLabelsSkipAngle={10}
@@ -105,9 +105,20 @@ const PipeGraph = forwardRef(
                         fontSize: 17,
                         fill: '#efefef',
                         fontWeight: 500,
+                        filter: 'url(#shadow)',
                       },
                     },
                   }}
+                  defs={[
+                    {
+                      id: 'shadow',
+                      type: 'dropShadow',
+                      blur: 2,
+                      dx: 1,
+                      dy: 1,
+                      color: 'rgba(0,0,0,0.5)',
+                    },
+                  ]}
                   legends={[]}
                 />
               </ResponsiveWrapper>
@@ -240,7 +251,7 @@ const OuterCircleGlow = styled.div`
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
   pointer-events: none;
   z-index: 1;
