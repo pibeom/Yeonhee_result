@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 
-import pcard01 from '../assets/images/pcard01.svg';
+import pcard01 from '../assets/images/pcard01.png';
 import pcard02 from '../assets/images/pcard02.svg';
 import pcard03 from '../assets/images/pcard03.svg';
 import pcard04 from '../assets/images/pcard04.svg';
@@ -66,6 +66,7 @@ const RotatingCards = () => {
                   height: '100%',
                   borderRadius: '12px',
                   objectFit: 'cover',
+                  imageRendering: 'auto',
                 }}
               />
             </CardContent>
