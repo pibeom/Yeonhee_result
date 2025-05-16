@@ -214,7 +214,7 @@ const HomeImage = styled.img`
 const ArrowLeft = styled.div`
   position: absolute;
   left: 120px;
-  top: 88%;
+  top: 96%;
   z-index: 10;
   transform: translateY(-50%);
   cursor: pointer;
@@ -223,7 +223,7 @@ const ArrowLeft = styled.div`
 const ArrowRight = styled.div`
   position: absolute;
   right: 120px;
-  top: 88%;
+  top: 96%;
   z-index: 10;
   transform: translateY(-50%);
   cursor: pointer;

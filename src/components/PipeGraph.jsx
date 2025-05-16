@@ -27,7 +27,7 @@ const NextArrow = ({ onClick, slideCount, currentSlide }) => (
 );
 
 const ZodiacPage = forwardRef(({ inView, starScore }, ref) => {
-  console.log('ZodiacPage starScore:', starScore); // <- 이걸로 해당 위치까지 값 전달되는지 확인
+  console.log('ZodiacPage starScore:', starScore);
   return (
     <ZodiacWrapper ref={ref}>
       <ChartDesc>지금의 나를 만들어준 성장자원을 살펴 보세요.</ChartDesc>

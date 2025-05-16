@@ -172,7 +172,7 @@ const Step = styled.div`
 
 const ModalButton = styled.button`
   position: absolute;
-  top: 540px;
+  top: 475px;
   width: 80%;
   height: 50px;
   background-color: #efefef;
