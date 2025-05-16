@@ -3,17 +3,26 @@ import { ResponsivePie } from '@nivo/pie';
 import styled from 'styled-components';
 import Slider from 'react-slick';
 import ConstellationSVG from './ConstellationSVG.jsx';
-import ArrowSvg from '../components/ArrowSvg.jsx';
+import ArrowIcon from '../components/ArrowIcon.jsx';
 
 const PrevArrow = ({ onClick, currentSlide }) => (
   <ArrowWrapperLeft>
-    <ArrowSvg onClick={onClick} disabled={currentSlide === 0} reverse />
+    <ArrowIcon
+      onClick={onClick}
+      disabled={currentSlide === 0}
+      background="#4B6394"
+    />
   </ArrowWrapperLeft>
 );
 
 const NextArrow = ({ onClick, slideCount, currentSlide }) => (
   <ArrowWrapperRight>
-    <ArrowSvg onClick={onClick} disabled={currentSlide === slideCount - 1} />
+    <ArrowIcon
+      onClick={onClick}
+      disabled={currentSlide === slideCount - 1}
+      background="#4B6394"
+      reverse
+    />
   </ArrowWrapperRight>
 );
 
@@ -265,16 +274,16 @@ const ZodiacWrapper = styled.div`
 
 const ArrowWrapperLeft = styled.div`
   position: absolute;
-  top: -44px;
-  left: 20px;
+  top: 900px;
+  left: 120px;
   transform: translateY(-50%);
   z-index: 2;
 `;
 
 const ArrowWrapperRight = styled.div`
   position: absolute;
-  top: -44px;
-  right: 20px;
+  top: 900px;
+  right: 120px;
   transform: translateY(-50%);
   z-index: 2;
 `;
