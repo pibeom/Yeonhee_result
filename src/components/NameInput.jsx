@@ -43,7 +43,7 @@ const Input = styled.input`
   width: 100%;
   max-width: 260px;
   padding: 15px 0px;
-  margin: 0px 0px 200px 0px;
+  margin: 0px 0px 150px 0px;
   font-size: 20px;
   border: none;
   border-radius: 5px;

@@ -2,36 +2,38 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import Dialogue from '../components/Dialogue.jsx';
-import NumberKeypad from '../components/NumberKeypad.jsx';
+// import NumberKeypad from '../components/NumberKeypad.jsx';
 import ProgressBar from '../components/ProgressBar.jsx';
 import image from '../assets/images/keyhole.png';
-import DatePickerSpinner from '../components/DatePickerSpinner.jsx';
+// import DatePickerSpinner from '../components/DatePickerSpinner.jsx';
 import NameInput from '../components/NameInput.jsx';
 import LoadingButton from '../components/LoadingButton.jsx';
 import LightTransition from '../components/LightTransition.jsx';
 import { motion } from 'framer-motion';
+import PasswordInput from '../components/PasswordInput.jsx';
 
 const Intro = () => {
   const [step, setStep] = useState(1);
-  const [address, setAddress] = useState('');
-  const [date, setDate] = useState('');
+  // const [address, setAddress] = useState('');
+  // const [date, setDate] = useState('');
+  const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [showLight, setShowLight] = useState(false);
   const navigate = useNavigate();
 
   // 최종 단계에서 서버 요청 및 라우팅
   const handleSubmit = async () => {
-    if (!address || !name || !date) {
+    if (!password || !name) {
       alert('모든 정보를 입력해주세요.');
       return;
     }
 
     try {
-      const formattedDate =
-        typeof date === 'string' ? date : date.toISOString().split('T')[0]; // YYYY-MM-DD 포맷
+      // const formattedDate =
+      //   typeof date === 'string' ? date : date.toISOString().split('T')[0]; // YYYY-MM-DD 포맷
 
       const response = await fetch(
-        `/WWW/checkAddress.cfm?address=${encodeURIComponent(address)}&name=${encodeURIComponent(name)}&dates=${encodeURIComponent(formattedDate)}`,
+        `/WWW/checkIDX.cfm?uuid=${encodeURIComponent(password)}&name=${encodeURIComponent(name)}`,
       );
 
       if (!response.ok) {
@@ -59,9 +61,9 @@ const Intro = () => {
   };
 
   const handleComplete = (value) => {
-    if (step === 1) setAddress(value);
-    if (step === 2) setDate(value);
-    if (step === 3) setName(value);
+    if (step === 1) setPassword(value);
+    if (step === 2) setName(value);
+    // if (step === 3) setName(value);
     setStep(step + 1);
   };
 
@@ -72,7 +74,7 @@ const Intro = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 2, ease: 'easeOut' }}
     >
-      {step < 4 && (
+      {step < 3 && (
         <ProgressBarWrapper>
           <ProgressBar step={step} />
         </ProgressBarWrapper>
@@ -82,24 +84,24 @@ const Intro = () => {
         <Logo src={image} alt="Logo" />
 
         {step === 1 && (
-          <Dialogue item={<NumberKeypad onComplete={handleComplete} />} />
+          <Dialogue
+            title={'마음카드에 적힌\n PASSWORD 를 입력해 주세요.'}
+            item={<PasswordInput onComplete={handleComplete} />}
+          />
         )}
         {step === 2 && (
           <Dialogue
-            title={'언제 방문 하셨나요?'}
-            item={<DatePickerSpinner onComplete={handleComplete} />}
+            title={'마음카드에 적힌\n 이름을 입력해 주세요.'}
+            item={<NameInput onComplete={handleComplete} />}
           />
         )}
-        {step === 3 && (
-          <Dialogue item={<NameInput onComplete={handleComplete} />} />
-        )}
 
-        {step === 4 && (
+        {step === 3 && (
           <FinalContainer>
             <FinalName>{name}</FinalName>
           </FinalContainer>
         )}
-        {step === 4 && (
+        {step === 3 && (
           <ButtonWapper>
             <LoadingButton onComplete={handleSubmit} />
             {showLight && <LightTransition />}

@@ -7,7 +7,7 @@ const ProgressBar = ({ step }) => {
       <Bar>
         <Step active={step >= 1} />
         <Step active={step >= 2} />
-        <Step active={step >= 3} />
+        {/* <Step active={step >= 3} /> */}
       </Bar>
     </ProgressContainer>
   );
@@ -29,7 +29,8 @@ const ProgressContainer = styled.div`
 const Bar = styled.div`
   display: flex;
   background-color: #e1e1e1;
-  width: 173px;
+  // width: 173px;
+  width: 92px;
   height: 2px;
   justify-content: space-between;
   margin-bottom: 20px;

@@ -31,6 +31,7 @@ const Overlay = styled.div`
 
 const ModalContainer = styled.div`
   background: #efefef;
+  // padding-top: 30px;
   width: 100vw;
   min-width: 330px;
   border-radius: 20px 20px 0 0;
@@ -51,6 +52,10 @@ const CardTitle = styled.h2`
   font-size: 20px;
   font-weight: 600;
   color: #858784;
+  text-align: center;
+  // padding: 0 20%;
+  white-space: pre-line;
+  // word-break: keep-all;
 `;
 
 const CardItem = styled.div`
