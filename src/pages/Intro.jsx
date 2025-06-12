@@ -91,7 +91,7 @@ const Intro = () => {
         )}
         {step === 2 && (
           <Dialogue
-            title={'마음카드에 적힌\n 이름을 입력해 주세요.'}
+            // title={'마음카드에 적힌\n 이름을 입력해 주세요.'}
             item={<NameInput onComplete={handleComplete} />}
           />
         )}
