@@ -29,9 +29,6 @@ const Intro = () => {
     }
 
     try {
-      // const formattedDate =
-      //   typeof date === 'string' ? date : date.toISOString().split('T')[0]; // YYYY-MM-DD 포맷
-
       const response = await fetch(
         `/WWW/checkIDX.cfm?uuid=${encodeURIComponent(password)}&name=${encodeURIComponent(name)}`,
       );
