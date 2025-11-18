@@ -1,9 +1,9 @@
 import React, { forwardRef } from 'react';
-import EgoCard from '../components/EgoCard';
+import EgoRCard from '../components/EgoRCard';
 
 const EgoRelianceCard = forwardRef(({ name, score, inView }, ref) => {
   return (
-    <EgoCard
+    <EgoRCard
       ref={ref}
       inView={inView}
       name={name}
